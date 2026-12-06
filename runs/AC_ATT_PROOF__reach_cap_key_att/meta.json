@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_ATT_PROOF",
+  "lemma": "reach_cap_key_att",
+  "quant": "exists-trace",
+  "outcome": "verified (4 steps)",
+  "steps": 4,
+  "wall_s": 58.21,
+  "rss_kb": 5128216,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "NONCE_EP",
+    "ATT_PROOF"
+  ]
+}

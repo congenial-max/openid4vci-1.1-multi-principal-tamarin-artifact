@@ -1,0 +1,557 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $I, cid,        <'credential_request',          <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,           sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(x.2), $I, cn>,          sign(<'openid4vci_proof', pk(x.2), $I, cn>, x.2)>) ▶₀ #i
+1: !CNonce( $I, cn ) ▶₁ #i
+2: !LtkI( $I, li ) ▶₂ #i
+3: !PkAS( $A, pk(x.1) ) ▶₃ #i
+4: !Serves( $A, $I ) ▶₄ #i
+5: !LtkWP( w.1 ) ▶₁ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+4
+5
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $I, cid,        <'credential_request',          <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,           sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(x.2), $I, cn>,          sign(<'openid4vci_proof', pk(x.2), $I, cn>, x.2)>) ▶₀ #i
+1: !CNonce( $I, cn ) ▶₁ #i
+2: !PkAS( $A, pk(x.1) ) ▶₃ #i
+3: !Serves( $A, $I ) ▶₄ #i
+4: !LtkWP( w.1 ) ▶₁ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+4
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $I, cid,        <'credential_request',          <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,           sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)               >,               x)         >,          <'openid4vci_proof', pk(x.1), $I, cn>,          sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1)>) ▶₀ #i
+1: !CNonce( $I, cn ) ▶₁ #i
+2: !Serves( $A, $I ) ▶₄ #i
+3: !LtkWP( w.1 ) ▶₁ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $I, cid,        <'credential_request',          <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,           sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)               >,               x)         >,          <'openid4vci_proof', pk(x.1), $I, cn>,          sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1)>) ▶₀ #i
+1: !CNonce( $I, cn ) ▶₁ #i
+2: !LtkWP( w.1 ) ▶₁ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $I, cid,        <'credential_request',          <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,           sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)               >,               x)         >,          <'openid4vci_proof', pk(x.1), $I, cn>,          sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1)>) ▶₀ #i
+1: !CNonce( $I, cn ) ▶₁ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CNonce( $I, cn ) ▶₁ #i
+1: !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)) @ #vk.21
+2: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)          >,          x)) @ #vk.31
+3: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)) @ #vk.30
+4: !KU( sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1) ) @ #vk.38
+5: !KU( h(pk(x)) ) @ #vk.19
+6: !KU( pk(x) ) @ #vk.27
+7: !KU( pk(x.1) ) @ #vk.36
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+4
+3
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CNonce( $I, cn ) ▶₁ #i
+1: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,               sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)          >,          x)) @ #vk.37
+2: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.65
+3: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.36
+4: !KU( sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1) ) @ #vk.43
+5: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.69
+6: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.72
+7: !KU( pk(x) ) @ #vk.32
+8: !KU( pk(x.1) ) @ #vk.41
+9: !KU( pk(x.2) ) @ #vk.64
+10: !KU( ~pac ) @ #vk.51
+11: !KU( ~jti ) @ #vk.26
+12: !KU( h(pk(x)) ) @ #vk.25
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+6
+11
+0
+4
+2
+3
+5
+7
+8
+9
+10
+12
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CNonce( $I, cn ) ▶₁ #i
+1: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.67
+2: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.40
+3: !KU( sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1) ) @ #vk.45
+4: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.70
+5: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.72
+6: !KU( pk(x) ) @ #vk.37
+7: !KU( pk(x.1) ) @ #vk.43
+8: !KU( pk(x.2) ) @ #vk.66
+9: !KU( ~pac ) @ #vk.53
+10: !KU( ~jti ) @ #vk.31
+11: !KU( h(pk(x)) ) @ #vk.30
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+10
+0
+3
+1
+2
+4
+6
+7
+8
+9
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CNonce( $I, cn ) ▶₁ #i
+1: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.69
+2: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.44
+3: !KU( sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1) ) @ #vk.48
+4: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.71
+5: !KU( pk(x) ) @ #vk.41
+6: !KU( pk(x.1) ) @ #vk.46
+7: !KU( pk(x.2) ) @ #vk.68
+8: !KU( ~pac ) @ #vk.55
+9: !KU( ~jti ) @ #vk.36
+10: !KU( h(pk(x)) ) @ #vk.35
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+0
+3
+1
+2
+4
+5
+6
+7
+8
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CNonce( $I, cn ) ▶₁ #i
+1: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.69
+2: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.45
+3: !KU( sign(<'openid4vci_proof', pk(x.1), $I, cn>, x.1) ) @ #vk.49
+4: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.71
+5: !KU( pk(x) ) @ #vk.42
+6: !KU( pk(x.1) ) @ #vk.47
+7: !KU( pk(x.2) ) @ #vk.68
+8: !KU( ~pac ) @ #vk.56
+9: !KU( h(pk(x)) ) @ #vk.39
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+3
+1
+2
+4
+5
+6
+7
+8
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cn ) @ #vk.49
+1: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.50
+2: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.69
+3: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.46
+4: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.71
+5: !KU( pk(x) ) @ #vk.43
+6: !KU( pk(x.1) ) @ #vk.48
+7: !KU( pk(x.2) ) @ #vk.68
+8: !KU( ~pac ) @ #vk.57
+9: !KU( h(pk(x)) ) @ #vk.40
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+4
+5
+6
+7
+8
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cn ) @ #vk.51
+1: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.69
+2: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.48
+3: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.71
+4: !KU( pk(x) ) @ #vk.45
+5: !KU( pk(x.1) ) @ #vk.50
+6: !KU( pk(x.2) ) @ #vk.68
+7: !KU( ~pac ) @ #vk.58
+8: !KU( h(pk(x)) ) @ #vk.42
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w.1)) @ #vk.70
+1: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.51
+2: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.72
+3: !KU( pk(x) ) @ #vk.48
+4: !KU( pk(x.1) ) @ #vk.53
+5: !KU( pk(x.2) ) @ #vk.69
+6: !KU( ~pac ) @ #vk.59
+7: !KU( h(pk(x)) ) @ #vk.45
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~aik) ) @ #vk.72
+1: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.53
+2: !KU( pk(x) ) @ #vk.50
+3: !KU( pk(x.1) ) @ #vk.55
+4: !KU( ~pac ) @ #vk.60
+5: !KU( h(pk(x)) ) @ #vk.47
+6: !KU( pk(~aik) ) @ #vk.70
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.56
+1: !KU( pk(x) ) @ #vk.53
+2: !KU( pk(x.1) ) @ #vk.58
+3: !KU( ~pac ) @ #vk.62
+4: !KU( ~aik ) @ #vk.77
+5: !KU( h(pk(x)) ) @ #vk.50
+6: !KU( pk(~aik) ) @ #vk.71
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+0
+1
+2
+3
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.57
+1: !KU( pk(x) ) @ #vk.54
+2: !KU( pk(x.1) ) @ #vk.59
+3: !KU( ~pac ) @ #vk.63
+4: !KU( h(pk(x)) ) @ #vk.52
+5: !KU( pk(~aik) ) @ #vk.72
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(x) ) @ #vk.55
+1: !KU( pk(x.1) ) @ #vk.59
+2: !KU( ~pac ) @ #vk.63
+3: !KU( h(pk(x)) ) @ #vk.53
+4: !KU( pk(~aik) ) @ #vk.72
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~ka ) @ #vk.75
+1: !KU( pk(x) ) @ #vk.59
+2: !KU( ~pac ) @ #vk.63
+3: !KU( h(pk(~ka)) ) @ #vk.55
+4: !KU( pk(~aik) ) @ #vk.72
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(x) ) @ #vk.59
+1: !KU( ~pac ) @ #vk.63
+2: !KU( ~aik ) @ #vk.75
+3: !KU( h(pk(~aik)) ) @ #vk.55
+4: !KU( pk(~aik.1) ) @ #vk.72
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(x) ) @ #vk.60
+1: !KU( ~pac ) @ #vk.64
+2: !KU( h(pk(~aik)) ) @ #vk.56
+3: !KU( pk(~aik.1) ) @ #vk.73
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~ka.1 ) @ #vk.76
+1: !KU( ~pac ) @ #vk.64
+2: !KU( h(pk(~aik)) ) @ #vk.57
+3: !KU( pk(~aik.1) ) @ #vk.73
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~pac ) @ #vk.64
+1: !KU( ~aik.1 ) @ #vk.76
+2: !KU( h(pk(~aik)) ) @ #vk.57
+3: !KU( pk(~aik.2) ) @ #vk.73
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~pac ) @ #vk.65
+1: !KU( h(pk(~aik)) ) @ #vk.58
+2: !KU( pk(~aik.2) ) @ #vk.74
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( h(pk(~aik)) ) @ #vk.59
+1: !KU( pk(~aik.2) ) @ #vk.74
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>, ~w.1)) @ #vk.100
+1: !KU( sign(<'dpop', pk(~aik), $S, 'token', 'no_ath'>, ~aik)) @ #vk.105
+2: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $S>, x) ) @ #vk.103
+3: !KU( pk(x) ) @ #vk.99
+4: !KU( ~pac.1 ) @ #vk.92
+5: !KU( pk(~aik.2) ) @ #vk.83
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>, ~w.1)) @ #vk.103
+1: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $S>, x) ) @ #vk.105
+2: !KU( pk(x) ) @ #vk.102
+3: !KU( ~pac.1 ) @ #vk.96
+4: !KU( pk(~aik.2) ) @ #vk.88
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $S>, ~aik.3) ) @ #vk.105
+1: !KU( ~pac.1 ) @ #vk.99
+2: !KU( pk(~aik.2) ) @ #vk.92
+3: !KU( pk(~aik.3) ) @ #vk.104
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~pac.1 ) @ #vk.101
+1: !KU( ~aik.3 ) @ #vk.106
+2: !KU( pk(~aik.2) ) @ #vk.94
+3: !KU( pk(~aik.3) ) @ #vk.105
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~pac.1 ) @ #vk.103
+1: !KU( pk(~aik.2) ) @ #vk.96
+2: !KU( pk(~aik.3) ) @ #vk.106
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(~aik.2) ) @ #vk.98
+1: !KU( pk(~aik.3) ) @ #vk.106
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(~aik.3) ) @ #vk.106
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

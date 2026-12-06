@@ -1,0 +1,1003 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ #g #i.   (BindingKeyGen( $U, pk(~bsk) ) @ #g) ∧   (IssuerIssues( $I, $U, $cfg, pk(~bsk),                  <<'credential', $I, $cfg, $U, pk(~bsk)>,                    sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.3)>    ) @ #i)  ∧   (#g < #w) ∧ (#i < #w))  ∥ (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #w)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A ) ▶₁ #s
+3: !ASAcct( $U, $A, pwd ) ▶₂ #s
+4: !AS_RT( $A, ~rt, $U.1, $cfg.1, $I.1, h(pk(x)) ) ▶₀ #rf
+5: RefReqTLS( $A, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>, x.2)>,             <<'wallet_att_pop', 'CLIENT_ID', $A>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.1)>,             <'dpop', pk(x), $A, 'token', 'no_ath'>,             sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x)>) ▶₁ #rf
+6: !LtkAS( $A, ka ) ▶₂ #rf
+7: !PkWP( pk(x.2) ) ▶₃ #rf
+8: W_cred( $U, ~cid3, $I, $cfg, ~dsk.1, ~bsk, at ) ▶₀ #w
+9: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.3)>) ▶₁ #w
+10: !PkI( $I, pk(x.3) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+4
+8
+5
+9
+1
+2
+3
+6
+7
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ #w.   (WalletCredConn( $U.1, $I.1, pk(~bsk), cid.1 ) @ #w) ∧ #w < #i)  ∥ (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥ (∃ #r. (CompromiseIssuer( $I.1 ) @ #r) ∧ #r < #i)
+1:  (∃ cfg #r.   (WalletRequests( $U.1, $I.1, cfg, pk(~bsk), cn.1 ) @ #r)  ∧   #r < #i)  ∥ (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)
+2: !Wallet( $U.1, ~wik ) ▶₀ #s
+3: !Meta( $I.1, $A ) ▶₁ #s
+4: !ASAcct( $U.1, $A, pwd ) ▶₂ #s
+5: !AS_RT( $A, ~rt, $U, $cfg, $I, h(pk(x)) ) ▶₀ #rf
+6: RefReqTLS( $A, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>, x.2)>,             <<'wallet_att_pop', 'CLIENT_ID', $A>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.1)>,             <'dpop', pk(x), $A, 'token', 'no_ath'>,             sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x)>) ▶₁ #rf
+7: !LtkAS( $A, ka ) ▶₂ #rf
+8: !PkWP( pk(x.2) ) ▶₃ #rf
+9: W_cred( $U.1, ~cid3, $I.1, $cfg.1, ~dsk.1, ~bsk, at ) ▶₀ #w
+10: RespTLS( <~cid3, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U.1, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U.1, pk(~bsk)>, x.3)>) ▶₁ #w
+11: !PkI( $I.1, pk(x.3) ) ▶₂ #w
+12: W_tok( $U.1, ~cid, ~cidn, $I.2, $A.1, $cfg.2, ~dsk.2 ) ▶₀ #g
+13: RespTLS( <~cid, 'h'>, <'token_response', at.1> ) ▶₁ #g
+14: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+15: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,           sign(<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,               x.5)         >,          $cfg.1,          <          <'dpop', pk(x.4), $I.1, 'credential',            h(<<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,               sign(<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,                   x.5)             >)          >,           sign(<'dpop', pk(x.4), $I.1, 'credential',                 h(<<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,                    sign(<'access_token', $A.2, $I.1, $U.1, $cfg.1, h(pk(x.4)), jti.1>,                        x.5)                  >)               >,               x.4)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn.1>, ~bsk)>) ▶₀ #i
+16: !CNonce( $I.1, cn.1 ) ▶₁ #i
+17: !LtkI( $I.1, x.3 ) ▶₂ #i
+18: !PkAS( $A.2, pk(x.5) ) ▶₃ #i
+19: !Serves( $A.2, $I.1 ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+5
+9
+12
+6
+10
+13
+14
+15
+2
+3
+4
+7
+8
+11
+16
+17
+18
+19
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), cn.1 ) @ #r) ∧ #r < #i)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #i)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.1, h(pk(x.3)) ) ▶₀ #rf
+5: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+6: !LtkAS( $A.2, ka ) ▶₂ #rf
+7: !PkWP( pk(x.5) ) ▶₃ #rf
+8: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+9: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+10: !PkI( $I, pk(x.2) ) ▶₂ #w
+11: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+12: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+13: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+14: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn.1>, ~bsk)>) ▶₀ #i
+15: !CNonce( $I, cn.1 ) ▶₁ #i
+16: !LtkI( $I, x.2 ) ▶₂ #i
+17: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+18: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+4
+8
+11
+5
+9
+12
+13
+14
+1
+2
+3
+6
+7
+10
+15
+16
+17
+18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I.1, cfg, pk(~bsk), cn.1 ) @ #r)  ∧   #r < #i)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #i)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I.1, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.2, h(pk(x.3)) ) ▶₀ #rf
+5: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+6: !LtkAS( $A.2, ka ) ▶₂ #rf
+7: !PkWP( pk(x.5) ) ▶₃ #rf
+8: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+9: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+10: !PkI( $I.1, pk(x.2) ) ▶₂ #w
+11: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+12: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+13: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+14: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn.1>, ~bsk)>) ▶₀ #i
+15: !CNonce( $I.1, cn.1 ) ▶₁ #i
+16: !LtkI( $I.1, x.2 ) ▶₂ #i
+17: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+18: !Serves( $A.1, $I.1 ) ▶₄ #i
+19: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+19
+4
+8
+11
+5
+9
+12
+13
+14
+1
+2
+3
+6
+7
+10
+15
+16
+17
+18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I.1, cfg, pk(~bsk), cn.1 ) @ #r)  ∧   #r < #i)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #i)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I.1, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.2, h(pk(x.3)) ) ▶₀ #rf
+5: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+6: !LtkAS( $A.2, ka ) ▶₂ #rf
+7: !PkWP( pk(x.5) ) ▶₃ #rf
+8: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+9: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+10: !PkI( $I.1, pk(x.2) ) ▶₂ #w
+11: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+12: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+13: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+14: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn.1>, ~bsk)>) ▶₀ #i
+15: !CNonce( $I.1, cn.1 ) ▶₁ #i
+16: !LtkI( $I.1, x.2 ) ▶₂ #i
+17: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+18: !Serves( $A.1, $I.1 ) ▶₄ #i
+19: CompromiseIssuer( $I.1 ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+19
+4
+8
+11
+5
+9
+12
+13
+14
+1
+2
+3
+6
+7
+10
+15
+16
+17
+18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U.1, ~wik ) ▶₀ #s
+1: !Meta( $I.1, $A ) ▶₁ #s
+2: !ASAcct( $U.1, $A, pwd ) ▶₂ #s
+3: !AS_RT( $A, ~rt, $U, $cfg, $I, h(pk(x)) ) ▶₀ #rf
+4: RefReqTLS( $A, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)>, x.2)>,             <<'wallet_att_pop', 'CLIENT_ID', $A>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.1)>,             <'dpop', pk(x), $A, 'token', 'no_ath'>,             sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x)>) ▶₁ #rf
+5: !LtkAS( $A, ka ) ▶₂ #rf
+6: !PkWP( pk(x.2) ) ▶₃ #rf
+7: W_cred( $U.1, ~cid3, $I.1, $cfg.1, ~dsk.1, ~bsk, at ) ▶₀ #w
+8: RespTLS( <~cid3, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U.1, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U.1, pk(~bsk)>, x.3)>) ▶₁ #w
+9: !PkI( $I.1, pk(x.3) ) ▶₂ #w
+10: CompromiseIssuer( $I.1 ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+3
+7
+4
+8
+0
+1
+2
+5
+6
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.1, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I, cn ) ▶₁ #i
+15: !LtkI( $I, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, x.4)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.3)>,             <'dpop', pk(~dsk.1), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(~dsk.1), $A.2, 'token', 'no_ath'>, ~dsk.1)>) ▶₁ #rf
+4: !LtkAS( $A.2, ka ) ▶₂ #rf
+5: !PkWP( pk(x.4) ) ▶₃ #rf
+6: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.3, ~bsk, at.1 ) ▶₀ #w
+7: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+8: !PkI( $I, pk(x.2) ) ▶₂ #w
+9: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+10: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+11: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+12: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
+13: !CNonce( $I, cn ) ▶₁ #i
+14: !LtkI( $I, x.2 ) ▶₂ #i
+15: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+16: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+9
+3
+7
+10
+11
+12
+0
+1
+2
+4
+5
+8
+13
+14
+15
+16
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, x.4)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.3)>,             <'dpop', pk(~dsk.1), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(~dsk.1), $A.2, 'token', 'no_ath'>, ~dsk.1)>) ▶₁ #rf
+4: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+5: !PkWP( pk(x.4) ) ▶₃ #rf
+6: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>) ▶₁ #w.1
+7: !PkI( $I, pk(x.2) ) ▶₂ #w.1
+8: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+9: !CNonce( $I, ~cn ) ▶₁ #i
+10: !LtkI( $I, x.2 ) ▶₂ #i
+11: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+12: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+6
+8
+0
+1
+2
+4
+5
+7
+9
+10
+11
+12
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>) ▶₁ #w.1
+6: !PkI( $I, pk(x.2) ) ▶₂ #w.1
+7: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+8: !CNonce( $I, ~cn ) ▶₁ #i
+9: !LtkI( $I, x.2 ) ▶₂ #i
+10: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+11: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+7
+0
+1
+2
+3
+4
+6
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.1, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn.1>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I, cn.1 ) ▶₁ #i
+15: !LtkI( $I, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I ) ▶₄ #i
+18: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.1, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I, cid.1,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I, cn ) ▶₁ #i
+15: !LtkI( $I, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I ) ▶₄ #i
+18: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I.1, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.2, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I.1, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn.1>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I.1, cn.1 ) ▶₁ #i
+15: !LtkI( $I.1, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I.1 ) ▶₄ #i
+18: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.1, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I, cid.1,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I, cn ) ▶₁ #i
+15: !LtkI( $I, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I ) ▶₄ #i
+18: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I.1, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !AS_RT( $A.2, ~rt, $U.1, $cfg.2, $I.2, h(pk(x.3)) ) ▶₀ #rf
+4: RefReqTLS( $A.2, <~c, tag>,           <'token', 'refresh_token', ~rt,             <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>,              sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, x.5)>,             <<'wallet_att_pop', 'CLIENT_ID', $A.2>,              sign(<'wallet_att_pop', 'CLIENT_ID', $A.2>, x.4)>,             <'dpop', pk(x.3), $A.2, 'token', 'no_ath'>,             sign(<'dpop', pk(x.3), $A.2, 'token', 'no_ath'>, x.3)>) ▶₁ #rf
+5: !LtkAS( $A.2, ka ) ▶₂ #rf
+6: !PkWP( pk(x.5) ) ▶₃ #rf
+7: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
+8: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+9: !PkI( $I.1, pk(x.2) ) ▶₂ #w
+10: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+11: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
+12: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+13: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn.1>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn.1>, ~bsk)>) ▶₀ #i
+14: !CNonce( $I.1, cn.1 ) ▶₁ #i
+15: !LtkI( $I.1, x.2 ) ▶₂ #i
+16: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+17: !Serves( $A.1, $I.1 ) ▶₄ #i
+18: CompromiseIssuer( $I.1 ) @ #r
+19: CompromiseWallet( $U ) @ #r.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+19
+3
+7
+10
+4
+8
+11
+12
+13
+0
+1
+2
+5
+6
+9
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ #w.   (WalletCredConn( $U, $I, pk(~bsk), <~cid3, 'h'> ) @ #w)  ∧   #w < #vr.24)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.24)  ∥ (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #vr.24)
+1:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r)  ∧   #r < #vr.24)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.24)
+2: !Wallet( $U, ~wik.1 ) ▶₀ #s
+3: !Meta( $I, $A.2 ) ▶₁ #s
+4: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+5: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+6: !PkWP( pk(~w) ) ▶₃ #rf
+7: !PkI( $I, pk(~li) ) ▶₂ #w.1
+8: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+9: !CNonce( $I, ~cn ) ▶₁ #i
+10: !LtkI( $I, ~li ) ▶₂ #i
+11: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+12: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+8
+2
+3
+4
+5
+6
+7
+9
+10
+11
+12
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r)  ∧   #r < #vr.24)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.24)
+1: !Wallet( $U, ~wik.1 ) ▶₀ #s
+2: !Meta( $I, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+5: !PkWP( pk(~w) ) ▶₃ #rf
+6: !PkI( $I, pk(~li) ) ▶₂ #w.1
+7: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+8: !CNonce( $I, ~cn ) ▶₁ #i
+9: !LtkI( $I, ~li ) ▶₂ #i
+10: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+11: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+7
+1
+2
+3
+4
+5
+6
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.1 ) ▶₁ #s
+2: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+3: !LtkAS( $A.1, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Meta( $I, $A.1 ) ▶₁ #s
+1: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+2: !LtkAS( $A.1, ka.1 ) ▶₂ #rf
+3: !PkWP( pk(~w) ) ▶₃ #rf
+4: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+1: !LtkAS( $A.1, ka.1 ) ▶₂ #rf
+2: !PkWP( pk(~w) ) ▶₃ #rf
+3: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $A.1, ka.1 ) ▶₂ #rf
+1: !PkWP( pk(~w) ) ▶₃ #rf
+2: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkWP( pk(~w) ) ▶₃ #rf
+1: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+11: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r)  ∧   #r < #vr.24)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.24)
+1: !Wallet( $U, ~wik.1 ) ▶₀ #s
+2: !Meta( $I, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+5: !PkWP( pk(~w) ) ▶₃ #rf
+6: !PkI( $I, pk(~li) ) ▶₂ #w.1
+7: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+8: !CNonce( $I, ~cn ) ▶₁ #i
+9: !LtkI( $I, ~li ) ▶₂ #i
+10: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+11: !Serves( $A.1, $I ) ▶₄ #i
+12: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+12
+7
+1
+2
+3
+4
+5
+6
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+11: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+11: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r)  ∧   #r < #vr.24)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.24)
+1: !Wallet( $U, ~wik.1 ) ▶₀ #s
+2: !Meta( $I, $A.2 ) ▶₁ #s
+3: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+4: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+5: !PkWP( pk(~w) ) ▶₃ #rf
+6: !PkI( $I, pk(~li) ) ▶₂ #w.1
+7: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+8: !CNonce( $I, ~cn ) ▶₁ #i
+9: !LtkI( $I, ~li ) ▶₂ #i
+10: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+11: !Serves( $A.1, $I ) ▶₄ #i
+12: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+12
+7
+1
+2
+3
+4
+5
+6
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+11: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik.1 ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: !LtkAS( $A.2, ka.1 ) ▶₂ #rf
+4: !PkWP( pk(~w) ) ▶₃ #rf
+5: !PkI( $I, pk(~li) ) ▶₂ #w.1
+6: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+7: !CNonce( $I, ~cn ) ▶₁ #i
+8: !LtkI( $I, ~li ) ▶₂ #i
+9: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+10: !Serves( $A.1, $I ) ▶₄ #i
+11: CompromiseIssuer( $I ) @ #r
+12: CompromiseWallet( $U ) @ #r.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+12
+6
+0
+1
+2
+3
+4
+5
+7
+8
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkI( $I, pk(~li) ) ▶₂ #w.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

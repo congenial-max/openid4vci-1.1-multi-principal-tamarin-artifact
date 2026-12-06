@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "PAC_TXISSUER_noTOKAUD_TENANTSCOPED",
+  "lemma": "exec_pac",
+  "quant": "exists-trace",
+  "outcome": "verified (17 steps)",
+  "steps": 17,
+  "wall_s": 126.9,
+  "rss_kb": 3961596,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "TENANT_SCOPED"
+  ]
+}

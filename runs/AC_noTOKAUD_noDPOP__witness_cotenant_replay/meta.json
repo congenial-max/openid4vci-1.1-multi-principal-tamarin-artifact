@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "profile": "AC_noTOKAUD_noDPOP",
+  "lemma": "witness_cotenant_replay",
+  "quant": "exists-trace",
+  "outcome": "verified (25 steps)",
+  "steps": 25,
+  "wall_s": 90.71,
+  "rss_kb": 5342948,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

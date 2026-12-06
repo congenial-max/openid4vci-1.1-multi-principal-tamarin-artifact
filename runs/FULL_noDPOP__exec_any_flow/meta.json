@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "profile": "FULL_noDPOP",
+  "lemma": "exec_any_flow",
+  "quant": "exists-trace",
+  "outcome": "verified (15 steps)",
+  "steps": 15,
+  "wall_s": 135.33,
+  "rss_kb": 7596056,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

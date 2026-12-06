@@ -1,0 +1,19 @@
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_reach_cap_tenant_preauth-Compromise_Issuer-Serves_Setup" {
+nodesep="0.3";
+ranksep="0.3";
+node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
+edge[fontsize="8",fontname="Helvetica"];
+n7[shape="record",label="{{<n0> !CompromisedIssuer( $I )|<n1> !Serves( $A, $I )|<n2> In( \<$U, $cfg\> )|<n3> Fr( ~pac )}|{<n4> #r : Adv_Tenant_PreAuth[TenantAsserts( $I, $A, $U, $cfg ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AdvCap( )]\l}|{<n5> PreAuthz( $A, ~pac, $U, $cfg, $I, 'no_txcode' )|<n6> Out( ~pac )}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n8[label="#vf : isend",shape="ellipse"];
+n13[shape="record",label="{{<n9> !LtkI( $I, ~li )}|{<n10> #vr : Compromise_Issuer[CompromiseIssuer( $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AdvCap( ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OnlyOnce( \<'compromise_issuer', $I\> )]\l}|{<n11> Out( ~li )|<n12> !CompromisedIssuer( $I )}}",fillcolor="#cad998",style="filled",fontcolor="black",role="Undefined"];
+n19[shape="record",label="{{<n14> Fr( ~li )}|{<n15> #vr.1 : Issuer_Setup[OnlyOnce( \<'issuer', $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IssuerKeyGen( $I, ~li )]\l}|{<n16> !LtkI( $I, ~li )|<n17> !PkI( $I, pk(~li) )|<n18> Out( pk(~li) )}}",fillcolor="#bfda99",style="filled",fontcolor="black",role="Undefined"];
+n25[shape="record",label="{{<n20> !LtkAS( $A, ~ka )|<n21> !LtkI( $I, ~li )}|{<n22> #vr.2 : Serves_Setup[OnlyOnce( \<'serves', $A, $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $A, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I, $A )]\l}|{<n23> !Serves( $A, $I )|<n24> !Meta( $I, $A )}}",fillcolor="#b4db99",style="filled",fontcolor="black",role="Undefined"];
+n31[shape="record",label="{{<n26> Fr( ~ka )}|{<n27> #vr.3 : AS_Setup[OnlyOnce( \<'as', $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASKeyGen( $A, ~ka )]\l}|{<n28> !LtkAS( $A, ~ka )|<n29> !PkAS( $A, pk(~ka) )|<n30> Out( pk(~ka) )}}",fillcolor="#a9dc9a",style="filled",fontcolor="black",role="Undefined"];
+n8 -> n7:n2[color="gray30"];
+n13:n12 -> n7:n0[style="bold",weight="10.0",color="gray50"];
+n19:n16 -> n13:n9[style="bold",weight="10.0",color="gray50"];
+n19:n16 -> n25:n21[style="bold",weight="10.0",color="gray50"];
+n25:n23 -> n7:n1[style="bold",weight="10.0",color="gray50"];
+n31:n28 -> n25:n20[style="bold",weight="10.0",color="gray50"];
+
+}

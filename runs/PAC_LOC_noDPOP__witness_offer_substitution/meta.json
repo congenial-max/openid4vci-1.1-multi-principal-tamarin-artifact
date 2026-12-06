@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "profile": "PAC_LOC_noDPOP",
+  "lemma": "witness_offer_substitution",
+  "quant": "exists-trace",
+  "outcome": "verified (29 steps)",
+  "steps": 29,
+  "wall_s": 42.04,
+  "rss_kb": 1769244,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "PAC_LOC"
+  ]
+}

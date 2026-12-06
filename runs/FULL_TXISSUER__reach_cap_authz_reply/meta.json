@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "profile": "FULL_TXISSUER",
+  "lemma": "reach_cap_authz_reply",
+  "quant": "exists-trace",
+  "outcome": "verified (12 steps)",
+  "steps": 12,
+  "wall_s": 92.77,
+  "rss_kb": 6854412,
+  "trace": "yes",
+  "method": "auto_seqdfs",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "profile": "AC_noTOKAUD_noHTU",
+  "lemma": "exec_any_flow",
+  "quant": "exists-trace",
+  "outcome": "verified (14 steps)",
+  "steps": 14,
+  "wall_s": 74.73,
+  "rss_kb": 5189428,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

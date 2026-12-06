@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "profile": "FULL_TXISSUER",
+  "lemma": "reach_cap_wallet_keys",
+  "quant": "exists-trace",
+  "outcome": "verified (8 steps)",
+  "steps": 8,
+  "wall_s": 111.35,
+  "rss_kb": 8027848,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

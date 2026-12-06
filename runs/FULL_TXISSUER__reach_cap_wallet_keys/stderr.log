@@ -1,0 +1,249 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, wik ) ▶₀ #c
+1: !WalletCompromised( $U ) ▶₀ #d
+2: !DSK( $U, dsk ) ▶₁ #d
+3: !WalletCompromised( $U ) ▶₀ #b
+4: !BSK( $U, bsk ) ▶₁ #b
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !WalletCompromised( $U ) ▶₀ #d
+1: !DSK( $U, dsk ) ▶₁ #d
+2: !WalletCompromised( $U ) ▶₀ #b
+3: !BSK( $U, bsk ) ▶₁ #b
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !DSK( $U, dsk ) ▶₁ #d
+1: !WalletCompromised( $U ) ▶₀ #b
+2: !BSK( $U, bsk ) ▶₁ #b
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !WalletCompromised( $U ) ▶₀ #b
+1: !BSK( $U, bsk ) ▶₁ #b
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !WalletCompromised( $U ) ▶₀ #b
+1: !BSK( $U, bsk ) ▶₁ #b
+2: !KU( ~pac ) @ #vk.11
+3: !KU( ~txc ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !BSK( $U, bsk ) ▶₁ #b
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !WalletCompromised( $U ) ▶₀ #b
+1: !BSK( $U, bsk ) ▶₁ #b
+2: !KU( ~pac ) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cid ) @ #vk.1
+1: !KU( ~cidn ) @ #vk.16
+2: !KU( ~cn ) @ #vk.17
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cid ) @ #vk.1
+1: !KU( ~cidn ) @ #vk.16
+2: !KU( ~cn ) @ #vk.17
+3: !KU( ~code ) @ #vk.19
+4: !KU( ~st.1 ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+1
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cid ) @ #vk.1
+1: !KU( ~code ) @ #vk.16
+2: !KU( ~st.1 ) @ #vk.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cid ) @ #vk.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidn ) @ #vk.1
+1: !KU( ~cn ) @ #vk.2
+2: !KU( ~code ) @ #vk.4
+3: !KU( ~st.1 ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidn ) @ #vk.16
+1: !KU( ~cn ) @ #vk.17
+2: !KU( ~code ) @ #vk.19
+3: !KU( ~st.1 ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidn ) @ #vk.16
+1: !KU( ~cn ) @ #vk.17
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidn ) @ #vk.1
+1: !KU( ~cn ) @ #vk.2
+2: !KU( ~code ) @ #vk.4
+3: !KU( ~st.1 ) @ #vk.8
+4: !KU( ~p.2 ) @ #vk.15
+5: !KU( h(~cv.1) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+4
+5
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.16
+1: !KU( ~st.1 ) @ #vk.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidn ) @ #vk.1
+1: !KU( ~cn ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.1
+1: !KU( ~st.1 ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.1
+1: !KU( ~st.1 ) @ #vk.5
+2: !KU( ~p.2 ) @ #vk.12
+3: !KU( h(~cv.1) ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

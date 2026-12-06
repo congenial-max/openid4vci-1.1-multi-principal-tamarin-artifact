@@ -1,0 +1,177 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: TLS_Authz( $A, ~cid ) ▶₀ #r
+1: !CompromisedAS( $A ) ▶₁ #r
+2: W_authz( $U, $I, $A, $cfg, ~cv, ~st.1, ~dsk ) ▶₀ #w
+3: U_ua( $U, ~cidu, $Acur, $A ) ▶₁ #w
+4: RespTLS( <~cidu, 'h'>, <'authz_response', ~code, iss, ~st.1>) ▶₂ #w
+5: !Wallet( $U, ~wik ) ▶₃ #w
+6: !WalletAtt( $U, wa ) ▶₄ #w
+7: !KU( ~code ) @ #vk.1
+8: !KU( ~st ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+4
+1
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: W_authz( $U, $I, $A, $cfg, ~cv, ~st.1, ~dsk ) ▶₀ #w
+2: U_ua( $U, ~cidu, $Acur, $A ) ▶₁ #w
+3: RespTLS( <~cidu, 'h'>, <'authz_response', ~code, iss, ~st.1>) ▶₂ #w
+4: !Wallet( $U, ~wik ) ▶₃ #w
+5: !WalletAtt( $U, wa ) ▶₄ #w
+6: !KU( ~code ) @ #vk.1
+7: !KU( ~st ) @ #vk.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+0
+4
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: U_ua( $U.1, ~cidu, $Acur, $A ) ▶₁ #w
+2: RespTLS( <~cidu, 'h'>, <'authz_response', ~code, iss, ~st.2>) ▶₂ #w
+3: !Wallet( $U.1, ~wik.1 ) ▶₃ #w
+4: !WalletAtt( $U.1, wa ) ▶₄ #w
+5: !KU( ~code ) @ #vk.1
+6: !KU( ~st ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+3
+4
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: RespTLS( <~cidu, 'h'>, <'authz_response', ~code, iss, ~st.2>) ▶₂ #w
+2: !Wallet( $U.1, ~wik.1 ) ▶₃ #w
+3: !WalletAtt( $U.1, wa ) ▶₄ #w
+4: !KU( ~code ) @ #vk.1
+5: !KU( ~st ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !Wallet( $U.1, ~wik.1 ) ▶₃ #w
+2: !WalletAtt( $U.1, wa ) ▶₄ #w
+3: !KU( ~code ) @ #vk.1
+4: !KU( ~st ) @ #vk.14
+5: !KU( ~st.2 ) @ #vk.30
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U.1, ~wik.1 ) ▶₃ #w
+1: !WalletAtt( $U.1, wa ) ▶₄ #w
+2: !KU( ~code ) @ #vk.1
+3: !KU( ~st ) @ #vk.16
+4: !KU( ~st.2 ) @ #vk.30
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !WalletAtt( $U.1, wa ) ▶₄ #w
+1: !KU( ~code ) @ #vk.1
+2: !KU( ~st ) @ #vk.17
+3: !KU( ~st.2 ) @ #vk.30
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.1
+1: !KU( ~st ) @ #vk.17
+2: !KU( ~st.2 ) @ #vk.30
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~st ) @ #vk.17
+1: !KU( ~st.2 ) @ #vk.31
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~st.3 ) @ #vk.32
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

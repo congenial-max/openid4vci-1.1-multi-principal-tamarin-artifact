@@ -1,0 +1,186 @@
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_token_for_issuer-Issuer_Setup-AS_Setup-Serves_Setup-ISS_Nonce_Gen-Adv_TLS_Request-Adv_TLS_RTResp_case_3-Adv_TLS_Response-Adv_OwnPwd-c_sign-c_sign-c_sign-Adv_Instance-c_sign-Adv_Instance-Adv_TLS_RTResp-Adv_TLS_Response-c_h-c_pk-c_pk-c_h-c_h-Adv_Instance" {
+nodesep="0.3";
+ranksep="0.3";
+node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
+edge[fontsize="8",fontname="Helvetica"];
+n7[shape="record",label="{{<n0> ReqTLS( $I, \<~cid, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<CR1, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$cfg, \<\<'dpop', pk(x), $I, 'credential', H1\>, SI6\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'openid4vci_proof', pk(x.1), $I, ~cn\>, SI3\>\l)\l|<n1> !CNonce( $I, ~cn )|<n2> !LtkI( $I, ~li )|<n3> !PkAS( $A, pk(~ka) )|<n4> !Serves( $A, $I )}|{<n5> #i : ISS_Credential[IssuerIssues( $I, 'ADV', $cfg, pk(x.1),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'credential', $I, $cfg, 'ADV', pk(x.1)\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign(\<'credential', $I, $cfg, 'ADV', pk(x.1)\>, ~li)\>\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CredIssuedOn( \<~cid, 'a'\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CredProofAud( $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TokenAccepted( $I, $A, $I.1, 'ADV', $cfg ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ProofAccepted( $I, pk(x.1), $I, ~cn ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eq( true, true ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eq( $cfg, $cfg ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eq( true, true ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqTokAud( $I.1, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqDpop( true, true ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqDpop( h(pk(x)), h(pk(x)) ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqDpop( H1, H1 ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqDpopHtu( $I, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqProofAud( $I, $I )]\l}|{<n6> RespTLS( \<~cid, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'credential_response', \<'credential', $I, $cfg, 'ADV', pk(x.1)\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign(\<'credential', $I, $cfg, 'ADV', pk(x.1)\>, ~li)\>\l)\l}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n8[label="#vk : coerce[!KU( SI1 )]",shape="ellipse"];
+n14[shape="record",label="{{<n9> Fr( ~li )}|{<n10> #vr : Issuer_Setup[OnlyOnce( \<'issuer', $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IssuerKeyGen( $I, ~li )]\l}|{<n11> !LtkI( $I, ~li )|<n12> !PkI( $I, pk(~li) )|<n13> Out( pk(~li) )}}",fillcolor="#addc9a",style="filled",fontcolor="black",role="Undefined"];
+n15[label="#vk.1 : coerce[!KU( ~code )]",shape="ellipse"];
+n21[shape="record",label="{{<n16> Fr( ~ka )}|{<n17> #vr.1 : AS_Setup[OnlyOnce( \<'as', $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASKeyGen( $A, ~ka )]\l}|{<n18> !LtkAS( $A, ~ka )|<n19> !PkAS( $A, pk(~ka) )|<n20> Out( pk(~ka) )}}",fillcolor="#cdd998",style="filled",fontcolor="black",role="Undefined"];
+n22[label="#vk.2 : coerce[!KU( ~p )]",shape="ellipse"];
+n28[shape="record",label="{{<n23> !LtkAS( $A, ~ka )|<n24> !LtkI( $I, ~li )}|{<n25> #vr.2 : Serves_Setup[OnlyOnce( \<'serves', $A, $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $A, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I, $A )]\l}|{<n26> !Serves( $A, $I )|<n27> !Meta( $I, $A )}}",fillcolor="#afdc9a",style="filled",fontcolor="black",role="Undefined"];
+n29[label="#vf.3 : isend",shape="ellipse"];
+n30[label="#vk.3 : c_sign[!KU( SI3 )]",shape="ellipse"];
+n31[label="#vl.3 : irecv",shape="ellipse"];
+n37[shape="record",label="{{<n32> !LtkI( $I, ~li )|<n33> Fr( ~cn )}|{<n34> #vr.3 : ISS_Nonce_Gen[NonceIssued( $I, ~cn )]}|{<n35> !CNonce( $I, ~cn )|<n36> NonceReady( $I, ~cn )}}",fillcolor="#c5da98",style="filled",fontcolor="black",role="Undefined"];
+n38[label="#vk.4 : c_sign[!KU( SI6 )]",shape="ellipse"];
+n44[shape="record",label="{{<n39> In( \<$I, CR1, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$cfg, \<\<'dpop', pk(x), $I, 'credential', H1\>, SI6\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'openid4vci_proof', pk(x.1), $I, ~cn\>, SI3\>\l)\l|<n40> Fr( ~cid )}|{<n41> #vr.4 : Adv_TLS_Request[AdvTLSReq( $I )]}|{<n42> ReqTLS( $I, \<~cid, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<CR1, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, $cfg, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'dpop', pk(x), $I, 'credential', H1\>, SI6\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'openid4vci_proof', pk(x.1), $I, ~cn\>, SI3\>\l)\l|<n43> AdvConn( ~cid )}}",fillcolor="#a2dd9b",style="filled",fontcolor="black",role="Undefined"];
+n45[label="#vf.5 : isend",shape="ellipse"];
+n46[label="#vk.5 : c_sign[!KU( SI4 )]",shape="ellipse"];
+n51[shape="record",label="{{<n47> AdvConn( ~cid.1 )|<n48> RTRespTLS( \<~cid.1, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<TO1, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, ~rt\>\l)\l}|{<n49> #vr.5 : Adv_TLS_RTResp[AdvTLSResp( )]}|{<n50> Out( \<TO1, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, ~rt\> )}}",fillcolor="#bdda99",style="filled",fontcolor="black",role="Undefined"];
+n52[label="#vk.6 : coerce[!KU( SI2 )]",shape="ellipse"];
+n58[shape="record",label="{{<n53> In( \<$A, 'token_rt', 'authorization_code', ~code, cv, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<WA1, 'WP', 'CLIENT_ID', pk(~aik)\>, SI2\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'wallet_att_pop', 'CLIENT_ID', $A\>, SI5\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'dpop', pk(x), $A, 'token', 'no_ath'\>, SI4\>\l)\l|<n54> Fr( ~cid.1 )}|{<n55> #vr.6 : Adv_TLS_RTReq[AdvTLSReq( $A )]}|{<n56> RTReqTLS( $A, \<~cid.1, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'token_rt', 'authorization_code', ~code, cv, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<WA1, 'WP', 'CLIENT_ID', pk(~aik)\>, SI2\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'wallet_att_pop', 'CLIENT_ID', $A\>, SI5\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'dpop', pk(x), $A, 'token', 'no_ath'\>, SI4\>\l)\l|<n57> AdvConn( ~cid.1 )}}",fillcolor="#bbdb99",style="filled",fontcolor="black",role="Undefined"];
+n59[label="#vk.7 : c_sign[!KU( SI5 )]",shape="ellipse"];
+n69[shape="record",label="{{<n60> AS_Code( $A, ~code,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h(cv), 'ADV', $cfg,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$I.1\l)\l|<n61> RTReqTLS( $A, \<~cid.1, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'token_rt', 'authorization_code', ~code, cv, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<WA1, 'WP', 'CLIENT_ID', pk(~aik)\>, SI2\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'wallet_att_pop', 'CLIENT_ID', $A\>, SI5\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'dpop', pk(x), $A, 'token', 'no_ath'\>, SI4\>\l)\l|<n62> !LtkAS( $A, ~ka )|<n63> !PkWP( pk(~w) )|<n64> Fr( ~jti )|<n65> Fr( ~rt )}|{<n66> #vr.7 : AS_Token_AC_RT[CodeRedeemed( $A, ~code ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RefreshIssued( $A, ~rt, $I.1, 'ADV', $cfg ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RefreshIssuedOn( $A, ~rt, 'a' ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TokenIssued( $A, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, $I.1,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'ADV', $cfg, h(pk(x))\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TokenIssuedOn( $A, \<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\>, 'a'\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqPkce( h(cv), h(cv) ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqClientAtt( true, true ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqClientAtt( true, true ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqClientAtt( $A, $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EqDpop( true, true )]\l}|{<n67> !AS_RT( $A, ~rt, 'ADV',\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$cfg, $I.1, h(pk(x))\l)\l|<n68> RTRespTLS( \<~cid.1, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<TO1, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti\>, SI1\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~rt\>\l)\l}}",fillcolor="#b9db99",style="filled",fontcolor="black",role="Undefined"];
+n70[label="#vk.8 : coerce[!KU( ~aik )]",shape="ellipse"];
+n71[label="#vk.9 : coerce[!KU( ~jti )]",shape="ellipse"];
+n72[label="#vr.9 : d_0_fst",shape="ellipse"];
+n73[label="#vk.10 : coerce[!KU( ~cn )]",shape="ellipse"];
+n74[label="#vf.11 : isend",shape="ellipse"];
+n75[label="#vk.11 : c_h[!KU( H1 )]",shape="ellipse"];
+n84[shape="record",label="{{<n76> ReqTLS( $A, \<~c, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'authorize', 'ADV', ~p, 'authorize', 'CLIENT_ID', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'REDIRECT_URI', h(cv), st, $cfg, $I.1\>\l)\l|<n77> !ASAcct( 'ADV', $A,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~p\l)\l|<n78> !Serves( $A, $I.1 )|<n79> !LtkAS( $A, ~ka )|<n80> Fr( ~code )}|{<n81> #vr.11 : AS_Authorize_Adv[UserAuthorized( 'ADV', $A, $cfg, $I.1 ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CodeIssued( $A, ~code, 'ADV', $cfg, $I.1 ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CodeIssuedOn( $A, ~code, 'a' )]\l}|{<n82> AS_Code( $A, ~code, h(cv), 'ADV', $cfg, $I.1\l)\l|<n83> RespTLS( \<~c, 'a'\>, \<AU1, ~code, $A\> )}}",fillcolor="#b7db99",style="filled",fontcolor="black",role="Undefined"];
+n85[label="#vk.12 : c_pk[!KU( pk(x) )]",shape="ellipse"];
+n91[shape="record",label="{{<n86> Fr( ~w )}|{<n87> #vr.12 : WP_Setup[OnlyOnce( 'wallet_provider' ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WPKeyGen( ~w )]\l}|{<n88> !LtkWP( ~w )|<n89> !PkWP( pk(~w) )|<n90> Out( pk(~w) )}}",fillcolor="#b5db99",style="filled",fontcolor="black",role="Undefined"];
+n92[label="#vk.13 : c_pk[!KU( pk(x.1) )]",shape="ellipse"];
+n98[shape="record",label="{{<n93> In( \<$A, 'authorize', 'ADV', ~p, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h(cv), st, $cfg, $I.1\>\l)\l|<n94> Fr( ~c )}|{<n95> #vr.13 : Adv_TLS_Request[AdvTLSReq( $A )]}|{<n96> ReqTLS( $A, \<~c, 'a'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'authorize', 'ADV', ~p, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(cv), st, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$cfg, $I.1\>\l)\l|<n97> AdvConn( ~c )}}",fillcolor="#a2dd9b",style="filled",fontcolor="black",role="Undefined"];
+n99[label="#vk.14 : c_h[!KU( h(cv) )]",shape="ellipse"];
+n103[shape="record",label="{{<n100> Fr( ~p )}|{<n101> #vr.14 : ASAccount_Setup[OnlyOnce( \<'acct', 'ADV', $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASAccount( 'ADV', $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PwdIs( 'ADV', $A, ~p )]\l}|{<n102> !ASAcct( 'ADV', $A, ~p )}}",fillcolor="#b1dc9a",style="filled",fontcolor="black",role="Undefined"];
+n104[label="#vk.15 : c_h[!KU( h(pk(x)) )]",shape="ellipse"];
+n110[shape="record",label="{{<n105> !LtkAS( $A, ~ka )|<n106> !LtkI( $I.1, ~li.1 )}|{<n107> #vr.15 : Serves_Setup[OnlyOnce( \<'serves', $A, $I.1\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $A, $I.1 ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I.1, $A )]\l}|{<n108> !Serves( $A, $I.1 )|<n109> !Meta( $I.1, $A )}}",fillcolor="#afdc9a",style="filled",fontcolor="black",role="Undefined"];
+n111[label="#vf.16 : isend",shape="ellipse"];
+n112[label="#vk.16 : coerce[!KU( pk(~aik) )]",shape="ellipse"];
+n118[shape="record",label="{{<n113> Fr( ~li.1 )}|{<n114> #vr.16 : Issuer_Setup[OnlyOnce( \<'issuer', $I.1\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IssuerKeyGen( $I.1, ~li.1 )]\l}|{<n115> !LtkI( $I.1, ~li.1 )|<n116> !PkI( $I.1, pk(~li.1) )|<n117> Out( pk(~li.1) )}}",fillcolor="#addc9a",style="filled",fontcolor="black",role="Undefined"];
+n123[shape="record",label="{{<n119> AdvConn( ~c )|<n120> RespTLS( \<~c, 'a'\>, \<AU1, ~code, $A\> )}|{<n121> #vr.17 : Adv_TLS_Response[AdvTLSResp( )]}|{<n122> Out( \<AU1, ~code, $A\> )}}",fillcolor="#a4dd9b",style="filled",fontcolor="black",role="Undefined"];
+n127[shape="record",label="{{<n124> !ASAcct( 'ADV', $A, ~p )}|{<n125> #vr.20 : Adv_OwnPwd[AdvOwnAccount( $A )]}|{<n126> Out( ~p )}}",fillcolor="#a9dd9a",style="filled",fontcolor="black",role="Undefined"];
+n133[shape="record",label="{{<n128> Fr( ~aik )|<n129> !LtkWP( ~w )}|{<n130> #vr.21 : Adv_Instance[AdvInstance( pk(~aik) )]}|{<n131> Out( ~aik )|<n132> Out( \<\<WA1, 'WP', 'CLIENT_ID', pk(~aik)\>, SI2\> )}}",fillcolor="#a6dd9a",style="filled",fontcolor="black",role="Undefined"];
+n134[label="#vr.23 : d_0_fst",shape="ellipse"];
+n135[label="#vr.24 : d_0_snd",shape="ellipse"];
+n136[label="#vr.25 : d_0_snd",shape="ellipse"];
+n137[label="#vr.26 : d_0_snd",shape="ellipse"];
+n138[label="#vr.27 : d_0_snd",shape="ellipse"];
+n139[label="#vr.28 : d_0_snd",shape="ellipse"];
+n144[shape="record",label="{{<n140> AdvConn( ~cid.2 )|<n141> RespTLS( \<~cid.2, 'a'\>, \<NO2, ~cn\> )}|{<n142> #vr.30 : Adv_TLS_Response[AdvTLSResp( )]}|{<n143> Out( \<NO2, ~cn\> )}}",fillcolor="#a4dd9b",style="filled",fontcolor="black",role="Undefined"];
+n150[shape="record",label="{{<n145> In( \<$I, NO1\> )|<n146> Fr( ~cid.2 )}|{<n147> #vr.31 : Adv_TLS_Request[AdvTLSReq( $I )]}|{<n148> ReqTLS( $I, \<~cid.2, 'a'\>, NO1 )|<n149> AdvConn( ~cid.2 )}}",fillcolor="#a2dd9b",style="filled",fontcolor="black",role="Undefined"];
+n155[shape="record",label="{{<n151> ReqTLS( $I, \<~cid.2, 'a'\>, NO1 )|<n152> NonceReady( $I, ~cn )}|{<n153> #vr.32 : ISS_Nonce[NonceServed( $I, ~cn )]}|{<n154> RespTLS( \<~cid.2, 'a'\>, \<NO2, ~cn\> )}}",fillcolor="#a0dd9b",style="filled",fontcolor="black",role="Undefined"];
+n156[label="#vr.34 : d_0_fst",shape="ellipse"];
+n157[label="#vr.35 : d_0_snd",shape="ellipse"];
+n158[label="#vr.36 : d_0_snd",shape="ellipse"];
+n159[label="!KU( cv ) @ #vk.76",shape="ellipse",color="gray"];
+n160[label="!KU( st ) @ #vk.89",shape="ellipse",color="gray"];
+n161[label="!KU( x.1 ) @ #vk.90",shape="ellipse",color="gray"];
+n162[label="!KU( x ) @ #vk.91",shape="ellipse",color="gray"];
+n14:n11 -> n7:n2[style="bold",weight="10.0",color="gray50"];
+n14:n11 -> n28:n24[style="bold",weight="10.0",color="gray50"];
+n14:n11 -> n37:n32[style="bold",weight="10.0",color="gray50"];
+n21:n18 -> n28:n23[style="bold",weight="10.0",color="gray50"];
+n21:n18 -> n69:n62[style="bold",weight="10.0",color="gray50"];
+n21:n18 -> n84:n79[style="bold",weight="10.0",color="gray50"];
+n21:n18 -> n110:n105[style="bold",weight="10.0",color="gray50"];
+n21:n19 -> n7:n3[style="bold",weight="10.0",color="gray50"];
+n28:n26 -> n7:n4[style="bold",weight="10.0",color="gray50"];
+n29 -> n44:n39[color="gray30"];
+n31 -> n52[color="orangered2"];
+n31 -> n156[color="orangered2"];
+n37:n35 -> n7:n1[style="bold",weight="10.0",color="gray50"];
+n37:n36 -> n155:n152[style="bold",weight="10.0"];
+n44:n42 -> n7:n0[style="bold",weight="10.0"];
+n45 -> n58:n53[color="gray30"];
+n51:n50 -> n72[color="orangered2"];
+n58:n56 -> n69:n61[style="bold",weight="10.0"];
+n58:n57 -> n51:n47[style="bold",weight="10.0"];
+n69:n68 -> n51:n48[style="bold",weight="10.0"];
+n72 -> n8[color="orangered2"];
+n72 -> n134[color="orangered2"];
+n74 -> n98:n93[color="gray30"];
+n84:n82 -> n69:n60[style="bold",weight="10.0"];
+n84:n83 -> n123:n120[style="bold",weight="10.0"];
+n91:n88 -> n133:n129[style="bold",weight="10.0",color="gray50"];
+n91:n89 -> n69:n63[style="bold",weight="10.0",color="gray50"];
+n98:n96 -> n84:n76[style="bold",weight="10.0"];
+n98:n97 -> n123:n119[style="bold",weight="10.0"];
+n103:n102 -> n84:n77[style="bold",weight="10.0",color="gray50"];
+n103:n102 -> n127:n124[style="bold",weight="10.0",color="gray50"];
+n110:n108 -> n84:n78[style="bold",weight="10.0",color="gray50"];
+n111 -> n150:n145[color="gray30"];
+n118:n115 -> n110:n106[style="bold",weight="10.0",color="gray50"];
+n123:n122 -> n15[color="orangered2"];
+n127:n126 -> n22[color="orangered2"];
+n133:n131 -> n70[color="orangered2"];
+n133:n132 -> n31[color="gray30"];
+n134 -> n135[color="orangered2"];
+n135 -> n136[color="orangered2"];
+n136 -> n137[color="orangered2"];
+n137 -> n138[color="orangered2"];
+n138 -> n139[color="orangered2"];
+n139 -> n71[color="orangered2"];
+n144:n143 -> n73[color="orangered2"];
+n150:n148 -> n155:n151[style="bold",weight="10.0"];
+n150:n149 -> n144:n140[style="bold",weight="10.0"];
+n155:n154 -> n144:n141[style="bold",weight="10.0"];
+n156 -> n157[color="orangered2"];
+n157 -> n158[color="orangered2"];
+n158 -> n112[color="orangered2"];
+n8 -> n29[color="red",style="dashed"];
+n8 -> n75[color="red",style="dashed"];
+n15 -> n45[color="red",style="dashed"];
+n22 -> n74[color="red",style="dashed"];
+n30 -> n29[color="red",style="dashed"];
+n31 -> n45[color="red",style="dashed"];
+n38 -> n29[color="red",style="dashed"];
+n46 -> n45[color="red",style="dashed"];
+n52 -> n45[color="red",style="dashed"];
+n59 -> n45[color="red",style="dashed"];
+n70 -> n59[color="red",style="dashed"];
+n71 -> n29[color="red",style="dashed"];
+n71 -> n75[color="red",style="dashed"];
+n72 -> n29[color="red",style="dashed"];
+n72 -> n75[color="red",style="dashed"];
+n73 -> n29[color="red",style="dashed"];
+n73 -> n30[color="red",style="dashed"];
+n75 -> n29[color="red",style="dashed"];
+n75 -> n38[color="red",style="dashed"];
+n85 -> n29[color="red",style="dashed"];
+n85 -> n38[color="red",style="dashed"];
+n85 -> n45[color="red",style="dashed"];
+n85 -> n46[color="red",style="dashed"];
+n85 -> n104[color="red",style="dashed"];
+n92 -> n29[color="red",style="dashed"];
+n92 -> n30[color="red",style="dashed"];
+n99 -> n74[color="red",style="dashed"];
+n104 -> n29[color="red",style="dashed"];
+n104 -> n75[color="red",style="dashed"];
+n112 -> n45[color="red",style="dashed"];
+n134 -> n29[color="red",style="dashed"];
+n134 -> n75[color="red",style="dashed"];
+n135 -> n29[color="red",style="dashed"];
+n135 -> n75[color="red",style="dashed"];
+n136 -> n29[color="red",style="dashed"];
+n136 -> n75[color="red",style="dashed"];
+n137 -> n29[color="red",style="dashed"];
+n137 -> n75[color="red",style="dashed"];
+n138 -> n29[color="red",style="dashed"];
+n138 -> n75[color="red",style="dashed"];
+n139 -> n29[color="red",style="dashed"];
+n139 -> n75[color="red",style="dashed"];
+n156 -> n45[color="red",style="dashed"];
+n157 -> n45[color="red",style="dashed"];
+n158 -> n45[color="red",style="dashed"];
+n159 -> n45[color="red",style="dashed"];
+n159 -> n99[color="red",style="dashed"];
+n160 -> n74[color="red",style="dashed"];
+n161 -> n30[color="red",style="dashed"];
+n161 -> n92[color="red",style="dashed"];
+n162 -> n38[color="red",style="dashed"];
+n162 -> n46[color="red",style="dashed"];
+n162 -> n85[color="red",style="dashed"];
+{
+rank="sink";
+n163[shape="plain",label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="3" CELLPADDING="1"><TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">AU1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'authz_response'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">CR1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'credential_request'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">NO1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'nonce_request'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">NO2</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'nonce_response'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti&gt;, ~ka)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">H1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">h(&lt;&lt;'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti&gt;, SI1&gt;)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI3</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'openid4vci_proof', pk(x.1), $I, ~cn&gt;, x.1)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI4</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'dpop', pk(x), $A, 'token', 'no_ath'&gt;, x)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI5</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'wallet_att_pop', 'CLIENT_ID', $A&gt;, ~aik)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI6</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'dpop', pk(x), $I, 'credential', H1&gt;, x)</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">TO1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'token_response_rt'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">WA1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'wallet_attestation'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI2</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;WA1, 'WP', 'CLIENT_ID', pk(~aik)&gt;, ~w)</TD></TR></TABLE>>];
+
+}
+n7:n5 -> n163[style="invis"];
+
+}

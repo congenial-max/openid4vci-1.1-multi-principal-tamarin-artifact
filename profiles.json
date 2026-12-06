@@ -1,0 +1,1409 @@
+{
+  "schema_version": 1,
+  "description": "Self-contained profile, target-lemma, and Stage-2 falsification routing specification for the 64-profile (55 adversarial + 9 EXEC) multi-principal OpenID4VCI 1.1 Tamarin campaign.",
+  "core_properties": [
+    "holder_binding",
+    "holder_binding_cross",
+    "proof_subject",
+    "auth_issuance",
+    "token_for_issuer",
+    "proof_for_issuer",
+    "wallet_receives_own",
+    "issuance_agreement",
+    "one_issuance_per_key",
+    "issuer_state_origin"
+  ],
+  "sanity_lemmas": [
+    "sanity_code_single_use",
+    "sanity_pac_single_use",
+    "sanity_wallet_uses_serving_as"
+  ],
+  "profiles": {
+    "AC_AS_NO_ISS": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "AS_NO_ISS"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_noiss_reply"
+      ],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "AC_ATT_PROOF": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP",
+        "ATT_PROOF"
+      ],
+      "canonical_exec": [
+        "exec_att_proof"
+      ],
+      "canonical_reaches": [
+        "reach_cap_key_att"
+      ],
+      "direct_falsify": [
+        "issuance_agreement",
+        "one_issuance_per_key",
+        "proof_for_issuer",
+        "proof_subject"
+      ]
+    },
+    "AC_ATT_PROOF_AUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP",
+        "ATT_PROOF",
+        "ATT_PROOF_AUD"
+      ],
+      "canonical_exec": [
+        "exec_att_proof"
+      ],
+      "canonical_reaches": [
+        "reach_cap_key_att"
+      ],
+      "direct_falsify": []
+    },
+    "AC_DEFERRED_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "DEFERRED",
+        "DEFERRED_TOKAUD"
+      ],
+      "canonical_exec": [
+        "exec_deferred"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply",
+        "reach_cap_defer_read",
+        "reach_cap_defer_reply",
+        "reach_cap_defer_tx_reply"
+      ],
+      "direct_falsify": []
+    },
+    "AC_DEFERRED_noDEFAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "DEFERRED"
+      ],
+      "canonical_exec": [
+        "exec_deferred"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "token_for_issuer"
+      ]
+    },
+    "AC_DEFERRED_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "DEFERRED"
+      ],
+      "canonical_exec": [
+        "exec_deferred"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "token_for_issuer"
+      ]
+    },
+    "AC_FC_FULL_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "FRONT_CHANNEL",
+        "FRONT_CHANNEL_REQ"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_fc_req"
+      ],
+      "direct_falsify": [
+        "holder_binding",
+        "proof_subject",
+        "wallet_receives_own"
+      ]
+    },
+    "AC_FC_PAR_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "FRONT_CHANNEL"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "AC_FC_PAR_noPKCE": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "FRONT_CHANNEL"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "holder_binding_cross",
+        "proof_subject",
+        "wallet_receives_own"
+      ]
+    },
+    "AC_ISSUER_STATE": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "ISSUER_STATE"
+      ],
+      "canonical_exec": [
+        "exec_istate"
+      ],
+      "canonical_reaches": [
+        "reach_cap_istate_adv",
+        "reach_cap_istate_read",
+        "reach_cap_redirect_read",
+        "reach_cap_token_reply"
+      ],
+      "direct_falsify": [
+        "issuer_state_origin"
+      ]
+    },
+    "AC_ISSUER_STATE_BIND": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "ISSUER_STATE",
+        "ISSUER_STATE_BIND"
+      ],
+      "canonical_exec": [
+        "exec_istate"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "AC_ISSUER_STATE_BIND_noISS": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "ISSUER_STATE",
+        "ISSUER_STATE_BIND"
+      ],
+      "canonical_exec": [
+        "exec_istate"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply"
+      ],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "AC_META_SCOPE_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST",
+        "SCOPE_ONLY"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_redirect_read",
+        "reach_cap_scope_adv",
+        "reach_cap_scope_read"
+      ],
+      "direct_falsify": [
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "AC_META_SCOPE_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST",
+        "SCOPE_ONLY"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "AC_META_SCOPE_noHTU": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST",
+        "SCOPE_ONLY"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "AC_META_SCOPE_noISS": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST",
+        "SCOPE_ONLY"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply"
+      ],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "AC_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply"
+      ],
+      "direct_falsify": []
+    },
+    "AC_REFRESH_REC": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "REFRESH"
+      ],
+      "canonical_exec": [
+        "exec_refresh"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply",
+        "reach_cap_refresh_read",
+        "reach_cap_rt_read",
+        "reach_cap_tls_refreq",
+        "reach_cap_token_rt_reply"
+      ],
+      "direct_falsify": []
+    },
+    "AC_REFRESH_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "REFRESH"
+      ],
+      "canonical_exec": [
+        "exec_refresh"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "token_for_issuer"
+      ]
+    },
+    "AC_noCLIENTATT": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "AC_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "AC_noISS": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "AC_noNONCE": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "AC_noPKCE": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "AC_noPROOFAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "issuance_agreement",
+        "one_issuance_per_key",
+        "proof_for_issuer",
+        "proof_subject"
+      ]
+    },
+    "AC_noPROOFAUD_noNONCE": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "issuance_agreement",
+        "one_issuance_per_key",
+        "proof_for_issuer",
+        "proof_subject"
+      ]
+    },
+    "AC_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "token_for_issuer"
+      ]
+    },
+    "AC_noTOKAUD_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "holder_binding",
+        "token_for_issuer"
+      ]
+    },
+    "AC_noTOKAUD_noHTU": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "holder_binding",
+        "token_for_issuer"
+      ]
+    },
+    "EXEC_AC": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_any_flow",
+        "exec_shared_as",
+        "exec_two_issuers"
+      ]
+    },
+    "EXEC_AC_noNONCE": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_any_flow",
+        "exec_two_issuers"
+      ]
+    },
+    "EXEC_ATT_PROOF": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP",
+        "ATT_PROOF",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_att_proof"
+      ]
+    },
+    "EXEC_DEFERRED": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "DEFERRED",
+        "DEFERRED_TOKAUD",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_deferred"
+      ]
+    },
+    "EXEC_FULL_TXISSUER": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_any_flow",
+        "exec_pac",
+        "exec_shared_as",
+        "exec_two_issuers"
+      ]
+    },
+    "EXEC_ISSUER_STATE": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "ISSUER_STATE",
+        "ISSUER_STATE_BIND",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_istate"
+      ]
+    },
+    "EXEC_PAC_TXISSUER": {
+      "kind": "exec",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_any_flow",
+        "exec_pac"
+      ]
+    },
+    "EXEC_PAC_noTXCODE": {
+      "kind": "exec",
+      "flags": [
+        "PAC",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_any_flow",
+        "exec_pac"
+      ]
+    },
+    "EXEC_REFRESH": {
+      "kind": "exec",
+      "flags": [
+        "AC",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "REFRESH",
+        "EXEC"
+      ],
+      "exec_lemmas": [
+        "exec_refresh"
+      ]
+    },
+    "FULL_TXISSUER": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [
+        "reach_cap_authz_reply",
+        "reach_cap_cred_reply",
+        "reach_cap_redirect_read",
+        "reach_cap_reveal_pwd",
+        "reach_cap_sms_inject",
+        "reach_cap_sms_read",
+        "reach_cap_token_reply",
+        "reach_cap_wallet_keys"
+      ],
+      "direct_falsify": []
+    },
+    "FULL_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "FULL_noISS": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "FULL_noPROOFAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "issuance_agreement",
+        "one_issuance_per_key",
+        "proof_for_issuer",
+        "proof_subject"
+      ]
+    },
+    "FULL_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "holder_binding",
+        "token_for_issuer"
+      ]
+    },
+    "FULL_noTXISSUER": {
+      "kind": "adversarial",
+      "flags": [
+        "AC",
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "PKCE",
+        "CLIENT_ATT",
+        "ISS_CHECK",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_any_flow"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_LOC_DPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "PAC_LOC"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_LOC_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "PAC_LOC"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_META_DPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "PAC_META_TXISSUER": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "PAC_META_TXISSUER_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "PAC_META_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "PAC_META_noHTU": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "META_DISHONEST"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding",
+        "sanity_wallet_uses_serving_as"
+      ]
+    },
+    "PAC_TXENDPOINT_noHTU": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "TXCODE_ENDPOINT"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_TXISSUER": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "PAC_TXISSUER_ANON": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "PAC_TXISSUER_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "PAC_TXISSUER_noNONCE": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": []
+    },
+    "PAC_TXISSUER_noPROOFAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "issuance_agreement",
+        "one_issuance_per_key",
+        "proof_for_issuer",
+        "proof_subject"
+      ]
+    },
+    "PAC_TXISSUER_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "holder_binding",
+        "token_for_issuer"
+      ]
+    },
+    "PAC_TXISSUER_noTOKAUD_TENANTSCOPED": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "TXCODE_ISSUER",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP",
+        "TENANT_SCOPED"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [
+        "reach_cap_token_reply"
+      ],
+      "direct_falsify": []
+    },
+    "PAC_noDPOP": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_noHTU": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    },
+    "PAC_noTOKAUD": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "auth_issuance",
+        "holder_binding",
+        "token_for_issuer"
+      ]
+    },
+    "PAC_noTXCODE": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [
+        "reach_cap_tenant_preauth"
+      ],
+      "direct_falsify": [
+        "holder_binding",
+        "holder_binding_cross",
+        "proof_subject",
+        "wallet_receives_own"
+      ]
+    },
+    "PAC_noTXISSUER": {
+      "kind": "adversarial",
+      "flags": [
+        "PAC",
+        "TXCODE",
+        "PAC_CLIENT_ATT",
+        "DPOP",
+        "DPOP_HTU",
+        "TOKEN_AUD",
+        "PROOF_AUD",
+        "NONCE_EP"
+      ],
+      "canonical_exec": [
+        "exec_pac"
+      ],
+      "canonical_reaches": [],
+      "direct_falsify": [
+        "holder_binding"
+      ]
+    }
+  }
+}

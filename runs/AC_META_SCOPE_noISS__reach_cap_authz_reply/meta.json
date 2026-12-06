@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_META_SCOPE_noISS",
+  "lemma": "reach_cap_authz_reply",
+  "quant": "exists-trace",
+  "outcome": "verified (12 steps)",
+  "steps": 12,
+  "wall_s": 141.95,
+  "rss_kb": 13270732,
+  "trace": "yes",
+  "method": "auto_seqdfs",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST",
+    "SCOPE_ONLY"
+  ]
+}

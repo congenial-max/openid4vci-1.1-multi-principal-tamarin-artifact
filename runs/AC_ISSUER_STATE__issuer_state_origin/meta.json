@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_ISSUER_STATE",
+  "lemma": "issuer_state_origin",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (10 steps)",
+  "steps": 10,
+  "wall_s": 126.3,
+  "rss_kb": 6844688,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "ISSUER_STATE"
+  ]
+}

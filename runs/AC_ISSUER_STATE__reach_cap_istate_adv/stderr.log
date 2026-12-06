@@ -1,0 +1,85 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $A, <~c, 'a'>,        <'authorize_istate', $U, pwd, 'authorize_istate', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I, ist>) ▶₀ #r
+1: !ASAcct( $U, $A, pwd ) ▶₁ #r
+2: !Serves( $A, $I ) ▶₂ #r
+3: !LtkAS( $A, ka ) ▶₃ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !ASAcct( $U, $A, pwd ) ▶₁ #r
+1: !Serves( $A, $I ) ▶₂ #r
+2: !LtkAS( $A, ka ) ▶₃ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Serves( $A, $I ) ▶₂ #r
+1: !LtkAS( $A, ka ) ▶₃ #r
+2: !KU( ~p ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $A, ka ) ▶₃ #r
+1: !KU( ~p ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As, ka.1 ) ▶₀ #r.1
+1: !KU( ~cidu ) @ #vk.24
+2: !KU( ~st.1 ) @ #vk.28
+3: U_ua( $U, ~cidu, $A.1, $As ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

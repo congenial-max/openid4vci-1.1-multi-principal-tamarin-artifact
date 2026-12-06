@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "profile": "AC_noPROOFAUD_noNONCE",
+  "lemma": "witness_proof_replay",
+  "quant": "exists-trace",
+  "outcome": "verified (36 steps)",
+  "steps": 36,
+  "wall_s": 80.27,
+  "rss_kb": 2631596,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD"
+  ]
+}

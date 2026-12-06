@@ -1,0 +1,631 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ #g #i.   (BindingKeyGen( $U, pk(~bsk) ) @ #g) ∧   (IssuerIssues( $I, $U, $cfg, pk(~bsk),                  <<'credential', $I, $cfg, $U, pk(~bsk)>,                    sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>    ) @ #i)  ∧   (#g < #w) ∧ (#i < #w))  ∥ (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #w)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A ) ▶₁ #s
+3: !ASAcct( $U, $A, pwd ) ▶₂ #s
+4: DeferredTx( $I, ~txid, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #d
+5: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+6: !LtkI( $I, li ) ▶₂ #d
+7: !PkAS( $A.1, pk(x.1) ) ▶₃ #d
+8: !Serves( $A.1, $I ) ▶₄ #d
+9: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+10: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+11: !PkI( $I, pk(x.2) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+4
+9
+5
+10
+1
+2
+3
+6
+7
+8
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.1 ) ▶₁ #s
+2: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+3: DeferredTx( $I, ~txid, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #d
+4: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+5: !LtkI( $I, li ) ▶₂ #d
+6: !PkAS( $A, pk(x.1) ) ▶₃ #d
+7: !Serves( $A, $I ) ▶₄ #d
+8: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+9: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+10: !PkI( $I, pk(x.2) ) ▶₂ #w
+11: W_tok( $U, ~cid.1, ~cidn, $I.1, $A.2, $cfg.1, ~dsk.1 ) ▶₀ #g
+12: RespTLS( <~cid.1, 'h'>, <'token_response', at> ) ▶₁ #g
+13: RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ) ▶₂ #g
+14: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid.1, paud.1) ▶₀ #i
+15: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>,              sign(<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>, x.4)            >,             ~txid.1,             <'dpop', pk(x.3), $I, 'deferred',              h(<<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>,                 sign(<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>, x.4)               >)            >,             sign(<'dpop', pk(x.3), $I, 'deferred',                   h(<<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>,                      sign(<'access_token', $A.3, $I, $U, $cfg, h(pk(x.3)), jti.1>, x.4)                    >)                 >,                 x.3)           >) ▶₁ #i
+16: !LtkI( $I, x.2 ) ▶₂ #i
+17: !PkAS( $A.3, pk(x.4) ) ▶₃ #i
+18: !Serves( $A.3, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+8
+11
+14
+4
+9
+12
+13
+15
+0
+1
+2
+5
+6
+7
+10
+16
+17
+18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ #w.   (WalletCredConn( $U, $I, pk(~bsk), <~cid3, 'h'> ) @ #w)  ∧   #w < #d)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #d)  ∥ (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #d)
+1:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r) ∧ #r < #vr)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr)
+2: !Wallet( $U, ~wik ) ▶₀ #s
+3: !Meta( $I, $A.3 ) ▶₁ #s
+4: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+5: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+6: !LtkI( $I, li ) ▶₂ #d
+7: !PkAS( $A, pk(x.1) ) ▶₃ #d
+8: !Serves( $A, $I ) ▶₄ #d
+9: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+10: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+11: !PkI( $I, pk(x.4) ) ▶₂ #w
+12: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+13: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+14: !LtkI( $I, x.4 ) ▶₂ #i
+15: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+16: !Serves( $A.2, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+9
+12
+5
+10
+13
+2
+3
+4
+6
+7
+8
+11
+14
+15
+16
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.1 ) ▶₁ #s
+2: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+3: DeferredTx( $I, ~txid, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #d
+4: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+5: !LtkI( $I, li ) ▶₂ #d
+6: !PkAS( $A, pk(x.1) ) ▶₃ #d
+7: !Serves( $A, $I ) ▶₄ #d
+8: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+9: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.2)>) ▶₁ #w
+10: !PkI( $I, pk(x.2) ) ▶₂ #w
+11: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+3
+8
+4
+9
+0
+1
+2
+5
+6
+7
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r) ∧ #r < #vr)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A.3 ) ▶₁ #s
+3: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+4: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+5: !LtkI( $I, li ) ▶₂ #d
+6: !PkAS( $A, pk(x.1) ) ▶₃ #d
+7: !Serves( $A, $I ) ▶₄ #d
+8: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+9: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+10: !PkI( $I, pk(x.4) ) ▶₂ #w
+11: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+12: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+13: !LtkI( $I, x.4 ) ▶₂ #i
+14: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+15: !Serves( $A.2, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+8
+11
+4
+9
+12
+1
+2
+3
+5
+6
+7
+10
+13
+14
+15
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+8: !PkI( $I, pk(x.4) ) ▶₂ #w
+9: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+10: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+11: !LtkI( $I, x.4 ) ▶₂ #i
+12: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+13: !Serves( $A.2, $I ) ▶₄ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+3
+7
+10
+0
+1
+2
+4
+5
+6
+8
+11
+12
+13
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.2 ) ▶₁ #s
+2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, li)>) ▶₁ #w
+8: !PkI( $I, pk(li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+7
+0
+1
+2
+4
+5
+6
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+15: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r) ∧ #r < #vr)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A.3 ) ▶₁ #s
+3: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+4: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+5: !LtkI( $I, li ) ▶₂ #d
+6: !PkAS( $A, pk(x.1) ) ▶₃ #d
+7: !Serves( $A, $I ) ▶₄ #d
+8: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+9: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+10: !PkI( $I, pk(x.4) ) ▶₂ #w
+11: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+12: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+13: !LtkI( $I, x.4 ) ▶₂ #i
+14: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+15: !Serves( $A.2, $I ) ▶₄ #i
+16: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+16
+8
+11
+4
+9
+12
+1
+2
+3
+5
+6
+7
+10
+13
+14
+15
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+15: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+15: CompromiseWallet( $U ) @ #r
+16: CompromiseWallet( $U ) @ #r.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+16
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I, cfg, pk(~bsk), ~cn ) @ #r) ∧ #r < #vr)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr)
+1: !Wallet( $U, ~wik ) ▶₀ #s
+2: !Meta( $I, $A.3 ) ▶₁ #s
+3: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+4: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+5: !LtkI( $I, li ) ▶₂ #d
+6: !PkAS( $A, pk(x.1) ) ▶₃ #d
+7: !Serves( $A, $I ) ▶₄ #d
+8: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+9: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+10: !PkI( $I, pk(x.4) ) ▶₂ #w
+11: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+12: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+13: !LtkI( $I, x.4 ) ▶₂ #i
+14: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+15: !Serves( $A.2, $I ) ▶₄ #i
+16: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+16
+8
+11
+4
+9
+12
+1
+2
+3
+5
+6
+7
+10
+13
+14
+15
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+15: CompromiseIssuer( $I ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.3 ) ▶₁ #s
+2: !ASAcct( $U, $A.3, pwd ) ▶₂ #s
+3: DefReqTLS( $I, cid,           <'deferred_request',             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>,             ~txid,             <'dpop', pk(x), $I, 'deferred',              h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)            >,             sign(<'dpop', pk(x), $I, 'deferred',                   h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>,                      sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, x.1)>)                 >,                 x)           >) ▶₁ #d
+4: !LtkI( $I, li ) ▶₂ #d
+5: !PkAS( $A, pk(x.1) ) ▶₃ #d
+6: !Serves( $A, $I ) ▶₄ #d
+7: W_cred_def( $U, ~cid4, $I, $cfg, ~bsk ) ▶₀ #w
+8: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x.4)>) ▶₁ #w
+9: !PkI( $I, pk(x.4) ) ▶₂ #w
+10: DeferredTx( $I, ~txid.1, $U, $cfg, pk(~bsk), orig_cid, paud ) ▶₀ #i
+11: DefReqTLS( $I, cid.2,           <'deferred_request',             <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,              sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)            >,             ~txid.1,             <'dpop', pk(x.2), $I, 'deferred',              h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                 sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)               >)            >,             sign(<'dpop', pk(x.2), $I, 'deferred',                   h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>,                      sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.2)), jti.2>, x.3)                    >)                 >,                 x.2)           >) ▶₁ #i
+12: !LtkI( $I, x.4 ) ▶₂ #i
+13: !PkAS( $A.2, pk(x.3) ) ▶₃ #i
+14: !Serves( $A.2, $I ) ▶₄ #i
+15: CompromiseIssuer( $I ) @ #r
+16: CompromiseWallet( $U ) @ #r.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+16
+7
+10
+3
+8
+11
+0
+1
+2
+4
+5
+6
+9
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.1 ) ▶₁ #s
+2: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+3: !LtkI( $I, li ) ▶₂ #d
+4: !PkAS( $A, pk(~ka) ) ▶₃ #d
+5: !Serves( $A, $I ) ▶₄ #d
+6: DefRespTLS( <~cid4, 'h'>,            <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,              sign(<'credential', $I, $cfg, $U, pk(~bsk)>, li)>) ▶₁ #w
+7: !PkI( $I, pk(li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+2
+3
+4
+5
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !Meta( $I, $A.1 ) ▶₁ #s
+2: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+3: !PkI( $I, pk(~li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Meta( $I, $A.1 ) ▶₁ #s
+1: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+2: !PkI( $I, pk(~li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !ASAcct( $U, $A.1, pwd ) ▶₂ #s
+1: !PkI( $I, pk(~li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkI( $I, pk(~li) ) ▶₂ #w
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

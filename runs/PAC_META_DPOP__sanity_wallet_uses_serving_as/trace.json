@@ -1,0 +1,2986 @@
+{
+    "graphs": [
+        {
+            "jgAbbrevs": [
+                {
+                    "jgaAbbrev": {
+                        "jgnConst": "SI1"
+                    },
+                    "jgaExpansion": {
+                        "jgnFunct": "sign",
+                        "jgnParams": [
+                            {
+                                "jgnFunct": "pair",
+                                "jgnParams": [
+                                    {
+                                        "jgnConst": "'wallet_attestation'"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'WP'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'CLIENT_ID'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pk",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "~wik"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pk(~wik)"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                    }
+                                ],
+                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                            },
+                            {
+                                "jgnConst": "~w"
+                            }
+                        ],
+                        "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                    },
+                    "jgaTerm": {
+                        "jgnFunct": "sign",
+                        "jgnParams": [
+                            {
+                                "jgnFunct": "pair",
+                                "jgnParams": [
+                                    {
+                                        "jgnConst": "'wallet_attestation'"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'WP'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'CLIENT_ID'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pk",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "~wik"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pk(~wik)"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                    }
+                                ],
+                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                            },
+                            {
+                                "jgnConst": "~w"
+                            }
+                        ],
+                        "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                    }
+                }
+            ],
+            "jgClusters": [],
+            "jgDirected": true,
+            "jgEdges": [
+                {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf:c0",
+                    "jgeTarget": "#s:p3"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr:c0",
+                    "jgeTarget": "#s:p0"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr:c1",
+                    "jgeTarget": "#s:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.1:c0",
+                    "jgeTarget": "#vr:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.1:c0",
+                    "jgeTarget": "#vr.11:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.2:c0",
+                    "jgeTarget": "#s:p2"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.3:c1",
+                    "jgeTarget": "#vr.2:p0"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.4:c0",
+                    "jgeTarget": "#vr.2:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.5:c0",
+                    "jgeTarget": "#vr.3:p0"
+                },
+                {
+                    "jgeRelation": "ProtoFact",
+                    "jgeSource": "#vr.6:c1",
+                    "jgeTarget": "#s:p4"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.7:c0",
+                    "jgeTarget": "#vr.6:p0"
+                },
+                {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.8:c0",
+                    "jgeTarget": "#vr.6:p3"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.8:c0",
+                    "jgeTarget": "#vr.6:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.9:c0",
+                    "jgeTarget": "#vr.6:p2"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.9:c0",
+                    "jgeTarget": "#vr.8:p1"
+                },
+                {
+                    "jgeRelation": "PersistentFact",
+                    "jgeSource": "#vr.10:c0",
+                    "jgeTarget": "#vr.8:p0"
+                },
+                {
+                    "jgeRelation": "KFact",
+                    "jgeSource": "#vr.11:c0",
+                    "jgeTarget": "#vk:p0"
+                },
+                {
+                    "jgeRelation": "LessAtoms",
+                    "jgeSource": "#vk",
+                    "jgeTarget": "#vf"
+                }
+            ],
+            "jgLabel": "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_sanity_wallet_uses_serving_as-Wallet_Setup-Wallet_Setup-Meta_Dishonest-ISS_Portal-Adv_Instance",
+            "jgNodes": [
+                {
+                    "jgnId": "#s",
+                    "jgnLabel": "W_Start_PAC",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "WalletStart",
+                                "jgnFactShow": "WalletStart( $U, $I, $A, $cfg )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "$cfg"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "WalletPacTokenReq",
+                                "jgnFactShow": "WalletPacTokenReq( $U, $I, $A, ~pac )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "DpopKeyGen",
+                                "jgnFactShow": "DpopKeyGen( $U, ~dsk )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~dsk"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "TxCodeEntered",
+                                "jgnFactShow": "TxCodeEntered( $U, ~txc )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "EqTxIssuer",
+                                "jgnFactShow": "EqTxIssuer( $Isms, $I )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$I"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "EqTxEndpoint",
+                                "jgnFactShow": "EqTxEndpoint( $Asms, $A )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Conn",
+                                "jgnFactShow": "Conn( ~cid, $A )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~cid"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Conn",
+                                "jgnFactShow": "Conn( ~cidn, $I )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~cidn"
+                                    },
+                                    {
+                                        "jgnConst": "$I"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#s:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "ReqTLS",
+                                "jgnFactShow": "ReqTLS( $A, <~cid, 'h'>, <'token', 'pre-authorized_code', ~pac, ~txc, $I, <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, ~w)>, <<'wallet_att_pop', 'CLIENT_ID', $A>, sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~wik)>, <'dpop', pk(~dsk), $A, 'token', 'no_ath'>, sign(<'dpop', pk(~dsk), $A, 'token', 'no_ath'>, ~dsk)>)",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~cid"
+                                            },
+                                            {
+                                                "jgnConst": "'h'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(~cid,'h')"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'token'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'pre-authorized_code'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "~pac"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "~txc"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "$I"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'wallet_attestation'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'WP'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pk",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "~wik"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pk(~wik)"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "sign",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'wallet_attestation'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'WP'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pair",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "jgnFunct": "pk",
+                                                                                                                                "jgnParams": [
+                                                                                                                                    {
+                                                                                                                                        "jgnConst": "~wik"
+                                                                                                                                    }
+                                                                                                                                ],
+                                                                                                                                "jgnShow": "pk(~wik)"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnConst": "~w"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w))"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'wallet_att_pop'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$A"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('CLIENT_ID',$A)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('wallet_att_pop',pair('CLIENT_ID',$A))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "sign",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'wallet_att_pop'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pair",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "jgnConst": "$A"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pair('CLIENT_ID',$A)"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('wallet_att_pop',pair('CLIENT_ID',$A))"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnConst": "~wik"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik))"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'dpop'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pk",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "~dsk"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pk(~dsk)"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pair",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "$A"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "jgnFunct": "pair",
+                                                                                                                                "jgnParams": [
+                                                                                                                                    {
+                                                                                                                                        "jgnConst": "'token'"
+                                                                                                                                    },
+                                                                                                                                    {
+                                                                                                                                        "jgnConst": "'no_ath'"
+                                                                                                                                    }
+                                                                                                                                ],
+                                                                                                                                "jgnShow": "pair('token','no_ath')"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pair($A,pair('token','no_ath'))"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair(pk(~dsk),pair($A,pair('token','no_ath')))"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath'))))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "sign",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'dpop'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pair",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnFunct": "pk",
+                                                                                                                                "jgnParams": [
+                                                                                                                                    {
+                                                                                                                                        "jgnConst": "~dsk"
+                                                                                                                                    }
+                                                                                                                                ],
+                                                                                                                                "jgnShow": "pk(~dsk)"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "jgnFunct": "pair",
+                                                                                                                                "jgnParams": [
+                                                                                                                                    {
+                                                                                                                                        "jgnConst": "$A"
+                                                                                                                                    },
+                                                                                                                                    {
+                                                                                                                                        "jgnFunct": "pair",
+                                                                                                                                        "jgnParams": [
+                                                                                                                                            {
+                                                                                                                                                "jgnConst": "'token'"
+                                                                                                                                            },
+                                                                                                                                            {
+                                                                                                                                                "jgnConst": "'no_ath'"
+                                                                                                                                            }
+                                                                                                                                        ],
+                                                                                                                                        "jgnShow": "pair('token','no_ath')"
+                                                                                                                                    }
+                                                                                                                                ],
+                                                                                                                                "jgnShow": "pair($A,pair('token','no_ath'))"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pair(pk(~dsk),pair($A,pair('token','no_ath')))"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath'))))"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnConst": "~dsk"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair($I,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair(~txc,pair($I,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair(~pac,pair(~txc,pair($I,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))))))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('pre-authorized_code',pair(~pac,pair(~txc,pair($I,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))))))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('token',pair('pre-authorized_code',pair(~pac,pair(~txc,pair($I,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))))))))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:c1",
+                                "jgnFactMult": "",
+                                "jgnFactName": "ReqTLS",
+                                "jgnFactShow": "ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~cidn"
+                                            },
+                                            {
+                                                "jgnConst": "'h'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(~cidn,'h')"
+                                    },
+                                    {
+                                        "jgnConst": "'nonce_request'"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:c2",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!DSK",
+                                "jgnFactShow": "!DSK( $U, ~dsk )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~dsk"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:c3",
+                                "jgnFactMult": "",
+                                "jgnFactName": "W_tok",
+                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~cid"
+                                    },
+                                    {
+                                        "jgnConst": "~cidn"
+                                    },
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "$cfg"
+                                    },
+                                    {
+                                        "jgnConst": "~dsk"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#s:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Wallet",
+                                "jgnFactShow": "!Wallet( $U, ~wik )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~wik"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!WalletAtt",
+                                "jgnFactShow": "!WalletAtt( $U, <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, ~w)>)",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'wallet_attestation'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'WP'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pk",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~wik"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pk(~wik)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                            },
+                                            {
+                                                "jgnFunct": "sign",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'wallet_attestation'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'WP'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pk",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "~wik"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pk(~wik)"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                    },
+                                                    {
+                                                        "jgnConst": "~w"
+                                                    }
+                                                ],
+                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p2",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Meta",
+                                "jgnFactShow": "!Meta( $I, $A )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p3",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'offer'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$I"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$cfg"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'pre-authorized_code'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac"
+                                                                            },
+                                                                            {
+                                                                                "jgnConst": "$A"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(~pac,$A)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('pre-authorized_code',pair(~pac,$A))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('offer',pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p4",
+                                "jgnFactMult": "",
+                                "jgnFactName": "SMS",
+                                "jgnFactShow": "SMS( $U, ~txc, 'portal', $Isms, $Asms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    },
+                                    {
+                                        "jgnConst": "'portal'"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$Asms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p5",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~dsk )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~dsk"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p6",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~cid )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~cid"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#s:p7",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~cidn )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~cidn"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vf",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'offer'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$I"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$cfg"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'pre-authorized_code'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac"
+                                                                            },
+                                                                            {
+                                                                                "jgnConst": "$A"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(~pac,$A)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('pre-authorized_code',pair(~pac,$A))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('offer',pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'offer'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$I"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$cfg"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'pre-authorized_code'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac"
+                                                                            },
+                                                                            {
+                                                                                "jgnConst": "$A"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(~pac,$A)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('pre-authorized_code',pair(~pac,$A))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('offer',pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'offer'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$I"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$cfg"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'pre-authorized_code'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac"
+                                                                            },
+                                                                            {
+                                                                                "jgnConst": "$A"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(~pac,$A)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('pre-authorized_code',pair(~pac,$A))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('offer',pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac,$A)))))"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
+                    "jgnId": "#vk",
+                    "jgnLabel": "Coerce",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( ~pac )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vk:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( ~pac )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vk:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KD",
+                                "jgnFactShow": "!KD( ~pac )",
+                                "jgnFactTag": "KDFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
+                    "jgnId": "#vr",
+                    "jgnLabel": "Wallet_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'wallet', $U> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'wallet'"
+                                            },
+                                            {
+                                                "jgnConst": "$U"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('wallet',$U)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "HonestUser",
+                                "jgnFactShow": "HonestUser( $U )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "WalletCreated",
+                                "jgnFactShow": "WalletCreated( $U )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "InstanceKeyGen",
+                                "jgnFactShow": "InstanceKeyGen( $U, ~wik )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~wik"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Wallet",
+                                "jgnFactShow": "!Wallet( $U, ~wik )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~wik"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!WalletAtt",
+                                "jgnFactShow": "!WalletAtt( $U, <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, ~w)>)",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'wallet_attestation'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'WP'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pk",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~wik"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pk(~wik)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                            },
+                                            {
+                                                "jgnFunct": "sign",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'wallet_attestation'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'WP'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pk",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "~wik"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pk(~wik)"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                    },
+                                                    {
+                                                        "jgnConst": "~w"
+                                                    }
+                                                ],
+                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, ~w)>)",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'wallet_attestation'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'WP'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pk",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~wik"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pk(~wik)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                            },
+                                            {
+                                                "jgnFunct": "sign",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'wallet_attestation'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'WP'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pk",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "~wik"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pk(~wik)"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                    },
+                                                    {
+                                                        "jgnConst": "~w"
+                                                    }
+                                                ],
+                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~wik )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~wik"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkWP",
+                                "jgnFactShow": "!LtkWP( ~w )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~w"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.1",
+                    "jgnLabel": "WP_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( 'wallet_provider' )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "'wallet_provider'"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "WPKeyGen",
+                                "jgnFactShow": "WPKeyGen( ~w )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~w"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.1:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkWP",
+                                "jgnFactShow": "!LtkWP( ~w )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~w"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.1:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!PkWP",
+                                "jgnFactShow": "!PkWP( pk(~w) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~w"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~w)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.1:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( pk(~w) )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~w"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~w)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.1:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~w )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~w"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.2",
+                    "jgnLabel": "Meta_Dishonest",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "MetaForged",
+                                "jgnFactShow": "MetaForged( $I, $A )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "AdvCap",
+                                "jgnFactShow": "AdvCap( )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": []
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'meta_forged', $I, $A> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'meta_forged'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$I"
+                                                    },
+                                                    {
+                                                        "jgnConst": "$A"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($I,$A)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('meta_forged',pair($I,$A))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.2:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Meta",
+                                "jgnFactShow": "!Meta( $I, $A )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "$A"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.2:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!CompromisedIssuer",
+                                "jgnFactShow": "!CompromisedIssuer( $I )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.2:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkAS",
+                                "jgnFactShow": "!LtkAS( $A, ~ka )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "~ka"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.3",
+                    "jgnLabel": "Compromise_Issuer",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "CompromiseIssuer",
+                                "jgnFactShow": "CompromiseIssuer( $I )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "AdvCap",
+                                "jgnFactShow": "AdvCap( )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": []
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'compromise_issuer', $I> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'compromise_issuer'"
+                                            },
+                                            {
+                                                "jgnConst": "$I"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('compromise_issuer',$I)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.3:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( ~li )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~li"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.3:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!CompromisedIssuer",
+                                "jgnFactShow": "!CompromisedIssuer( $I )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.3:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkI",
+                                "jgnFactShow": "!LtkI( $I, ~li )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "~li"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.4",
+                    "jgnLabel": "AS_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'as', $A> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'as'"
+                                            },
+                                            {
+                                                "jgnConst": "$A"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('as',$A)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "ASKeyGen",
+                                "jgnFactShow": "ASKeyGen( $A, ~ka )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "~ka"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.4:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkAS",
+                                "jgnFactShow": "!LtkAS( $A, ~ka )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnConst": "~ka"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.4:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!PkAS",
+                                "jgnFactShow": "!PkAS( $A, pk(~ka) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$A"
+                                    },
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~ka"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~ka)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.4:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( pk(~ka) )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~ka"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~ka)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.4:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~ka )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~ka"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.5",
+                    "jgnLabel": "Issuer_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'issuer', $I> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'issuer'"
+                                            },
+                                            {
+                                                "jgnConst": "$I"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('issuer',$I)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "IssuerKeyGen",
+                                "jgnFactShow": "IssuerKeyGen( $I, ~li )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "~li"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.5:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkI",
+                                "jgnFactShow": "!LtkI( $I, ~li )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnConst": "~li"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.5:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!PkI",
+                                "jgnFactShow": "!PkI( $I, pk(~li) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$I"
+                                    },
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~li"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~li)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.5:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( pk(~li) )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~li"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~li)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.5:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~li )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~li"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.6",
+                    "jgnLabel": "ISS_Portal",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "IssuerPreAuthorizes",
+                                "jgnFactShow": "IssuerPreAuthorizes( $Isms, $U, $cfg.1, $Asms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    },
+                                    {
+                                        "jgnConst": "$Asms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "PacCreated",
+                                "jgnFactShow": "PacCreated( ~pac.1, $Isms, $U )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac.1"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$U"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "TxCodeSent",
+                                "jgnFactShow": "TxCodeSent( $U, ~txc, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.6:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "PreAuthz",
+                                "jgnFactShow": "PreAuthz( $Asms, ~pac.1, $U, $cfg.1, $Isms, ~txc )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "~pac.1"
+                                    },
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:c1",
+                                "jgnFactMult": "",
+                                "jgnFactName": "SMS",
+                                "jgnFactShow": "SMS( $U, ~txc, 'portal', $Isms, $Asms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    },
+                                    {
+                                        "jgnConst": "'portal'"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$Asms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "SMS_Tap",
+                                "jgnFactShow": "SMS_Tap( $U, ~txc, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "~txc"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:c3",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( <'offer', $Isms, $cfg.1, 'pre-authorized_code', ~pac.1, $Asms>)",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'offer'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$Isms"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$cfg.1"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'pre-authorized_code'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac.1"
+                                                                            },
+                                                                            {
+                                                                                "jgnConst": "$Asms"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(~pac.1,$Asms)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('pre-authorized_code',pair(~pac.1,$Asms))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($cfg.1,pair('pre-authorized_code',pair(~pac.1,$Asms)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($Isms,pair($cfg.1,pair('pre-authorized_code',pair(~pac.1,$Asms))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('offer',pair($Isms,pair($cfg.1,pair('pre-authorized_code',pair(~pac.1,$Asms)))))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.6:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Portal",
+                                "jgnFactShow": "!Portal( $U, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Serves",
+                                "jgnFactShow": "!Serves( $Asms, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:p2",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkI",
+                                "jgnFactShow": "!LtkI( $Isms, ~li.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "~li.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:p3",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( $cfg.1 )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:p4",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~pac.1 )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.6:p5",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~txc )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~txc"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.7",
+                    "jgnLabel": "Portal_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'portal', $U, $Isms> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'portal'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$U"
+                                                    },
+                                                    {
+                                                        "jgnConst": "$Isms"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($U,$Isms)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('portal',pair($U,$Isms))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "PortalAccount",
+                                "jgnFactShow": "PortalAccount( $U, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.7:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Portal",
+                                "jgnFactShow": "!Portal( $U, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$U"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": []
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vf.8",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( $cfg.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf.8:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( $cfg.1 )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf.8:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( $cfg.1 )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg.1"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
+                    "jgnId": "#vr.8",
+                    "jgnLabel": "Serves_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'serves', $Asms, $Isms> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'serves'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "$Asms"
+                                                    },
+                                                    {
+                                                        "jgnConst": "$Isms"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair($Asms,$Isms)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('serves',pair($Asms,$Isms))"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Protects",
+                                "jgnFactShow": "Protects( $Asms, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "MetaPublished",
+                                "jgnFactShow": "MetaPublished( $Isms, $Asms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$Asms"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.8:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Serves",
+                                "jgnFactShow": "!Serves( $Asms, $Isms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "$Isms"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.8:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!Meta",
+                                "jgnFactShow": "!Meta( $Isms, $Asms )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "$Asms"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.8:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkAS",
+                                "jgnFactShow": "!LtkAS( $Asms, ~ka.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "~ka.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.8:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkI",
+                                "jgnFactShow": "!LtkI( $Isms, ~li.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "~li.1"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.9",
+                    "jgnLabel": "Issuer_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'issuer', $Isms> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'issuer'"
+                                            },
+                                            {
+                                                "jgnConst": "$Isms"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('issuer',$Isms)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "IssuerKeyGen",
+                                "jgnFactShow": "IssuerKeyGen( $Isms, ~li.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "~li.1"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.9:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkI",
+                                "jgnFactShow": "!LtkI( $Isms, ~li.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnConst": "~li.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.9:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!PkI",
+                                "jgnFactShow": "!PkI( $Isms, pk(~li.1) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Isms"
+                                    },
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~li.1"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~li.1)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.9:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( pk(~li.1) )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~li.1"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~li.1)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.9:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~li.1 )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~li.1"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.10",
+                    "jgnLabel": "AS_Setup",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "OnlyOnce",
+                                "jgnFactShow": "OnlyOnce( <'as', $Asms> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'as'"
+                                            },
+                                            {
+                                                "jgnConst": "$Asms"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('as',$Asms)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "ASKeyGen",
+                                "jgnFactShow": "ASKeyGen( $Asms, ~ka.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "~ka.1"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.10:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkAS",
+                                "jgnFactShow": "!LtkAS( $Asms, ~ka.1 )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnConst": "~ka.1"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.10:c1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!PkAS",
+                                "jgnFactShow": "!PkAS( $Asms, pk(~ka.1) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$Asms"
+                                    },
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~ka.1"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~ka.1)"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.10:c2",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( pk(~ka.1) )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~ka.1"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~ka.1)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.10:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~ka.1 )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~ka.1"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vr.11",
+                    "jgnLabel": "Adv_Instance",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "AdvInstance",
+                                "jgnFactShow": "AdvInstance( pk(~pac) )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pk",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "~pac"
+                                            }
+                                        ],
+                                        "jgnShow": "pk(~pac)"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.11:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( ~pac )",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.11:c1",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Out",
+                                "jgnFactShow": "Out( <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~pac)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~pac)>, ~w)>)",
+                                "jgnFactTag": "OutFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'wallet_attestation'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'WP'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pk",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "~pac"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pk(~pac)"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('CLIENT_ID',pk(~pac))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~pac)))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~pac))))"
+                                            },
+                                            {
+                                                "jgnFunct": "sign",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'wallet_attestation'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'WP'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pk",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "~pac"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pk(~pac)"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('CLIENT_ID',pk(~pac))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~pac)))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~pac))))"
+                                                    },
+                                                    {
+                                                        "jgnConst": "~w"
+                                                    }
+                                                ],
+                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~pac)))),~w)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~pac)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~pac)))),~w))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.11:p0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "Fr",
+                                "jgnFactShow": "Fr( ~pac )",
+                                "jgnFactTag": "FreshFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~pac"
+                                    }
+                                ]
+                            },
+                            {
+                                "jgnFactId": "#vr.11:p1",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!LtkWP",
+                                "jgnFactShow": "!LtkWP( ~w )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "~w"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isProtocolRule"
+                }
+            ],
+            "jgType": "Tamarin prover constraint system"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_DEFERRED_noTOKAUD",
+  "lemma": "exec_deferred",
+  "quant": "exists-trace",
+  "outcome": "verified (14 steps)",
+  "steps": 14,
+  "wall_s": 447.47,
+  "rss_kb": 18386056,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "DEFERRED"
+  ]
+}

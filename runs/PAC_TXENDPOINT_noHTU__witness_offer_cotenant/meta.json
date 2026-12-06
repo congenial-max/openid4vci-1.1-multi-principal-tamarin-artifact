@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "PAC_TXENDPOINT_noHTU",
+  "lemma": "witness_offer_cotenant",
+  "quant": "exists-trace",
+  "outcome": "verified (27 steps)",
+  "steps": 27,
+  "wall_s": 50.76,
+  "rss_kb": 2009196,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "TXCODE_ENDPOINT"
+  ]
+}

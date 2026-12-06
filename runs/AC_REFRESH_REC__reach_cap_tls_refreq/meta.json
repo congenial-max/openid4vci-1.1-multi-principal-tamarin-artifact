@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_REFRESH_REC",
+  "lemma": "reach_cap_tls_refreq",
+  "quant": "exists-trace",
+  "outcome": "verified (2 steps)",
+  "steps": 2,
+  "wall_s": 8.08,
+  "rss_kb": 66700,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "REFRESH"
+  ]
+}

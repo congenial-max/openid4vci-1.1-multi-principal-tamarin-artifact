@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "PAC_TXENDPOINT_noHTU",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (102 steps)",
+  "steps": 102,
+  "wall_s": 31.89,
+  "rss_kb": 1893924,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_16_steps",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "TXCODE_ENDPOINT"
+  ]
+}

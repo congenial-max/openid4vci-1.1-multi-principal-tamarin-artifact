@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_DEFERRED_noTOKAUD",
+  "lemma": "witness_cross_tenant_self",
+  "quant": "exists-trace",
+  "outcome": "verified (36 steps)",
+  "steps": 36,
+  "wall_s": 383.43,
+  "rss_kb": 17774116,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "DEFERRED"
+  ]
+}

@@ -1,0 +1,3015 @@
+/*
+  OID4VCI_MultiPrincipal - OpenID4VCI 1.1 Issuance Trunk with MANY
+  Credential Issuers, MANY Authorization Servers and MANY Wallet instances
+  ======================================================================
+
+  SCOPE.  This theory models the multi-principal issuance trunk of
+  OpenID for Verifiable Credential Issuance 1.1 (Editor's draft,
+  commit 9115217) covering the Authorization Code Flow (3.4) and the
+  Pre-Authorized Code Flow (3.5), together with optional trunk extensions
+  for scope-only authorization (5.1.2), issuer_state (4.1.1 / 5.1.3),
+  Refresh Tokens (7, 15.3, 15.5, RFC 6749 s6 / RFC 9449 s5), the Deferred
+  Credential Endpoint (10), and the attestation
+  key proof type (Appendix D.1 / F.3).  Out of scope: Section 6
+  (Interactive Authorization / Authorization Challenge Endpoint), explicit
+  PAR endpoint messaging (modelled abstractly via confidential
+  Authorization Requests when FRONT_CHANNEL_REQ is off), encrypted
+  Credential Requests and Responses (11), the Notification Endpoint (12),
+  the di_vp proof type (Appendix F.2), batch issuance and multiple proofs
+  per request (15.6), error responses (5.3, 7.3, 9.3.1, 10.3),
+  credential_offer_uri, signed metadata, key attestations nested inside
+  jwt proofs (Appendix D.1), Transaction Code online guessing (14.6.3),
+  DPoP jti/iat replay caches, and all wall-clock timing (token,
+  authorization-code, and c_nonce lifetimes, expiry, and polling
+  intervals).
+
+  WHY THIS THEORY EXISTS.  Single-issuer / single-AS models cannot express
+  attacks that require a second principal of the same role: the OAuth
+  mix-up attack (two Authorization Servers), access-token and key-proof
+  replay between Credential Issuers that share an Authorization Server,
+  zero-capability cross-tenant token misuse, identity assertion by a
+  malicious co-tenant through the Pre-Authorized Code grant, offer
+  substitution across Authorization Servers or co-tenant Issuers,
+  dishonest-metadata redirection, and nonce laundering across Nonce
+  Endpoints.  This theory models an unbounded number of Credential
+  Issuers ($I), Authorization Servers ($A), End-Users ($U) and Wallet
+  instances with the relations defined in OpenID4VCI 1.1:
+
+    3.2 OAuth 2.0: "The same Authorization Server can protect one or
+      more Credential Issuers.  Wallets identify the Authorization Server
+      for a Credential Issuer by referring to the Credential Issuer's
+      metadata".
+    13.2.4 "Credential Issuer Metadata Parameters":
+      "authorization_servers: OPTIONAL.  A non-empty array of strings,
+      where each string is an identifier of the OAuth 2.0 Authorization
+      Server ... the Credential Issuer relies on for authorization."
+    Appendix E "Wallet Attestations in JWT format": "The sub claim of
+      the Wallet Attestation JWT is the client_id of the Wallet instance.
+      For privacy reasons, this value is the same across Wallet instances
+      of that Wallet Provider".
+
+  PRINCIPALS AND TRUST RELATIONS (public names; any number of each).
+    $I  Credential Issuer: identifier, credential signing key, Credential
+        Endpoint, Nonce Endpoint, optional Deferred Credential Endpoint,
+        business-process portal (PAC).
+    $A  Authorization Server: access-token signing key (signed JWTs of
+        RFC 9068 shape: iss, aud, sub, the configuration, cnf.jkt and a
+        fresh jti), Authorization Endpoint (front channel), Token
+        Endpoint.
+    !Serves($A, $I)  $A protects $I ($I is a tenant of $A): $I lists $A in
+        authorization_servers and accepts $A's access tokens; $A knows $I
+        as a resource (RFC 8707 resource / RFC 9396 locations) and, for
+        the Pre-Authorized Code grant, shares pre-authorization state
+        with $I.  Note: the tenant pre-authorization interface and global
+        user/configuration namespaces across tenants are deployment
+        assumptions outside 1.1 (toggle TENANT_SCOPED models tenant-scoped
+        namespaces).
+    !Meta($I, $A)  the metadata the Wallet reads.  In base profiles,
+        Serves_Setup couples !Meta($I, $A) to !Serves($A, $I) (the
+        honest-metadata assumption); results such as AC_noDPOP depend on
+        this assumption.  Flag META_DISHONEST removes it by allowing a
+        compromised Issuer to publish !Meta($I, $A) for any server $A
+        (tested together with SCOPE_ONLY and PAC).
+    $U  End-User with a Wallet instance (attested instance key, one DPoP
+        key and one binding key per flow), accounts at Authorization
+        Servers (!ASAcct, password) and at Issuer portals (!Portal).
+        'ADV' is the adversary acting as an End-User of its own: it has
+        accounts, knows its own passwords (Adv_OwnPwd), reads its own
+        second-channel messages (Adv_SMS_Own), and runs a genuine attested
+        Wallet instance (Adv_Instance).  Restriction AdvNotHonest keeps
+        honest Wallet rules from running under 'ADV'.
+
+  USER, USER-AGENT AND CHANNEL ASSUMPTIONS.
+    1. TLS: ReqTLS(S, cid, req) / RespTLS(cid, resp), linear facts with a
+       fresh connection id; server-authenticated, confidential, client not
+       authenticated.  Connection ids are tagged <~cid, 'h'> (honest
+       client) or <~cid, 'a'> (adversary): a lossless modelling device.
+       A compromised server is adversary-operated (AdvAS_* / AdvISS_*).
+    2. Front channel & user agent: the user agent logs in at an
+       Authorization Server with $U's password for that server and follows
+       redirects to any Authorization Server (U_Follow_Redirect, enabled
+       across base AC, SCOPE_ONLY and ISSUER_STATE modes), logging in and
+       consenting there (conservative).  In base profiles the
+       Wallet <-> user-agent callback channel is on-device and private
+       with a single 'REDIRECT_URI' shared across all servers, so PKCE
+       and CLIENT_ATT ablations are inert without FRONT_CHANNEL.  Flag
+       FRONT_CHANNEL adds front-channel Authorization Response theft and
+       callback injection while keeping the Authorization Request
+       confidential (modelling PAR, 5.1.4); adding FRONT_CHANNEL_REQ also
+       exposes the front-channel Authorization Request (code_challenge,
+       state, configuration and target Issuer), modelling plain browser
+       redirects without PAR.
+    3. Honest servers always return RFC 9207 iss in base profiles; flag
+       AS_NO_ISS models servers that omit iss.
+    4. One Wallet instance per End-User (OnlyOnce(<'wallet', $U>)); Issuer
+       portals are modelled without portal login (offers are public).
+    5. Second channel (Transaction Code, under PAC & TXCODE):
+       SMS(U, txc, src, I, A) for user delivery and SMS_Tap(U, txc, I) for
+       non-consuming passive adversary reading (SMS_Adv_Read emits
+       SMSRead(U, I), scoped to the sending Issuer).  SMS_Adv_Inject emits
+       SMSInject(U, I) for any Issuer/server pair.  Under TXCODE_ISSUER /
+       TXCODE_ENDPOINT the End-User compares Issuer / server identities
+       without error.
+    6. Typing of adversary-chosen values (lossless modelling device):
+       states, pre-authorized codes, Transaction Codes and nonces are
+       fresh-typed (~x) wherever an honest party forwards or matches them;
+       AS_Authorize_Adv omits echoing the adversary's own state.
+
+  JOSE ABSTRACTION.  A JWS is <payload, sign(payload, k)>; a verifier
+  pattern-matches the payload (each payload starts with a distinct domain
+  tag) and checks verify().  Mandatory checks use Eq() (Equality);
+  toggled checks use dedicated EqX() actions and #ifdef restrictions.
+  Note: at the Token Endpoint the DPoP tuple shape is structural in rule
+  patterns when DPOP is off (lossless: the adversary supplies the tuple
+  and the signature is unchecked).
+
+  MECHANISM FLAGS.
+    Grants:
+      AC               Authorization Code Flow (3.4, 5, 7, 8, 9).
+      PAC              Pre-Authorized Code Flow (3.5, 4, 7, 8, 9).
+
+    Spec-permitted optional / recommended toggles (off is permitted by
+    OpenID4VCI 1.1):
+      TXCODE           PAC offer includes tx_code; portal sends SMS,
+                       Wallet collects it, Token Endpoint checks it (4.1.1
+                       OPTIONAL; named countermeasure in 14.6.1).  Off:
+                       offer has no tx_code object and no SMS is sent.
+      TXCODE_ENDPOINT  Token-Endpoint reading of 14.6.2 ("MAY also show
+                       the End-User the endpoint of the Credential Issuer
+                       it will be sending the Transaction Code to and ask
+                       the End-User for confirmation", "Transaction Code
+                       Phishing"): confirms the Token Endpoint server ($A),
+                       which co-tenant Issuers share (an alternative
+                       Credential-Issuer-endpoint reading coincides with
+                       TXCODE_ISSUER).  Assumes error-free End-User
+                       comparison.
+      CLIENT_ATT       AC Token Endpoint requires Wallet Attestation + PoP
+                       with aud = $A (14.2 RECOMMENDED, Appendix E).  Inert
+                       in this threat model because 'ADV' holds an attested
+                       instance (Adv_Instance).
+      PAC_CLIENT_ATT   PAC Token Endpoint requires Wallet Attestation +
+                       PoP (7.1 client authentication is OPTIONAL; 14.2
+                       RECOMMENDS Wallet Attestation; distinct from 13.3
+                       anonymous-access client_id presence; inert against
+                       'ADV' since 'ADV' holds an attested instance).
+      DPOP             Access tokens are DPoP-bound (cnf.jkt); Token,
+                       Credential and Deferred Endpoints verify DPoP
+                       signature, jkt and ath (14.2 RECOMMENDED; 14.10
+                       requires sender-constraining for long-lived tokens,
+                       so off applies to short-lived bearer tokens in this
+                       timeless model).
+      NONCE_EP         Credential Issuer operates an unauthenticated Nonce
+                       Endpoint (8; 14.8 RECOMMENDED; !CNonce persistent
+                       per 14.8).  Off: no Nonce Endpoint; any nonce
+                       accepted.  Because this model is timeless (no nonce
+                       expiry) and TLS excludes same-issuer replay,
+                       NONCE_EP changes no security outcome; its role is to
+                       show that Section 8 does not prevent cross-issuer
+                       proof replay (W4, W10).
+      AS_NO_ISS        Standalone AC ablation: Authorization Server omits
+                       RFC 9207 iss (optional for servers) with Wallet
+                       fallback (replaces AS_Authorize / W_Callback).
+
+    Referenced-RFC MUST toggles and ablations (testing reliance of 1.1 on
+    external RFC requirements):
+      PKCE             Token Endpoint verifies code_verifier against
+                       code_challenge (5 SHOULD follow OAuth 2.0 Security
+                       BCP -> RFC 7636 / RFC 9700 MUST for public clients).
+                       Inert unless FRONT_CHANNEL is enabled.
+      ISS_CHECK        Wallet compares Authorization Response iss with
+                       starting AS (RFC 9207; 5: "Implementers SHOULD
+                       follow the best current practices for OAuth 2.0
+                       Security" -> RFC 9700 mix-up defence).
+      DPOP_HTU         Credential and Deferred Endpoints check DPoP
+                       htu = $I (RFC 9449 4.3 MUST when DPoP is used).
+      TOKEN_AUD        Credential Endpoint checks access-token aud = $I
+                       (RFC 9068 4 MUST when RFC 9068 JWT access tokens are
+                       used; 1.1 does not mandate JWT access tokens and
+                       states no Issuer-side check while 5.1.1 says "the
+                       authorization detail's locations common data field
+                       MUST be set to the Credential Issuer Identifier"
+                       and 5.1.2 says "it is RECOMMENDED to use a resource
+                       parameter").
+      DEFERRED_TOKAUD  Deferred Credential Endpoint checks access-token
+                       aud = $I (10 / RFC 9068 4), isolated from Credential
+                       Endpoint TOKEN_AUD.
+      PROOF_AUD        Credential Endpoint checks jwt key-proof aud = $I
+                       (Appendix F.1: "aud: REQUIRED ... MUST be the
+                       Credential Issuer Identifier"; Appendix F.4
+                       "Verifying Proof" omits an explicit audience bullet
+                       while RFC 7519 4.1.3 requires rejection).
+
+    Proposed defences and namespace/binding controls:
+      TXCODE_ISSUER    Strengthening proposal beyond the Token-Endpoint
+                       reading of 14.6.2 (coincides with a Credential-
+                       Issuer-endpoint reading): Transaction Code message
+                       names the Credential Issuer and the End-User enters
+                       the code only in a Wallet session for that Issuer
+                       (assumes error-free End-User comparison).
+      PAC_LOC          Wallet includes target Issuer in PAC Token Request
+                       (7.1 constrains locations when authorization_details
+                       is sent); AS-side verification against PreAuthz is a
+                       proposed mitigation.
+      TENANT_SCOPED    Standalone namespace mode (mutually exclusive with
+                       REFRESH, ATT_PROOF, DEFERRED and ISSUER_STATE):
+                       models issuer-qualified subject (<$I, $U>) and
+                       configuration (<$I, $cfg>) namespaces minted by the
+                       AS and resolved by Credential Issuers, independent
+                       of TOKEN_AUD.
+      ATT_PROOF_AUD    Adds aud = $I to key-attestation+jwt, resolving the
+                       tension between 9.2 and Appendix D.1 / F.3 / F.4.
+      ISSUER_STATE_BIND  Credential Issuer verifies that the issuer_state
+                       propagated in the access token originated from
+                       ($I, $cfg), formalizing the 5.1.3 warning that
+                       issuer_state could have been injected by an attacker.
+
+    Threat-model and trunk-extension modes:
+      META_DISHONEST   Compromised Issuer may publish !Meta($I, $A) for
+                       any Authorization Server $A (14.5 untrusted offers).
+      SCOPE_ONLY       Standalone AC mode: scope-only request (5.1.2)
+                       omitting Issuer location; AS resolves from !Scope.
+      FRONT_CHANNEL    Adds front-channel Authorization Response theft and
+                       callback injection with confidential Authorization
+                       Requests (PAR, 5.1.4; makes PKCE load-bearing).
+      FRONT_CHANNEL_REQ  Combined with FRONT_CHANNEL: also exposes the
+                       front-channel Authorization Request (code_challenge,
+                       state, configuration and Issuer; non-PAR redirect).
+      ISSUER_STATE     Standalone AC mode: Credential Offer carrying
+                       issuer_state propagated through AS_Code and access
+                       token to the Credential Endpoint (4.1.1 / 5.1.3).
+      DEFERRED         Standalone issuance mode: Deferred Credential
+                       Endpoint (10).
+      ATT_PROOF        attestation proof type using key-attestation+jwt
+                       (Appendix D.1 / F.3, which carries no aud claim).
+      REFRESH          Standalone AC mode: OAuth 2.0 Refresh Token grant
+                       (7, 15.3, 15.5, RFC 6749 s6 / RFC 9449 s5;
+                       DPoP-bound under DPOP).
+      EXEC             No adversary or capability rules (executability).
+
+  CAPABILITIES (each carries AdvCap()).
+    CompromiseIssuer($I)       signing key revealed, Issuer adversary-
+                               operated, tenant pre-auth interface at
+                               adversary's disposal
+    CompromiseAS($A)           token signing key revealed, AS adversary-
+                               operated
+    CompromiseWallet($U)       instance key, DPoP keys and binding keys
+    RevealPwd($U, $A)          $U's password at Authorization Server $A
+    SMSRead($U, $I)            non-consuming read of $U's Transaction Code
+                               sent by Issuer $I (PAC & TXCODE)
+    SMSInject($U, $I)          inject second-channel message naming $I
+    MetaForged($I, $A)         dishonest metadata (META_DISHONEST)
+    FrontChannelLeak / Inject  front-channel code theft/injection
+                               (FRONT_CHANNEL)
+    FrontChannelReqLeak        front-channel Authorization Request
+                               observation (FRONT_CHANNEL_REQ)
+
+  LEMMAS.
+    Helpers H1-H17 (reuse, numbered sequentially in file order).
+    Properties: P1 holder_binding, P1' holder_binding_cross, P2
+      proof_subject, P3 auth_issuance, P4 token_for_issuer, P5
+      proof_for_issuer, P6 wallet_receives_own, P7 issuance_agreement,
+      P8 one_issuance_per_key, plus issuer_state_origin (ISSUER_STATE).
+    Witnesses: W1 witness_mixup, W2 witness_cotenant_replay, W3
+      witness_tenant_mint, W4 witness_proof_replay, W5
+      witness_offer_substitution, W6 witness_cross_tenant_self, W6p
+      witness_cross_tenant_self_pac, W7 witness_offer_cotenant, W8
+      witness_pkce_theft, W8b witness_pkce_redirect_theft, W8c
+      witness_pkce_code_injection, W9 witness_dishonest_meta_scope, W9p
+      witness_dishonest_meta_pac, W10 witness_att_proof_replay, W11
+      witness_deferred_cotenant_replay, W12 witness_istate_injection.
+    Sanity S1-S3; Executability E1-E8; Capability reachability reach_cap_*.
+*/
+
+theory OID4VCI_MultiPrincipal
+begin
+
+builtins: signing, hashing
+
+/* Proof-goal rankings (Tamarin tactics).  A tactic only orders the
+   search; it does not change what is provable.  A fresh-name goal is
+   matched with its terminator (space or dot) so that ~p does not also
+   rank ~pac. */
+
+tactic: multi_origin
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!PkWP|!LtkWP|!PkAS|!LtkAS|!LtkI|!PkI"
+prio:
+    regex "!KU\( ~(bsk|ka|li|w|wik|dsk|aik|absk)( |\.)"
+prio:
+    regex "!KU\( sign\(<'openid4vci_proof'|!KU\( sign\(<'key_attestation'"
+prio:
+    regex "!KU\( sign\(<'access_token'|!KU\( sign\(<'dpop'"
+prio:
+    regex "ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|W_tok|SMS_Tap"
+prio:
+    regex "!KU\( ~(code|p|t|txc|rt|cv)( |\.)"
+deprio:
+    regex "!CNonce|NonceReady|W_authz|W_cred|W_cred_def|W_rt_wait|U_ua|AS_Code|PreAuthz|RespTLS|DefRespTLS|RTRespTLS|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT|AdvCredConn|AdvRTConn"
+deprio:
+    regex "!KU\( h\(|!KU\( sign\(<'wallet|!KU\( ~cid"
+
+tactic: multi_cred
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!PkI|!LtkI"
+prio:
+    regex "!KU\( ~li( |\.)"
+prio:
+    regex "!KU\( sign\(<'credential'"
+prio:
+    regex "W_cred|W_cred_def"
+prio:
+    regex "'credential_response'"
+deprio:
+    regex "ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|RTRespTLS|'token_response'|'token_response_rt'|'nonce_response'|'authz_response'|'authz_response_noiss'|'redirect'|'deferred_response'|W_tok|W_authz|W_rt_wait|U_ua|AS_Code|PreAuthz|!AS_RT|!CNonce|NonceReady|!KU\( (h\(|pk\(|~cid|sign\(<'access_token'|sign\(<'dpop'|sign\(<'openid4vci_proof'|sign\(<'key_attestation')"
+
+tactic: multi_conn
+presort: s
+prio:
+    regex "!KU\( ~cid"
+deprio:
+    regex "!CNonce|NonceReady|W_authz|W_cred|W_cred_def|W_rt_wait|U_ua|AS_Code|PreAuthz|RespTLS|DefRespTLS|RTRespTLS|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT|AdvCredConn|AdvRTConn"
+deprio:
+    regex "!KU\( (h\(|pk\(|sign)"
+
+tactic: multi_redirect
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "U_ua"
+prio:
+    regex "RespTLS|!KU\( ~cidu"
+deprio:
+    regex "!ASAcct|!KU\( (h\(|pk\(|sign)"
+
+tactic: multi_main
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
+prio:
+    regex "!KU\( ~(ka|li|w|bsk|dsk|wik|aik|absk)( |\.)"
+prio:
+    regex "!KU\( sign\(<'access_token'"
+prio:
+    regex "!KU\( sign\(<'dpop'"
+prio:
+    regex "!WalletCompromised|!CompromisedIssuer"
+prio:
+    regex "AS_Code|PreAuthz|ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|SMS\(|SMS_Tap|!AS_RT"
+prio:
+    regex "DeferredTx"
+prio:
+    regex "!KU\( ~(p|code|rt|cv)( |\.)|!KU\( h\(~cv"
+prio:
+    regex "!KU\( ~txc( |\.)"
+deprio:
+    regex "!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio:
+    regex "!KU\( sign\(<'openid4vci_proof'|!KU\( sign\(<'key_attestation'"
+deprio:
+    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+
+tactic: multi_proof
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
+prio:
+    regex "!KU\( ~(ka|li|w|bsk|dsk|wik|aik|absk)( |\.)"
+prio:
+    regex "!KU\( sign\(<'openid4vci_proof'|!KU\( sign\(<'key_attestation'|!KU\( sign\(<'credential'"
+prio:
+    regex "DeferredTx|!WalletCompromised|!Compromised|'credential_response'"
+prio:
+    regex "AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
+prio:
+    regex "!KU\( sign\(<'access_token'"
+prio:
+    regex "!KU\( sign\(<'dpop'"
+prio:
+    regex "!KU\( ~(p|code|rt|cv)( |\.)|!KU\( h\(~cv"
+prio:
+    regex "!KU\( ~txc( |\.)"
+deprio:
+    regex "!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio:
+    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+
+tactic: multi_witness
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "WalletStart|UserRedirected|CodeIssued|WalletTokenReq|CodeRedeemed|TokenIssued|TokenAccepted|IssuerIssues|ProofAccepted|WalletSendsToken|AdvReads|AdvRedirects|TenantAsserts|PacRedeemed|PacCreated|IssuerPreAuthorizes|TxCode|WalletPacTokenReq|BindingKeyGen|WalletRequests|WalletCreated|CompromiseIssuer|CompromiseAS|CompromiseWallet|AdvDpopKey|AdvBindingKey|NonceIssued|FrontChannelLeak|FrontChannelInject|FrontChannelReqLeak|MetaForged|DeferredAccepted|DeferredIssued|WalletDeferReq|RefreshIssued|RefreshUsed|WalletRefreshReq|UserAuthorizedIState|IssuerStateCreated|WalletReceives|AdvAuthzResponds|AdvAuthzNoIssResponds|AdvTokenRTResponds|AdvDeferTxResponds"
+prio:
+    regex "U_ua|W_authz|W_tok|W_cred|W_cred_def|W_rt_wait|AS_Code|PreAuthz|SMS\(|SMS_Tap|NonceReady|AdvConn|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT"
+prio:
+    regex "ReqTLS|RespTLS|DefReqTLS|DefRespTLS|RTReqTLS|RefReqTLS|RTRespTLS"
+prio:
+    regex "!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
+prio:
+    regex "!KU\( ~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)( |\.)"
+prio:
+    regex "!KU\( sign\("
+deprio:
+    regex "!KU\( (h\(|pk\()"
+deprio:
+    regex "!KU\( ~st"
+
+/* single-issuance-per-key: resolve proof origin, binding-key uniqueness,
+   connection ids and proof secrecy before access-token/DPoP unfolding */
+tactic: multi_uniq
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!WalletCompromised|!CompromisedIssuer"
+prio:
+    regex "!KU\( ~(bsk|ka|li|w|wik|dsk|aik|absk)( |\.)"
+prio:
+    regex "!KU\( sign\(<'openid4vci_proof'|!KU\( sign\(<'key_attestation'"
+prio:
+    regex "DeferredTx|ReqTLS"
+prio:
+    regex "!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves"
+deprio:
+    regex "!CNonce|NonceReady|W_tok|W_authz|W_rt_wait|W_cred|W_cred_def|DefReqTLS|AS_Code|PreAuthz|U_ua|SMS|RespTLS|DefRespTLS|RTRespTLS|!KU\( ~cid|!KU\( ~st|!KU\( sign\(<'access_token'|!KU\( sign\(<'dpop'|!KU\( h\(|!KU\( pk\("
+
+/* issuer_state origin: resolve !IState first and deprioritize U_ua */
+tactic: multi_istate
+presort: s
+prio:
+    regex "∃|∥"
+prio:
+    regex "!IState"
+prio:
+    regex "!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves"
+prio:
+    regex "!KU\( ~(ka|li|w|bsk|dsk|wik|aik|absk)( |\.)"
+prio:
+    regex "!KU\( sign\(<'access_token'"
+prio:
+    regex "!KU\( sign\(<'dpop'"
+prio:
+    regex "AS_Code|ReqTLS|W_authz|W_tok"
+deprio:
+    regex "U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio:
+    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+
+/* ------------------------------------------------------------------ *
+ *  Restrictions                                                      *
+ * ------------------------------------------------------------------ */
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ #i ==> x = y"
+
+restriction OnlyOnce:
+  "All x #i #j. OnlyOnce(x) @ #i & OnlyOnce(x) @ #j ==> #i = #j"
+
+/* The adversary's End-User identity never runs the honest Wallet. */
+restriction AdvNotHonest:
+  "All #i. HonestUser('ADV') @ #i ==> F"
+
+#ifdef PKCE
+restriction Enforce_PKCE:
+  "All x y #i. EqPkce(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef CLIENT_ATT
+restriction Enforce_ClientAtt:
+  "All x y #i. EqClientAtt(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef PAC_CLIENT_ATT
+restriction Enforce_PacClientAtt:
+  "All x y #i. EqPacClientAtt(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef ISS_CHECK
+restriction Enforce_Iss:
+  "All x y #i. EqIss(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef DPOP
+restriction Enforce_DPoP:
+  "All x y #i. EqDpop(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef DPOP_HTU
+restriction Enforce_DPoPHtu:
+  "All x y #i. EqDpopHtu(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef TOKEN_AUD
+restriction Enforce_TokenAud:
+  "All x y #i. EqTokAud(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef DEFERRED_TOKAUD
+restriction Enforce_DefTokenAud:
+  "All x y #i. EqDefTokAud(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef PROOF_AUD
+restriction Enforce_ProofAud:
+  "All x y #i. EqProofAud(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef ATT_PROOF_AUD
+restriction Enforce_AttProofAud:
+  "All x y #i. EqAttProofAud(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef TXCODE
+restriction Enforce_TxCode:
+  "All x y #i. EqTxCode(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef TXCODE_ISSUER
+restriction Enforce_TxIssuer:
+  "All x y #i. EqTxIssuer(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef TXCODE_ENDPOINT
+restriction Enforce_TxEndpoint:
+  "All x y #i. EqTxEndpoint(x, y) @ #i ==> x = y"
+
+#endif
+#ifdef PAC_LOC
+restriction Enforce_PacLoc:
+  "All x y #i. EqPacLoc(x, y) @ #i ==> x = y"
+
+#endif
+
+/* ------------------------------------------------------------------ *
+ *  1. Long-term setup                                                *
+ * ------------------------------------------------------------------ */
+
+/* One Wallet Provider: it attests the instance key of every genuine
+   Wallet instance; sub of the attestation is the Wallet type
+   'CLIENT_ID', identical for every instance (Appendix E). */
+rule WP_Setup:
+  [ Fr(~w) ]
+--[ OnlyOnce('wallet_provider'), WPKeyGen(~w) ]->
+  [ !LtkWP(~w), !PkWP(pk(~w)), Out(pk(~w)) ]
+
+/* Credential Issuer $I: credential signing key. */
+rule Issuer_Setup:
+  [ Fr(~li) ]
+--[ OnlyOnce(<'issuer', $I>), IssuerKeyGen($I, ~li) ]->
+  [ !LtkI($I, ~li), !PkI($I, pk(~li)), Out(pk(~li)) ]
+
+/* Authorization Server $A: access-token signing key. */
+rule AS_Setup:
+  [ Fr(~ka) ]
+--[ OnlyOnce(<'as', $A>), ASKeyGen($A, ~ka) ]->
+  [ !LtkAS($A, ~ka), !PkAS($A, pk(~ka)), Out(pk(~ka)) ]
+
+/* $A protects $I; $I's honest metadata lists $A. */
+rule Serves_Setup:
+  [ !LtkAS($A, ka), !LtkI($I, li) ]
+--[ OnlyOnce(<'serves', $A, $I>), Protects($A, $I), MetaPublished($I, $A) ]->
+  [ !Serves($A, $I), !Meta($I, $A) ]
+
+#ifdef AC & SCOPE_ONLY
+/* 5.1.2 / 13.2.4: at Authorization Server $A, each scope value uniquely
+   identifies one protected Credential Issuer $I. */
+rule Scope_Setup:
+  [ !Serves($A, $I) ]
+--[ OnlyOnce(<'scope', $A, $cfg>), ScopeBound($A, $cfg, $I) ]->
+  [ !Scope($A, $cfg, $I) ]
+
+#endif
+/* The Wallet instance of End-User $U with its attested instance key. */
+rule Wallet_Setup:
+  let wap = <'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)> in
+  [ Fr(~wik), !LtkWP(w) ]
+--[ OnlyOnce(<'wallet', $U>), HonestUser($U), WalletCreated($U),
+    InstanceKeyGen($U, ~wik) ]->
+  [ !Wallet($U, ~wik), !WalletAtt($U, <wap, sign(wap, w)>),
+    Out(<wap, sign(wap, w)>) ]
+
+/* $U's account (password) at Authorization Server $A - End-Users and the
+   adversary alike. */
+rule ASAccount_Setup:
+  [ Fr(~p) ]
+--[ OnlyOnce(<'acct', $U, $A>), ASAccount($U, $A), PwdIs($U, $A, ~p) ]->
+  [ !ASAcct($U, $A, ~p) ]
+
+/* $U is a customer of Issuer $I's portal (Pre-Authorized Code business
+   process). */
+rule Portal_Setup:
+  [ ]
+--[ OnlyOnce(<'portal', $U, $I>), PortalAccount($U, $I) ]->
+  [ !Portal($U, $I) ]
+
+/* ------------------------------------------------------------------ *
+ *  2. The adversary as a principal of its own (no capability)        *
+ * ------------------------------------------------------------------ */
+
+#ifdef not EXEC
+/* The adversary knows its own passwords. */
+rule Adv_OwnPwd:
+  [ !ASAcct('ADV', $A, p) ]
+--[ AdvOwnAccount($A) ]->
+  [ Out(p) ]
+
+/* A genuine Wallet instance operated by the adversary: the Wallet
+   Provider attests any genuine instance; the attestation names the Wallet
+   type, not the instance. */
+rule Adv_Instance:
+  let wap = <'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik)> in
+  [ Fr(~aik), !LtkWP(w) ]
+--[ AdvInstance(pk(~aik)) ]->
+  [ Out(~aik), Out(<wap, sign(wap, w)>) ]
+
+#endif
+#ifdef not EXEC & ATT_PROOF & not ATT_PROOF_AUD & not TENANT_SCOPED & not ISSUER_STATE
+/* Appendix D.1 / F.3: the adversary's genuine Wallet instance obtains a
+   key-attestation+jwt from the Wallet Provider for its own binding key
+   and any fresh nonce (Appendix D.1 defines no aud claim). */
+rule Adv_KeyAtt:
+  let kap = <'key_attestation', 'WP', pk(~absk), ~cn, 'no_aud'> in
+  [ Fr(~absk), !LtkWP(w), In(~cn) ]
+--[ AdvKeyAtt(pk(~absk)) ]->
+  [ Out(~absk), Out(<kap, sign(kap, w)>) ]
+
+#endif
+#ifdef not EXEC & ATT_PROOF & ATT_PROOF_AUD & not TENANT_SCOPED & not ISSUER_STATE
+rule Adv_KeyAtt:
+  let kap = <'key_attestation', 'WP', pk(~absk), ~cn, $I> in
+  [ Fr(~absk), !LtkWP(w), In(<~cn, $I>) ]
+--[ AdvKeyAtt(pk(~absk)) ]->
+  [ Out(~absk), Out(<kap, sign(kap, w)>) ]
+
+#endif
+#ifdef not EXEC
+/* ------------------------------------------------------------------ *
+ *  3. TLS: the adversary as a client; compromised servers            *
+ * ------------------------------------------------------------------ */
+
+rule Adv_TLS_Request:
+  [ In(<$S, req>), Fr(~cid) ]
+--[ AdvTLSReq($S) ]->
+  [ ReqTLS($S, <~cid, 'a'>, req), AdvConn(~cid) ]
+
+rule Adv_TLS_Response:
+  [ AdvConn(~cid), RespTLS(<~cid, 'a'>, resp) ]
+--[ AdvTLSResp() ]->
+  [ Out(resp) ]
+
+#endif
+#ifdef not EXEC & AC & not SCOPE_ONLY & not ISSUER_STATE
+/* Compromised Authorization Server: Authorization Endpoint. */
+rule AdvAS_Authz_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize', $U, pwd,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg, $I>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U) ]->
+  [ Out(<~cid, $U, pwd, chal, st, $cfg, $I>) ]
+
+#endif
+#ifdef not EXEC & AC & not SCOPE_ONLY & not ISSUER_STATE
+rule AdvAS_AuthzRedirected_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize_redirected', $U, pwd,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg, $I>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
+  [ Out(<~cid, $U, pwd>) ]
+
+rule AdvAS_Redirect:
+  [ In(<~cid, $A2, chal2, ~st2, $cfg2, $I2>) ]
+--[ AdvRedirects($A2) ]->
+  [ RespTLS(<~cid, 'h'>, <'redirect', $A2,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2, $I2>>) ]
+
+#endif
+#ifdef not EXEC & AC & SCOPE_ONLY
+rule AdvAS_AuthzScope_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize_scope', $U, pwd,
+      <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U), AdvReadsAuthzScope($A, $U) ]->
+  [ Out(<~cid, $U, pwd, chal, st, $cfg>) ]
+
+rule AdvAS_AuthzRedirected_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize_scope_redirected', $U, pwd,
+      <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
+  [ Out(<~cid, $U, pwd>) ]
+
+rule AdvAS_Redirect:
+  [ In(<~cid, $A2, chal2, ~st2, $cfg2>) ]
+--[ AdvRedirects($A2) ]->
+  [ RespTLS(<~cid, 'h'>, <'redirect', $A2,
+      <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2>>) ]
+
+#endif
+#ifdef not EXEC & AC & ISSUER_STATE & not TENANT_SCOPED
+rule AdvAS_AuthzIState_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize_istate', $U, pwd,
+      <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U), AdvReadsAuthzIState($A, $U) ]->
+  [ Out(<~cid, $U, pwd, chal, ~st, $cfg, $I>) ]
+
+rule AdvAS_AuthzRedirected_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'authorize_istate_redirected', $U, pwd,
+      <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>>),
+    !CompromisedAS($A) ]
+--[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
+  [ Out(<~cid, $U, pwd>) ]
+
+rule AdvAS_Redirect:
+  [ In(<~cid, $A2, chal2, ~st2, $cfg2, $I2, ist2>) ]
+--[ AdvRedirects($A2) ]->
+  [ RespTLS(<~cid, 'h'>, <'redirect', $A2,
+      <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2, $I2, ist2>>) ]
+
+#endif
+#ifdef not EXEC & AC & not AS_NO_ISS
+/* Explicit adversary reply rule covering wait patterns W_Callback and W_Callback_RT. */
+rule AdvAS_Authz_Reply:
+  [ TLS_Authz($A, ~cid), !CompromisedAS($A), In(<~code, $Aiss, ~st>) ]
+--[ AdvAuthzResponds($A, $Aiss, ~code) ]->
+  [ RespTLS(<~cid, 'h'>, <'authz_response', ~code, $Aiss, ~st>) ]
+
+#endif
+#ifdef not EXEC & AC & AS_NO_ISS
+/* Explicit adversary reply rule covering wait pattern W_Callback_NoIss. */
+rule AdvAS_Authz_NoIss_Reply:
+  [ TLS_Authz($A, ~cid), !CompromisedAS($A), In(<~code, ~st>) ]
+--[ AdvAuthzNoIssResponds($A, ~code) ]->
+  [ RespTLS(<~cid, 'h'>, <'authz_response_noiss', ~code, ~st>) ]
+
+#endif
+#ifdef not EXEC & AC & not REFRESH
+/* Compromised Authorization Server: Token Endpoint (AC). */
+rule AdvAS_TokenAC_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'token', 'authorization_code', code, cv, wa, pop, dp>),
+    !CompromisedAS($A) ]
+--[ AdvReadsToken($A) ]->
+  [ Out(<~cid, code, cv, wa, pop, dp>) ]
+
+#endif
+#ifdef not EXEC & PAC
+/* Compromised Authorization Server: Token Endpoint (PAC). */
+rule AdvAS_TokenPAC_Read:
+  [ ReqTLS($A, <~cid, 'h'>, <'token', 'pre-authorized_code', pac, txc, loc, wa, pop, dp>),
+    !CompromisedAS($A) ]
+--[ AdvReadsToken($A) ]->
+  [ Out(<~cid, pac, txc, loc, wa, pop, dp>) ]
+
+#endif
+#ifdef not EXEC & AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+rule Adv_TLS_RTReq:
+  [ In(<$S, req>), Fr(~cid) ]
+--[ AdvTLSReq($S) ]->
+  [ RTReqTLS($S, <~cid, 'a'>, req), AdvConn(~cid) ]
+
+rule Adv_TLS_RefReq:
+  [ In(<$S, req>), Fr(~cid) ]
+--[ AdvTLSReq($S), AdvTLSRefReq($S) ]->
+  [ RefReqTLS($S, <~cid, 'a'>, req), AdvConn(~cid) ]
+
+rule Adv_TLS_RTResp:
+  [ AdvConn(~cid), RTRespTLS(<~cid, 'a'>, resp) ]
+--[ AdvTLSResp() ]->
+  [ Out(resp) ]
+
+rule AdvAS_TokenRT_Read:
+  let wa  = <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>
+      pop = <<'wallet_att_pop', 'CLIENT_ID', $A>, popsig>
+      dp  = <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig> in
+  [ RTReqTLS($A, <~cid, 'h'>, <'token_rt', 'authorization_code', code, ~cv, wa, pop, dp>),
+    !CompromisedAS($A) ]
+--[ AdvReadsToken($A), AdvReadsTokenRT($A) ]->
+  [ Out(<~cid, code, ~cv>) ]
+
+rule AdvAS_Refresh_Read:
+  let wa  = <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>
+      pop = <<'wallet_att_pop', 'CLIENT_ID', $A>, popsig>
+      dp  = <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig> in
+  [ RefReqTLS($A, <~cid, 'h'>, <'token', 'refresh_token', ~rt, wa, pop, dp>),
+    !CompromisedAS($A) ]
+--[ AdvReadsToken($A), AdvReadsRefresh($A) ]->
+  [ Out(<~cid, ~rt>) ]
+
+/* Explicit adversary reply rule covering wait pattern W_Refresh. */
+rule AdvAS_TokenRT_Reply:
+  [ TLS_RT($A, ~cid), !CompromisedAS($A), In(~rt) ]
+--[ AdvTokenRTResponds($A, ~rt) ]->
+  [ RTRespTLS(<~cid, 'h'>, <'token_response_rt', 'adv_at', ~rt>) ]
+
+#endif
+#ifdef not EXEC & not TENANT_SCOPED & not ISSUER_STATE
+rule AdvAS_Token_Reply:
+  let atp = <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti> in
+  [ In(<~cid, $A2, $aud, $U2, $cfg2, dpk, jti, k>) ]
+--[ AdvTokenResponds() ]->
+  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
+
+#endif
+#ifdef not EXEC & TENANT_SCOPED & not ISSUER_STATE
+rule AdvAS_Token_Reply:
+  let atp = <'access_token', $A2, $aud, <$nsU, $U2>, <$nsC, $cfg2>, h(dpk), jti> in
+  [ In(<~cid, $A2, $aud, $nsU, $U2, $nsC, $cfg2, dpk, jti, k>) ]
+--[ AdvTokenResponds() ]->
+  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
+
+#endif
+#ifdef not EXEC & ISSUER_STATE & not TENANT_SCOPED
+rule AdvAS_Token_Reply:
+  let atp = <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti, h(ist)> in
+  [ In(<~cid, $A2, $aud, $U2, $cfg2, dpk, jti, ist, k>) ]
+--[ AdvTokenResponds() ]->
+  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
+
+#endif
+#ifdef not EXEC
+
+/* Compromised Credential Issuer: Nonce, Credential and Deferred Endpoints. */
+rule AdvISS_Nonce_Read:
+  [ ReqTLS($I, <~cid, 'h'>, <'nonce_request'>), !CompromisedIssuer($I) ]
+--[ AdvReadsNonceReq($I) ]->
+  [ Out(~cid) ]
+
+rule AdvISS_Nonce_Reply:
+  [ In(<~cid, ~cn>) ]
+--[ AdvServesNonce(~cn) ]->
+  [ RespTLS(<~cid, 'h'>, <'nonce_response', ~cn>) ]
+
+rule AdvISS_Cred_Read:
+  [ ReqTLS($I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof>),
+    !CompromisedIssuer($I) ]
+--[ AdvReadsCredReq($I) ]->
+  [ Out(<~cid, at, cfgreq, dp, proof>) ]
+
+#endif
+#ifdef not EXEC & not DEFERRED
+rule AdvISS_Cred_Reply:
+  [ In(<~cid, cred>) ]
+--[ AdvCredResponds() ]->
+  [ RespTLS(<~cid, 'h'>, <'credential_response', cred>) ]
+
+#endif
+#ifdef not EXEC & DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+rule Adv_TLS_DefReq:
+  [ In(<$S, req>), Fr(~cid) ]
+--[ AdvTLSReq($S) ]->
+  [ DefReqTLS($S, <~cid, 'a'>, req), AdvConn(~cid) ]
+
+rule Adv_TLS_DefResp:
+  [ AdvConn(~cid), DefRespTLS(<~cid, 'a'>, resp) ]
+--[ AdvTLSResp() ]->
+  [ Out(resp) ]
+
+rule AdvISS_Defer_Read:
+  let atp = <'access_token', $A, aud, $U, $cfg, jkt, jti>
+      dp  = <'dpop', dpk, $I, 'deferred', ath> in
+  [ DefReqTLS($I, <~cid, 'h'>, <'deferred_request', <atp, atsig>, ~txid, <dp, dpsig>>),
+    !CompromisedIssuer($I) ]
+--[ AdvReadsDeferReq($I) ]->
+  [ Out(<~cid, ~txid>) ]
+
+rule AdvISS_Defer_Cred_Reply:
+  [ In(<~cid, cred>) ]
+--[ AdvDeferCredResponds() ]->
+  [ DefRespTLS(<~cid, 'h'>, <'credential_response', cred>) ]
+
+/* Explicit adversary reply rule covering wait pattern W_DeferReq. */
+rule AdvISS_Defer_TxReply:
+  [ TLS_Cred($I, ~cid), !CompromisedIssuer($I), In(~txid) ]
+--[ AdvDeferTxResponds($I, ~txid) ]->
+  [ DefRespTLS(<~cid, 'h'>, <'deferred_response', ~txid>) ]
+
+#endif
+#ifdef not EXEC
+/* ------------------------------------------------------------------ *
+ *  4. Capabilities (typed; absent under EXEC)                        *
+ * ------------------------------------------------------------------ */
+
+rule Compromise_Issuer:
+  [ !LtkI($I, li) ]
+--[ CompromiseIssuer($I), AdvCap(), OnlyOnce(<'compromise_issuer', $I>) ]->
+  [ Out(li), !CompromisedIssuer($I) ]
+
+rule Compromise_AS:
+  [ !LtkAS($A, ka) ]
+--[ CompromiseAS($A), AdvCap(), OnlyOnce(<'compromise_as', $A>) ]->
+  [ Out(ka), !CompromisedAS($A) ]
+
+rule Compromise_Wallet:
+  [ !Wallet($U, wik) ]
+--[ CompromiseWallet($U), AdvCap(), OnlyOnce(<'compromise_wallet', $U>) ]->
+  [ Out(wik), !WalletCompromised($U) ]
+
+rule Adv_Wallet_DpopKey:
+  [ !WalletCompromised($U), !DSK($U, dsk) ]
+--[ AdvDpopKey($U) ]->
+  [ Out(dsk) ]
+
+rule Adv_Wallet_BindingKey:
+  [ !WalletCompromised($U), !BSK($U, bsk) ]
+--[ AdvBindingKey($U) ]->
+  [ Out(bsk) ]
+
+rule Reveal_ASPwd:
+  [ !ASAcct($U, $A, p) ]
+--[ RevealPwd($U, $A), AdvCap(), OnlyOnce(<'reveal_pwd', $U, $A>) ]->
+  [ Out(p) ]
+
+#endif
+#ifdef not EXEC & META_DISHONEST
+/* A compromised Credential Issuer publishes metadata naming any
+   Authorization Server $A, even one that does not serve it. */
+rule Meta_Dishonest:
+  [ !CompromisedIssuer($I), !LtkAS($A, ka) ]
+--[ MetaForged($I, $A), AdvCap(), OnlyOnce(<'meta_forged', $I, $A>) ]->
+  [ !Meta($I, $A) ]
+
+#endif
+#ifdef not EXEC & AC & FRONT_CHANNEL
+/* Front-channel redirect-URI interception: adversary steals an
+   Authorization Response meant for an honest Wallet. */
+rule Adv_FrontChannel_Steal:
+  [ RespTLS(<~c, 'h'>, <'authz_response', ~code, $A, ~st>) ]
+--[ FrontChannelLeak($A, ~code), AdvCap() ]->
+  [ Out(<~code, $A, ~st>) ]
+
+/* Front-channel callback injection: adversary injects a chosen
+   Authorization Response into an honest Wallet's pending session. */
+rule Adv_FrontChannel_Inject:
+  [ FC_Slot($U, ~cidu, $As), In(<~code, $Aiss, ~st>) ]
+--[ FrontChannelInject($U, $Aiss, ~code), AdvCap() ]->
+  [ RespTLS(<~cidu, 'h'>, <'authz_response', ~code, $Aiss, ~st>) ]
+
+#endif
+#ifdef not EXEC & AC & FRONT_CHANNEL & FRONT_CHANNEL_REQ
+/* Front-channel Authorization Request observation (non-PAR browser
+   redirect): adversary reads code_challenge, state, configuration and
+   target Issuer from the Authorization Request. */
+rule Adv_FrontChannel_ReqRead:
+  [ FC_Req($U, $A, chal, ~st, $cfg, $I) ]
+--[ FrontChannelReqLeak($U, $A, ~st), AdvCap() ]->
+  [ Out(<chal, ~st, $cfg, $I>) ]
+
+#endif
+#ifdef PAC & TXCODE & not EXEC
+/* The adversary reads its own second channel. */
+rule Adv_SMS_Own:
+  [ SMS('ADV', t, 'portal', $I, $A) ]
+--[ AdvOwnSMS() ]->
+  [ Out(t) ]
+
+/* A compromised Issuer uses its tenant pre-authorization interface at
+   every Authorization Server that serves it. */
+rule Adv_Tenant_PreAuth:
+  [ !CompromisedIssuer($I), !Serves($A, $I), In(<$U, $cfg>), Fr(~pac), Fr(~txc) ]
+--[ TenantAsserts($I, $A, $U, $cfg), AdvCap() ]->
+  [ PreAuthz($A, ~pac, $U, $cfg, $I, ~txc), Out(<~pac, ~txc>) ]
+
+/* Non-consuming second-channel read via linear SMS_Tap: adversary learns
+   the Transaction Code without preventing user delivery, scoped to $I. */
+rule SMS_Adv_Read:
+  [ SMS_Tap($U, t, $I) ]
+--[ SMSRead($U, $I), AdvCap() ]->
+  [ Out(t) ]
+
+/* Second-channel injection naming any Issuer $I and server $A. */
+rule SMS_Adv_Inject:
+  [ In(<$U, ~t, $I, $A>) ]
+--[ SMSInject($U, $I), AdvCap() ]->
+  [ SMS($U, ~t, 'injected', $I, $A) ]
+
+#endif
+#ifdef PAC & not TXCODE & not EXEC
+rule Adv_Tenant_PreAuth:
+  [ !CompromisedIssuer($I), !Serves($A, $I), In(<$U, $cfg>), Fr(~pac) ]
+--[ TenantAsserts($I, $A, $U, $cfg), AdvCap() ]->
+  [ PreAuthz($A, ~pac, $U, $cfg, $I, 'no_txcode'), Out(~pac) ]
+
+#endif
+/* ------------------------------------------------------------------ *
+ *  5. Authorization Code Flow                                        *
+ * ------------------------------------------------------------------ */
+
+#ifdef AC
+/* 3.4 steps 1-3 / 5.1: the Wallet decides to obtain $cfg from Issuer $I,
+   reads $I's metadata, picks Authorization Server $A from it, generates
+   a DPoP key for the flow and hands the Authorization Request (PKCE
+   challenge, state, authorization_details with locations = $I) to the
+   user agent, which logs in at $A with $U's password at $A. */
+#endif
+#ifdef AC & not FRONT_CHANNEL & not SCOPE_ONLY & not ISSUER_STATE
+rule W_Start_AC:
+  let req = <'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg, $I> in
+  [ !Wallet($U, ~wik), !Meta($I, $A), !ASAcct($U, $A, pwd),
+    Fr(~cv), Fr(~st), Fr(~dsk), Fr(~cidu) ]
+--[ WalletStart($U, $I, $A, $cfg), DpopKeyGen($U, ~dsk), UserLogin($U, $A),
+    Conn(~cidu, $A) ]->
+  [ ReqTLS($A, <~cidu, 'h'>, <'authorize', $U, pwd, req>), U_ua($U, ~cidu, $A, $A),
+    TLS_Authz($A, ~cidu), !DSK($U, ~dsk), W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk) ]
+
+#endif
+#ifdef AC & FRONT_CHANNEL & not FRONT_CHANNEL_REQ & not SCOPE_ONLY & not ISSUER_STATE
+rule W_Start_AC:
+  let req = <'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg, $I> in
+  [ !Wallet($U, ~wik), !Meta($I, $A), !ASAcct($U, $A, pwd),
+    Fr(~cv), Fr(~st), Fr(~dsk), Fr(~cidu) ]
+--[ WalletStart($U, $I, $A, $cfg), WalletCv($U, $I, $A, ~cv),
+    DpopKeyGen($U, ~dsk), UserLogin($U, $A), Conn(~cidu, $A) ]->
+  [ ReqTLS($A, <~cidu, 'h'>, <'authorize', $U, pwd, req>), U_ua($U, ~cidu, $A, $A),
+    TLS_Authz($A, ~cidu), FC_Slot($U, ~cidu, $A), !DSK($U, ~dsk), W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk) ]
+
+#endif
+#ifdef AC & FRONT_CHANNEL & FRONT_CHANNEL_REQ & not SCOPE_ONLY & not ISSUER_STATE
+rule W_Start_AC:
+  let req = <'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg, $I> in
+  [ !Wallet($U, ~wik), !Meta($I, $A), !ASAcct($U, $A, pwd),
+    Fr(~cv), Fr(~st), Fr(~dsk), Fr(~cidu) ]
+--[ WalletStart($U, $I, $A, $cfg), WalletCv($U, $I, $A, ~cv),
+    DpopKeyGen($U, ~dsk), UserLogin($U, $A), Conn(~cidu, $A) ]->
+  [ ReqTLS($A, <~cidu, 'h'>, <'authorize', $U, pwd, req>), U_ua($U, ~cidu, $A, $A),
+    TLS_Authz($A, ~cidu), FC_Slot($U, ~cidu, $A), FC_Req($U, $A, h(~cv), ~st, $cfg, $I),
+    !DSK($U, ~dsk), W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk) ]
+
+#endif
+#ifdef AC & SCOPE_ONLY
+/* 5.1.2: scope-only Authorization Request without locations/resource. */
+rule W_Start_AC_Scope:
+  let req = <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg> in
+  [ !Wallet($U, ~wik), !Meta($I, $A), !ASAcct($U, $A, pwd),
+    Fr(~cv), Fr(~st), Fr(~dsk), Fr(~cidu) ]
+--[ WalletStart($U, $I, $A, $cfg), DpopKeyGen($U, ~dsk), UserLogin($U, $A),
+    Conn(~cidu, $A) ]->
+  [ ReqTLS($A, <~cidu, 'h'>, <'authorize_scope', $U, pwd, req>), U_ua($U, ~cidu, $A, $A),
+    TLS_Authz($A, ~cidu), !DSK($U, ~dsk), W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk) ]
+
+rule AS_Authorize_Scope:
+  [ ReqTLS($A, <~c, 'h'>, <kind, $U, pwd,
+      <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg>>),
+    !ASAcct($U, $A, pwd), !Scope($A, $cfg, $I), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), CodeIssued($A, ~code, $U, $cfg, $I),
+    CodeIssuedOn($A, ~code, 'h') ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I),
+    RespTLS(<~c, 'h'>, <'authz_response', ~code, $A, ~st>) ]
+
+rule AS_Authorize_Scope_Adv:
+  [ ReqTLS($A, <~c, 'a'>, <'authorize_scope', $U, pwd,
+      <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg>>),
+    !ASAcct($U, $A, pwd), !Scope($A, $cfg, $I), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), CodeIssued($A, ~code, $U, $cfg, $I),
+    CodeIssuedOn($A, ~code, 'a'), CodeIssuedScopeAdv($A, ~code) ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I),
+    RespTLS(<~c, 'a'>, <'authz_response', ~code, $A>) ]
+
+#endif
+#ifdef AC & ISSUER_STATE & not TENANT_SCOPED
+/* 4.1.1 / 5.1.3: AC Credential Offer carrying an issuer_state parameter. */
+rule ISS_Offer_IState:
+  [ !LtkI($I, li), !Serves($A, $I), In($cfg), Fr(~ist) ]
+--[ IssuerStateCreated($I, ~ist, $cfg) ]->
+  [ !IState($I, ~ist, $cfg), Out(<'offer_ac', $I, $cfg, $A, ~ist>) ]
+
+rule W_Start_AC_IState:
+  let req = <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg, $I, ist> in
+  [ !Wallet($U, ~wik), !Meta($I, $A), !ASAcct($U, $A, pwd),
+    In(<'offer_ac', $I, $cfg, $A, ist>),
+    Fr(~cv), Fr(~st), Fr(~dsk), Fr(~cidu) ]
+--[ WalletStart($U, $I, $A, $cfg), DpopKeyGen($U, ~dsk), UserLogin($U, $A),
+    Conn(~cidu, $A) ]->
+  [ ReqTLS($A, <~cidu, 'h'>, <'authorize_istate', $U, pwd, req>), U_ua($U, ~cidu, $A, $A),
+    TLS_Authz($A, ~cidu), !DSK($U, ~dsk), W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk) ]
+
+rule AS_Authorize_IState:
+  [ ReqTLS($A, <~c, 'h'>, <kind, $U, pwd,
+      <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>>),
+    !ASAcct($U, $A, pwd), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), UserAuthorizedIState($U, $A, $cfg, $I, ist),
+    CodeIssued($A, ~code, $U, $cfg, $I), CodeIssuedOn($A, ~code, 'h') ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I, ist),
+    RespTLS(<~c, 'h'>, <'authz_response', ~code, $A, ~st>) ]
+
+rule AS_Authorize_IState_Adv:
+  [ ReqTLS($A, <~c, 'a'>, <'authorize_istate', $U, pwd,
+      <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg, $I, ist>>),
+    !ASAcct($U, $A, pwd), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), UserAuthorizedIState($U, $A, $cfg, $I, ist),
+    CodeIssued($A, ~code, $U, $cfg, $I), CodeIssuedOn($A, ~code, 'a'),
+    CodeIssuedIStateAdv($A, ~code) ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I, ist),
+    RespTLS(<~c, 'a'>, <'authz_response', ~code, $A>) ]
+
+#endif
+#ifdef AC & ISSUER_STATE & not ISSUER_STATE_BIND & not TENANT_SCOPED
+/* Without ISSUER_STATE_BIND, Credential Issuers accept any issuer_state
+   forwarded in the access token without checking local origin (5.1.3). */
+rule No_IState_Any:
+  [ In(<$I, ist, $cfg>) ]
+--[ IStateUnchecked($I, ist, $cfg) ]->
+  [ !IState($I, ist, $cfg) ]
+
+#endif
+#ifdef AC & not SCOPE_ONLY & not ISSUER_STATE
+/* Browser follows 302 redirect to another Authorization Server $A2. */
+rule U_Follow_Redirect:
+  let req2 = <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2, $I2> in
+  [ U_ua($U, ~cidu, $A, $As), RespTLS(<~cidu, 'h'>, <'redirect', $A2, req2>),
+    !ASAcct($U, $A2, pwd2), Fr(~cidu2) ]
+--[ UserRedirected($U, $A, $A2, $As), UserLogin($U, $A2), Conn(~cidu2, $A2) ]->
+  [ ReqTLS($A2, <~cidu2, 'h'>, <'authorize_redirected', $U, pwd2, req2>),
+    U_ua($U, ~cidu2, $A2, $As) ]
+
+#endif
+#ifdef AC & SCOPE_ONLY
+rule U_Follow_Redirect:
+  let req2 = <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2> in
+  [ U_ua($U, ~cidu, $A, $As), RespTLS(<~cidu, 'h'>, <'redirect', $A2, req2>),
+    !ASAcct($U, $A2, pwd2), Fr(~cidu2) ]
+--[ UserRedirected($U, $A, $A2, $As), UserLogin($U, $A2), Conn(~cidu2, $A2) ]->
+  [ ReqTLS($A2, <~cidu2, 'h'>, <'authorize_scope_redirected', $U, pwd2, req2>),
+    U_ua($U, ~cidu2, $A2, $As) ]
+
+#endif
+#ifdef AC & ISSUER_STATE & not TENANT_SCOPED
+rule U_Follow_Redirect:
+  let req2 = <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal2, ~st2, $cfg2, $I2, ist2> in
+  [ U_ua($U, ~cidu, $A, $As), RespTLS(<~cidu, 'h'>, <'redirect', $A2, req2>),
+    !ASAcct($U, $A2, pwd2), Fr(~cidu2) ]
+--[ UserRedirected($U, $A, $A2, $As), UserLogin($U, $A2), Conn(~cidu2, $A2) ]->
+  [ ReqTLS($A2, <~cidu2, 'h'>, <'authorize_istate_redirected', $U, pwd2, req2>),
+    U_ua($U, ~cidu2, $A2, $As) ]
+
+#endif
+#ifdef AC & not AS_NO_ISS & not SCOPE_ONLY & not ISSUER_STATE
+/* 5.1 / 5.2: Authorization Server authenticates End-User, obtains consent
+   for $cfg of Issuer $I, and issues a single-use code with RFC 9207 iss. */
+rule AS_Authorize:
+  [ ReqTLS($A, <~c, 'h'>, <kind, $U, pwd,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I>>),
+    !ASAcct($U, $A, pwd), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), CodeIssued($A, ~code, $U, $cfg, $I),
+    CodeIssuedOn($A, ~code, 'h') ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I),
+    RespTLS(<~c, 'h'>, <'authz_response', ~code, $A, ~st>) ]
+
+#endif
+#ifdef AC & not SCOPE_ONLY & not ISSUER_STATE
+/* Same endpoint on an adversary-opened TLS connection (omits state echo). */
+rule AS_Authorize_Adv:
+  [ ReqTLS($A, <~c, 'a'>, <'authorize', $U, pwd,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg, $I>>),
+    !ASAcct($U, $A, pwd), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), CodeIssued($A, ~code, $U, $cfg, $I),
+    CodeIssuedOn($A, ~code, 'a') ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I),
+    RespTLS(<~c, 'a'>, <'authz_response', ~code, $A>) ]
+
+#endif
+#ifdef AC & AS_NO_ISS
+/* Optional model of an Authorization Server that omits RFC 9207 iss. */
+rule AS_Authorize_NoIss:
+  [ ReqTLS($A, <~c, 'h'>, <kind, $U, pwd,
+      <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I>>),
+    !ASAcct($U, $A, pwd), !Serves($A, $I), !LtkAS($A, ka), Fr(~code) ]
+--[ UserAuthorized($U, $A, $cfg, $I), CodeIssued($A, ~code, $U, $cfg, $I),
+    CodeIssuedOn($A, ~code, 'h') ]->
+  [ AS_Code($A, ~code, chal, $U, $cfg, $I),
+    RespTLS(<~c, 'h'>, <'authz_response_noiss', ~code, ~st>) ]
+
+rule W_Callback_NoIss:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'authorization_code', code, ~cv,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk),
+    U_ua($U, ~cidu, $Acur, $A), RespTLS(<~cidu, 'h'>, <'authz_response_noiss', code, ~st>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid), Fr(~cidn) ]
+--[ WalletTokenReq($U, $I, $A, code), Conn(~cid, $A), Conn(~cidn, $I) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
+    W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+#endif
+#ifdef AC & not AS_NO_ISS & not REFRESH
+/* 3.4 steps 4-5 / 7.1: Authorization Response reaches Wallet's redirect URI;
+   Wallet matches state, checks iss (EqIss), sends Token Request to $A,
+   generates binding key and queries $I's Nonce Endpoint (8). */
+rule W_Callback:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'authorization_code', code, ~cv,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk),
+    U_ua($U, ~cidu, $Acur, $A), RespTLS(<~cidu, 'h'>, <'authz_response', code, iss, ~st>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid), Fr(~cidn) ]
+--[ WalletTokenReq($U, $I, $A, code), EqIss(iss, $A), Conn(~cid, $A), Conn(~cidn, $I) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
+    W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+#endif
+#ifdef AC & not REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* 7.1 / 7.2: Token Endpoint, authorization_code grant. */
+rule AS_Token_AC:
+  let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
+  [ AS_Code($A, code, chal, $U, $cfg, $I),
+    ReqTLS($A, <~c, tag>,
+      <'token', 'authorization_code', code, cv,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ CodeRedeemed($A, code),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqPkce(chal, h(cv)),
+    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+#ifdef AC & not REFRESH & TENANT_SCOPED & not ISSUER_STATE
+rule AS_Token_AC:
+  let atp = <'access_token', $A, $I, <$I, $U>, <$I, $cfg>, h(dpk), ~jti> in
+  [ AS_Code($A, code, chal, $U, $cfg, $I),
+    ReqTLS($A, <~c, tag>,
+      <'token', 'authorization_code', code, cv,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ CodeRedeemed($A, code),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqPkce(chal, h(cv)),
+    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+#ifdef AC & not REFRESH & ISSUER_STATE & not TENANT_SCOPED
+rule AS_Token_AC:
+  let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti, h(ist)> in
+  [ AS_Code($A, code, chal, $U, $cfg, $I, ist),
+    ReqTLS($A, <~c, tag>,
+      <'token', 'authorization_code', code, cv,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ CodeRedeemed($A, code),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqPkce(chal, h(cv)),
+    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* 7 / 15.5 / RFC 6749 s6 / RFC 9449 s5: Authorization Code Token Request yielding a
+   Refresh Token, followed by Refresh Token redemption. */
+rule W_Callback_RT:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token_rt', 'authorization_code', code, ~cv,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk),
+    U_ua($U, ~cidu, $Acur, $A), RespTLS(<~cidu, 'h'>, <'authz_response', code, iss, ~st>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid), Fr(~cidn) ]
+--[ WalletTokenReq($U, $I, $A, code), EqIss(iss, $A), Conn(~cid, $A), Conn(~cidn, $I) ]->
+  [ RTReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
+    TLS_RT($A, ~cid), W_rt_wait($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+rule AS_Token_AC_RT:
+  let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
+  [ AS_Code($A, code, chal, $U, $cfg, $I),
+    RTReqTLS($A, <~c, tag>,
+      <'token_rt', 'authorization_code', code, cv,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti), Fr(~rt) ]
+--[ CodeRedeemed($A, code),
+    RefreshIssued($A, ~rt, $I, $U, $cfg),
+    RefreshIssuedOn($A, ~rt, tag),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqPkce(chal, h(cv)),
+    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ !AS_RT($A, ~rt, $U, $cfg, $I, h(dpk)),
+    RTRespTLS(<~c, tag>, <'token_response_rt', <atp, sign(atp, ka)>, ~rt>) ]
+
+rule W_Refresh:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      rreq = <'token', 'refresh_token', ~rt, wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_rt_wait($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RTRespTLS(<~cid, 'h'>, <'token_response_rt', at_old, ~rt>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid2) ]
+--[ WalletRefreshReq($U, $I, $A, ~rt), Conn(~cid2, $A) ]->
+  [ RefReqTLS($A, <~cid2, 'h'>, rreq), W_tok($U, ~cid2, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+rule AS_Refresh:
+  let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
+  [ !AS_RT($A, ~rt, $U, $cfg, $I, jkt),
+    RefReqTLS($A, <~c, tag>,
+      <'token', 'refresh_token', ~rt,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ RefreshUsed($A, ~rt),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true),
+    EqDpop(jkt, h(dpk)) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+/* ------------------------------------------------------------------ *
+ *  6. Pre-Authorized Code Flow                                       *
+ * ------------------------------------------------------------------ */
+
+#ifdef PAC
+/* 3.5 steps 1-2: End-User, authenticated in $I's business process, asks
+   for $cfg; $I registers a single-use pre-authorized code at $A and
+   publishes the Credential Offer.  3.5: "anyone who possesses a valid
+   Pre-Authorized Code, without further security measures, would be able
+   to receive a VC from the Credential Issuer." */
+#endif
+#ifdef PAC & TXCODE
+rule ISS_Portal:
+  [ !Portal($U, $I), !Serves($A, $I), !LtkI($I, li), In($cfg), Fr(~pac), Fr(~txc) ]
+--[ IssuerPreAuthorizes($I, $U, $cfg, $A), PacCreated(~pac, $I, $U),
+    TxCodeSent($U, ~txc, $I) ]->
+  [ PreAuthz($A, ~pac, $U, $cfg, $I, ~txc),
+    SMS($U, ~txc, 'portal', $I, $A), SMS_Tap($U, ~txc, $I),
+    Out(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>) ]
+
+/* 7.1: Wallet scans public offer, checks !Meta($I, $A), collects
+   Transaction Code from second channel (EqTxIssuer / EqTxEndpoint),
+   and sends Token Request carrying $I (locations, checked under PAC_LOC),
+   Wallet Attestation + PoP (checked under PAC_CLIENT_ATT), and DPoP. */
+rule W_Start_PAC:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'pre-authorized_code', ~pac, ~txc, $I,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ !Wallet($U, ~wik), !WalletAtt($U, wa), !Meta($I, $A),
+    In(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>),
+    SMS($U, ~txc, src, $Isms, $Asms),
+    Fr(~dsk), Fr(~cid), Fr(~cidn) ]
+--[ WalletStart($U, $I, $A, $cfg), WalletPacTokenReq($U, $I, $A, ~pac),
+    DpopKeyGen($U, ~dsk), TxCodeEntered($U, ~txc),
+    EqTxIssuer($Isms, $I), EqTxEndpoint($Asms, $A),
+    Conn(~cid, $A), Conn(~cidn, $I) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
+    !DSK($U, ~dsk), W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+#endif
+#ifdef PAC & not TXCODE
+/* 4.1.1 default: Credential Offer without a tx_code object (no SMS). */
+rule ISS_Portal:
+  [ !Portal($U, $I), !Serves($A, $I), !LtkI($I, li), In($cfg), Fr(~pac) ]
+--[ IssuerPreAuthorizes($I, $U, $cfg, $A), PacCreated(~pac, $I, $U) ]->
+  [ PreAuthz($A, ~pac, $U, $cfg, $I, 'no_txcode'),
+    Out(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>) ]
+
+rule W_Start_PAC:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'pre-authorized_code', ~pac, 'no_txcode', $I,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ !Wallet($U, ~wik), !WalletAtt($U, wa), !Meta($I, $A),
+    In(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>),
+    Fr(~dsk), Fr(~cid), Fr(~cidn) ]
+--[ WalletStart($U, $I, $A, $cfg), WalletPacTokenReq($U, $I, $A, ~pac),
+    DpopKeyGen($U, ~dsk), Conn(~cid, $A), Conn(~cidn, $I) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
+    !DSK($U, ~dsk), W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+#endif
+#ifdef PAC & not TENANT_SCOPED & not ISSUER_STATE
+/* 7.1 / 7.2: Token Endpoint, pre-authorized_code grant. */
+rule AS_Token_PAC:
+  let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
+  [ PreAuthz($A, pac, $U, $cfg, $I, txc),
+    ReqTLS($A, <~c, tag>,
+      <'token', 'pre-authorized_code', pac, txc_in, loc,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ PacRedeemed($A, pac),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqTxCode(txc_in, txc),
+    EqPacLoc(loc, $I),
+    EqPacClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqPacClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqPacClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+#ifdef PAC & TENANT_SCOPED & not ISSUER_STATE
+/* Tenant-scoped namespaces: AS qualifies subject and configuration by $I. */
+rule AS_Token_PAC:
+  let atp = <'access_token', $A, $I, <$I, $U>, <$I, $cfg>, h(dpk), ~jti> in
+  [ PreAuthz($A, pac, $U, $cfg, $I, txc),
+    ReqTLS($A, <~c, tag>,
+      <'token', 'pre-authorized_code', pac, txc_in, loc,
+       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
+       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
+       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
+    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
+--[ PacRedeemed($A, pac),
+    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
+    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
+    EqTxCode(txc_in, txc),
+    EqPacLoc(loc, $I),
+    EqPacClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
+    EqPacClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
+    EqPacClientAtt(popaud, $A),
+    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
+  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
+
+#endif
+/* ------------------------------------------------------------------ *
+ *  7. Nonce Endpoint, Credential Endpoint & Deferred Endpoint        *
+ * ------------------------------------------------------------------ */
+
+#ifdef NONCE_EP
+/* 8: Nonce Endpoint of $I - unauthenticated; c_nonce is bound to $I and
+   reusable until rejected (!CNonce persistent, 14.8). */
+rule ISS_Nonce_Gen:
+  [ !LtkI($I, li), Fr(~cn) ]
+--[ NonceIssued($I, ~cn) ]->
+  [ !CNonce($I, ~cn), NonceReady($I, ~cn) ]
+
+rule ISS_Nonce:
+  [ ReqTLS($I, cid, <'nonce_request'>), NonceReady($I, ~cn) ]
+--[ NonceServed($I, ~cn) ]->
+  [ RespTLS(cid, <'nonce_response', ~cn>) ]
+
+#endif
+#ifdef not NONCE_EP
+rule No_Nonce_Any:
+  [ In(<$I, cn>) ]
+--[ NonceAccepted($I, cn) ]->
+  [ !CNonce($I, cn) ]
+
+#endif
+#ifdef not ATT_PROOF & NONCE_EP & not DEFERRED
+/* 7.2 / 9.2: Wallet sends Credential Request carrying access token,
+   requested configuration $cfg (9.2), DPoP proof (htu = $I, ath = h(at)),
+   and jwt key proof (binding key, aud = $I, nonce = c_nonce). */
+rule W_CredReq:
+  let pp   = <'openid4vci_proof', pk(~bsk), $I, cn>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <pp, sign(pp, ~bsk)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>), RespTLS(<~cidn, 'h'>, <'nonce_response', cn>),
+    Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+
+#endif
+#ifdef not ATT_PROOF & NONCE_EP & DEFERRED
+rule W_CredReq:
+  let pp   = <'openid4vci_proof', pk(~bsk), $I, cn>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <pp, sign(pp, ~bsk)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>), RespTLS(<~cidn, 'h'>, <'nonce_response', cn>),
+    Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), TLS_Cred($I, ~cid3), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+
+#endif
+#ifdef not ATT_PROOF & not NONCE_EP
+rule W_CredReq:
+  let pp   = <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <pp, sign(pp, ~bsk)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>), Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+
+#endif
+#ifdef not ATT_PROOF & not DEFERRED & not TENANT_SCOPED & not ISSUER_STATE
+/* 9.2 / 9.3: Credential Endpoint of $I validates access token, requested
+   configuration (Eq), DPoP proof, and jwt key proof, and issues a
+   Credential.  The access token is not consumed (15.3). */
+rule ISS_Credential:
+  let atp   = <'access_token', $A, aud, $U, $cfg, jkt, jti>
+      pp    = <'openid4vci_proof', bpk, paud, cn>
+      credp = <'credential', $I, $cfg, $U, bpk> in
+  [ ReqTLS($I, cid,
+      <'credential_request',
+       <atp, atsig>,
+       cfgreq,
+       <<'dpop', dpk, htu, 'credential', ath>, dpsig>,
+       <pp, psig>>),
+    !CNonce($I, cn), !LtkI($I, li), !PkAS($A, pkA), !Serves($A, $I) ]
+--[ IssuerIssues($I, $U, $cfg, bpk, <credp, sign(credp, li)>),
+    CredIssuedOn(cid), CredProofAud(paud),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    ProofAccepted($I, bpk, paud, cn),
+    Eq(verify(atsig, atp, pkA), true),
+    Eq(cfgreq, $cfg),
+    Eq(verify(psig, pp, bpk), true),
+    EqTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I),
+    EqProofAud(paud, $I) ]->
+  [ RespTLS(cid, <'credential_response', <credp, sign(credp, li)>>) ]
+
+#endif
+#ifdef not ATT_PROOF & not DEFERRED & TENANT_SCOPED & not ISSUER_STATE
+/* Tenant-scoped Credential Endpoint: resolves subject <$I, $U> and
+   configuration <$I, $cfg> in $I's own namespace; aud is checked only
+   when TOKEN_AUD is enabled. */
+rule ISS_Credential:
+  let atp   = <'access_token', $A, aud, <$I, $U>, <$I, $cfg>, jkt, jti>
+      pp    = <'openid4vci_proof', bpk, paud, cn>
+      credp = <'credential', $I, $cfg, $U, bpk> in
+  [ ReqTLS($I, cid,
+      <'credential_request',
+       <atp, atsig>,
+       cfgreq,
+       <<'dpop', dpk, htu, 'credential', ath>, dpsig>,
+       <pp, psig>>),
+    !CNonce($I, cn), !LtkI($I, li), !PkAS($A, pkA), !Serves($A, $I) ]
+--[ IssuerIssues($I, $U, $cfg, bpk, <credp, sign(credp, li)>),
+    CredIssuedOn(cid), CredProofAud(paud),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    ProofAccepted($I, bpk, paud, cn),
+    Eq(verify(atsig, atp, pkA), true),
+    Eq(cfgreq, $cfg),
+    Eq(verify(psig, pp, bpk), true),
+    EqTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I),
+    EqProofAud(paud, $I) ]->
+  [ RespTLS(cid, <'credential_response', <credp, sign(credp, li)>>) ]
+
+#endif
+#ifdef not ATT_PROOF & not DEFERRED & ISSUER_STATE & not TENANT_SCOPED
+/* 5.1.3 / 9.2: Credential Endpoint receives issuer_state digest propagated
+   in the access token and verifies local origin against !IState($I, ist, $cfg)
+   when ISSUER_STATE_BIND is enabled (No_IState_Any bypasses when off). */
+rule ISS_Credential:
+  let atp   = <'access_token', $A, aud, $U, $cfg, jkt, jti, h(ist)>
+      pp    = <'openid4vci_proof', bpk, paud, cn>
+      credp = <'credential', $I, $cfg, $U, bpk> in
+  [ ReqTLS($I, cid,
+      <'credential_request',
+       <atp, atsig>,
+       cfgreq,
+       <<'dpop', dpk, htu, 'credential', ath>, dpsig>,
+       <pp, psig>>),
+    !IState($I, ist, $cfg),
+    !CNonce($I, cn), !LtkI($I, li), !PkAS($A, pkA), !Serves($A, $I) ]
+--[ IssuerIssues($I, $U, $cfg, bpk, <credp, sign(credp, li)>),
+    IssuerIssuesIState($I, $U, $cfg, bpk, ist),
+    CredIssuedOn(cid), CredProofAud(paud),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    ProofAccepted($I, bpk, paud, cn),
+    Eq(verify(atsig, atp, pkA), true),
+    Eq(cfgreq, $cfg),
+    Eq(verify(psig, pp, bpk), true),
+    EqTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I),
+    EqProofAud(paud, $I) ]->
+  [ RespTLS(cid, <'credential_response', <credp, sign(credp, li)>>) ]
+
+#endif
+#ifdef ATT_PROOF
+/* Appendix D.1 / F.3: attestation proof type (key-attestation+jwt signed
+   by Wallet Provider, without key proof-of-possession signature; carries
+   no aud claim in 1.1 unless ATT_PROOF_AUD extension is enabled). */
+#endif
+#ifdef ATT_PROOF & not ATT_PROOF_AUD & NONCE_EP
+rule W_CredReq_Att:
+  let kap  = <'key_attestation', 'WP', pk(~bsk), cn, 'no_aud'>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>), RespTLS(<~cidn, 'h'>, <'nonce_response', cn>),
+    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+#endif
+#ifdef ATT_PROOF & not ATT_PROOF_AUD & not NONCE_EP
+rule W_CredReq_Att:
+  let kap  = <'key_attestation', 'WP', pk(~bsk), 'no_cnonce', 'no_aud'>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>),
+    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+
+#endif
+#ifdef ATT_PROOF & ATT_PROOF_AUD & NONCE_EP
+rule W_CredReq_Att:
+  let kap  = <'key_attestation', 'WP', pk(~bsk), cn, $I>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>), RespTLS(<~cidn, 'h'>, <'nonce_response', cn>),
+    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+#endif
+#ifdef ATT_PROOF & ATT_PROOF_AUD & not NONCE_EP
+rule W_CredReq_Att:
+  let kap  = <'key_attestation', 'WP', pk(~bsk), 'no_cnonce', $I>
+      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
+      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
+  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RespTLS(<~cid, 'h'>, <'token_response', at>),
+    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
+--[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
+    WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
+    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
+  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
+
+#endif
+#ifdef ATT_PROOF & not DEFERRED & not TENANT_SCOPED & not ISSUER_STATE
+rule ISS_Credential_Att:
+  let atp   = <'access_token', $A, aud, $U, $cfg, jkt, jti>
+      kap   = <'key_attestation', 'WP', bpk, cn, paud>
+      credp = <'credential', $I, $cfg, $U, bpk> in
+  [ ReqTLS($I, cid,
+      <'credential_request',
+       <atp, atsig>,
+       cfgreq,
+       <<'dpop', dpk, htu, 'credential', ath>, dpsig>,
+       <kap, kasig>>),
+    !CNonce($I, cn), !LtkI($I, li), !PkAS($A, pkA), !PkWP(pkWP), !Serves($A, $I) ]
+--[ IssuerIssues($I, $U, $cfg, bpk, <credp, sign(credp, li)>),
+    CredIssuedOn(cid), CredProofAud(paud),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    ProofAccepted($I, bpk, paud, cn),
+    Eq(verify(atsig, atp, pkA), true),
+    Eq(cfgreq, $cfg),
+    Eq(verify(kasig, kap, pkWP), true),
+    EqTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I),
+    EqAttProofAud(paud, $I) ]->
+  [ RespTLS(cid, <'credential_response', <credp, sign(credp, li)>>) ]
+
+#endif
+#ifdef DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+/* 10: Deferred Credential Issuance - Credential Endpoint returns
+   transaction_id; Deferred Endpoint validates Access Token + DPoP and
+   issues the Credential bound to the originally proven key. */
+rule ISS_Credential_Defer:
+  let atp = <'access_token', $A, aud, $U, $cfg, jkt, jti>
+      pp  = <'openid4vci_proof', bpk, paud, cn> in
+  [ ReqTLS($I, cid,
+      <'credential_request',
+       <atp, atsig>,
+       cfgreq,
+       <<'dpop', dpk, htu, 'credential', ath>, dpsig>,
+       <pp, psig>>),
+    !CNonce($I, cn), !LtkI($I, li), !PkAS($A, pkA), !Serves($A, $I), Fr(~txid) ]
+--[ DeferredAccepted($I, $U, $cfg, bpk, ~txid),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    ProofAccepted($I, bpk, paud, cn),
+    Eq(verify(atsig, atp, pkA), true),
+    Eq(cfgreq, $cfg),
+    Eq(verify(psig, pp, bpk), true),
+    EqTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I),
+    EqProofAud(paud, $I) ]->
+  [ DeferredTx($I, ~txid, $U, $cfg, bpk, cid, paud),
+    DefRespTLS(cid, <'deferred_response', ~txid>) ]
+
+rule W_DeferReq:
+  let dp   = <'dpop', pk(~dsk), $I, 'deferred', h(at)>
+      dreq = <'deferred_request', at, ~txid, <dp, sign(dp, ~dsk)>> in
+  [ W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at),
+    DefRespTLS(<~cid3, 'h'>, <'deferred_response', ~txid>),
+    Fr(~cid4) ]
+--[ WalletDeferReq($U, $I, ~txid), WalletSendsToken($U, $I, at), Conn(~cid4, $I) ]->
+  [ DefReqTLS($I, <~cid4, 'h'>, dreq), W_cred_def($U, ~cid4, $I, $cfg, ~bsk) ]
+
+rule W_CredResp_Def:
+  [ W_cred_def($U, ~cid4, $I, $cfg, ~bsk),
+    DefRespTLS(<~cid4, 'h'>, <'credential_response', <<'credential', $I, $cfg, subj, bpk_c>, csig>>),
+    !PkI($I, pkI) ]
+--[ WalletReceives($U, subj, $I, $cfg, pk(~bsk), <<'credential', $I, $cfg, subj, bpk_c>, csig>),
+    Eq(verify(csig, <'credential', $I, $cfg, subj, bpk_c>, pkI), true),
+    Eq(bpk_c, pk(~bsk)) ]->
+  [ ]
+
+rule ISS_Deferred:
+  let atp   = <'access_token', $A, aud, $U, $cfg, jkt, jti>
+      credp = <'credential', $I, $cfg, $U, bpk> in
+  [ DeferredTx($I, ~txid, $U, $cfg, bpk, orig_cid, paud),
+    DefReqTLS($I, cid,
+      <'deferred_request',
+       <atp, atsig>,
+       ~txid,
+       <<'dpop', dpk, htu, 'deferred', ath>, dpsig>>),
+    !LtkI($I, li), !PkAS($A, pkA), !Serves($A, $I) ]
+--[ IssuerIssues($I, $U, $cfg, bpk, <credp, sign(credp, li)>),
+    CredIssuedOn(orig_cid), CredProofAud(paud),
+    DeferredIssued($I, $U, $cfg, bpk, ~txid),
+    TokenAccepted($I, $A, aud, $U, $cfg),
+    Eq(verify(atsig, atp, pkA), true),
+    EqDefTokAud(aud, $I),
+    EqDpop(verify(dpsig, <'dpop', dpk, htu, 'deferred', ath>, dpk), true),
+    EqDpop(jkt, h(dpk)),
+    EqDpop(ath, h(<atp, atsig>)),
+    EqDpopHtu(htu, $I) ]->
+  [ DefRespTLS(cid, <'credential_response', <credp, sign(credp, li)>>) ]
+
+#endif
+#ifdef not DEFERRED
+/* 9.3: Wallet verifies Issuer signature, configuration and binding key. */
+rule W_CredResp:
+  [ W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at),
+    RespTLS(<~cid3, 'h'>, <'credential_response', <<'credential', $I, $cfg, subj, bpk_c>, csig>>),
+    !PkI($I, pkI) ]
+--[ WalletReceives($U, subj, $I, $cfg, pk(~bsk), <<'credential', $I, $cfg, subj, bpk_c>, csig>),
+    Eq(verify(csig, <'credential', $I, $cfg, subj, bpk_c>, pkI), true),
+    Eq(bpk_c, pk(~bsk)) ]->
+  [ ]
+
+#endif
+/* ================================================================== *
+ *  LEMMAS                                                            *
+ * ================================================================== */
+
+/* ---------------- helpers H1-H17 (reuse; sequential order) --------- */
+
+/* H1  Wallet Provider signing key never leaks. */
+lemma helper_wp_key_secret [reuse]:
+  "All w #i #j. WPKeyGen(w) @ #i & K(w) @ #j ==> F"
+
+/* H2  Credential Issuer signing key secrecy. */
+lemma helper_iss_key_secret [reuse]:
+  "All I li #i #j. IssuerKeyGen(I, li) @ #i & K(li) @ #j
+     ==> (Ex #r. CompromiseIssuer(I) @ #r & #r < #j)"
+
+/* H3  Authorization Server signing key secrecy. */
+lemma helper_as_key_secret [reuse]:
+  "All A ka #i #j. ASKeyGen(A, ka) @ #i & K(ka) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)"
+
+/* H4  Wallet keys (instance, DPoP, binding) secrecy. */
+lemma helper_wallet_keys_secret [reuse, heuristic={multi_origin}]:
+  "(All U wik #i #j. InstanceKeyGen(U, wik) @ #i & K(wik) @ #j
+      ==> (Ex #r. CompromiseWallet(U) @ #r & #r < #j))
+ & (All U dsk #i #j. DpopKeyGen(U, dsk) @ #i & K(dsk) @ #j
+      ==> (Ex #r. CompromiseWallet(U) @ #r & #r < #j))
+ & (All U bsk #i #j. BindingKeyIs(U, bsk) @ #i & K(bsk) @ #j
+      ==> (Ex #r. CompromiseWallet(U) @ #r & #r < #j))"
+
+/* H5  Every access token under an uncompromised AS's key came from its
+   Token Endpoint. */
+#ifdef not TENANT_SCOPED & not ISSUER_STATE
+lemma helper_token_origin [reuse, heuristic={multi_origin}]:
+  "All A ka aud U cfg jkt jti #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)) @ #j
+     ==> (Ex #t. TokenIssued(A, <<'access_token', A, aud, U, cfg, jkt, jti>,
+                                  sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                             aud, U, cfg, jkt) @ #t & #t < #j)
+       | (Ex #r. CompromiseAS(A) @ #r & #r < #j)"
+
+#endif
+#ifdef TENANT_SCOPED & not ISSUER_STATE
+lemma helper_token_origin [reuse, heuristic={multi_origin}]:
+  "All A ka aud nsU U nsC cfg jkt jti #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)) @ #j
+     ==> (Ex #t. TokenIssued(A, <<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>,
+                                  sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)>,
+                             aud, U, cfg, jkt) @ #t & nsU = aud & nsC = aud & #t < #j)
+       | (Ex #r. CompromiseAS(A) @ #r & #r < #j)"
+
+#endif
+#ifdef ISSUER_STATE & not TENANT_SCOPED
+lemma helper_token_origin [reuse, heuristic={multi_origin}]:
+  "All A ka aud U cfg jkt jti isth #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)) @ #j
+     ==> (Ex #t. TokenIssued(A, <<'access_token', A, aud, U, cfg, jkt, jti, isth>,
+                                  sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)>,
+                             aud, U, cfg, jkt) @ #t & #t < #j)
+       | (Ex #r. CompromiseAS(A) @ #r & #r < #j)"
+
+#endif
+
+/* H6  Key-proof origin for an uncompromised Wallet's binding key. */
+#ifdef not ATT_PROOF
+lemma helper_proof_origin [reuse, heuristic={multi_origin}]:
+  "All I U bsk aud n #i #g.
+      ProofAccepted(I, pk(bsk), aud, n) @ #i & BindingKeyIs(U, bsk) @ #g
+     ==> (Ex cfg #r. WalletRequests(U, aud, cfg, pk(bsk), n) @ #r & #r < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)"
+
+#endif
+#ifdef ATT_PROOF & ATT_PROOF_AUD
+lemma helper_proof_origin [reuse, heuristic={multi_origin}]:
+  "All I U bsk aud n #i #g.
+      ProofAccepted(I, pk(bsk), aud, n) @ #i & BindingKeyIs(U, bsk) @ #g
+     ==> (Ex cfg #r. WalletRequests(U, aud, cfg, pk(bsk), n) @ #r & #r < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)"
+
+#endif
+#ifdef ATT_PROOF & not ATT_PROOF_AUD
+lemma helper_proof_origin [reuse, heuristic={multi_origin}]:
+  "All I U bsk aud n #i #g.
+      ProofAccepted(I, pk(bsk), aud, n) @ #i & BindingKeyIs(U, bsk) @ #g
+     ==> (Ex Iw cfg #r. WalletRequests(U, Iw, cfg, pk(bsk), n) @ #r & #r < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)"
+
+#endif
+/* H7  Connection keys: an honest client's connection id is known only if
+   the server it connected to is compromised. */
+lemma helper_conn_leak [reuse, heuristic={multi_conn}]:
+  "All c S #i #j. Conn(c, S) @ #i & K(c) @ #j
+     ==> (Ex #r. CompromiseAS(S) @ #r & #r < #j)
+       | (Ex #r. CompromiseIssuer(S) @ #r & #r < #j)"
+
+/* H8  Redirects: a user-agent session is redirected only if the server
+   it started at is compromised. */
+#ifdef AC
+lemma helper_redirect [reuse, use_induction, heuristic={multi_redirect}]:
+  "All U A A2 As #x. UserRedirected(U, A, A2, As) @ #x
+     ==> (Ex #r. CompromiseAS(As) @ #r & #r < #x)"
+
+#endif
+/* H9  Passwords: revealed, the adversary's own, or read by the
+   compromised AS the password belongs to. */
+lemma helper_pwd_leak [reuse, heuristic={multi_origin}]:
+  "All U A p #i #j. PwdIs(U, A, p) @ #i & K(p) @ #j
+     ==> (Ex #r. RevealPwd(U, A) @ #r & #r < #j)
+       | (U = 'ADV')
+       | (Ex #r. CompromiseAS(A) @ #r & #r < #j)"
+
+/* H10 Authorization codes: leak sources. */
+#ifdef AC & ISS_CHECK & not AS_NO_ISS & not FRONT_CHANNEL
+lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)"
+
+#endif
+#ifdef AC & not ISS_CHECK & not FRONT_CHANNEL
+lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)
+       | (Ex U2 I2 A2 #t #w #r. CodeIssuedOn(A, code, 'h') @ #t & WalletTokenReq(U2, I2, A2, code) @ #w
+            & CompromiseAS(A2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+#ifdef AC & ISS_CHECK & AS_NO_ISS & not FRONT_CHANNEL
+lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)
+       | (Ex U2 I2 A2 #t #w #r. CodeIssuedOn(A, code, 'h') @ #t & WalletTokenReq(U2, I2, A2, code) @ #w
+            & CompromiseAS(A2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+#ifdef AC & ISS_CHECK & FRONT_CHANNEL
+lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)
+       | (Ex #fc. FrontChannelLeak(A, code) @ #fc & #fc < #j)"
+
+#endif
+#ifdef AC & not ISS_CHECK & FRONT_CHANNEL
+lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)
+       | (Ex #fc. FrontChannelLeak(A, code) @ #fc & #fc < #j)
+       | (Ex U2 I2 A2 #t #w #r. CodeIssuedOn(A, code, 'h') @ #t & WalletTokenReq(U2, I2, A2, code) @ #w
+            & CompromiseAS(A2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+
+#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* H10b Refresh tokens: leak sources (inductive to close AdvAS_TokenRT_Reply). */
+lemma helper_rt_leak [reuse, use_induction, heuristic={multi_origin}]:
+  "All A rt I U cfg #i #j. RefreshIssued(A, rt, I, U, cfg) @ #i & K(rt) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. RefreshIssuedOn(A, rt, 'a') @ #t & #t < #j)"
+
+#endif
+/* H11 Transaction Codes: read on the second channel (Issuer-scoped), the
+   adversary's own, or sent by the Wallet to a compromised Token Endpoint. */
+#ifdef PAC & TXCODE
+lemma helper_txc_leak [reuse, heuristic={multi_origin}]:
+  "All U t I #i #j. TxCodeSent(U, t, I) @ #i & K(t) @ #j
+     ==> (Ex #r. SMSRead(U, I) @ #r & #r < #j)
+       | (U = 'ADV')
+       | (Ex I2 A pac #w #r. WalletPacTokenReq(U, I2, A, pac) @ #w & CompromiseAS(A) @ #r & #r < #j & #w < #j)"
+
+#endif
+/* H12 Access tokens: an uncompromised server's token leaks only if issued
+   on an adversary connection or presented by a Wallet to a compromised
+   Credential Issuer. */
+#ifdef not TENANT_SCOPED & not ISSUER_STATE
+lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+  "All A ka aud U cfg jkt jti #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. TokenIssuedOn(A, <<'access_token', A, aud, U, cfg, jkt, jti>,
+                                    sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>, 'a') @ #t & #t < #j)
+       | (Ex U2 I2 #t #w #r.
+            TokenIssuedOn(A, <<'access_token', A, aud, U, cfg, jkt, jti>,
+                              sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>, 'h') @ #t
+          & WalletSendsToken(U2, I2, <<'access_token', A, aud, U, cfg, jkt, jti>,
+                                       sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>) @ #w
+          & CompromiseIssuer(I2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+#ifdef TENANT_SCOPED & not ISSUER_STATE
+lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+  "All A ka aud nsU U nsC cfg jkt jti #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. TokenIssuedOn(A, <<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>,
+                                    sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)>, 'a') @ #t & #t < #j)
+       | (Ex U2 I2 #t #w #r.
+            TokenIssuedOn(A, <<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>,
+                              sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)>, 'h') @ #t
+          & WalletSendsToken(U2, I2, <<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>,
+                                       sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)>) @ #w
+          & CompromiseIssuer(I2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+#ifdef ISSUER_STATE & not TENANT_SCOPED
+lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+  "All A ka aud U cfg jkt jti isth #i #j.
+      ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)) @ #j
+     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
+       | (Ex #t. TokenIssuedOn(A, <<'access_token', A, aud, U, cfg, jkt, jti, isth>,
+                                    sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)>, 'a') @ #t & #t < #j)
+       | (Ex U2 I2 #t #w #r.
+            TokenIssuedOn(A, <<'access_token', A, aud, U, cfg, jkt, jti, isth>,
+                              sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)>, 'h') @ #t
+          & WalletSendsToken(U2, I2, <<'access_token', A, aud, U, cfg, jkt, jti, isth>,
+                                       sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)>) @ #w
+          & CompromiseIssuer(I2) @ #r & #r < #j & #t < #w & #w < #j)"
+
+#endif
+
+/* H13 Uniqueness of honest binding keys across Wallet requests. */
+lemma helper_bsk_unique [reuse]:
+  "All U1 U2 I1 I2 c1 c2 bsk n1 n2 #i #j.
+      WalletRequests(U1, I1, c1, pk(bsk), n1) @ #i
+    & WalletRequests(U2, I2, c2, pk(bsk), n2) @ #j
+     ==> #i = #j"
+
+/* H14 Key-proof secrecy: an uncompromised Wallet's proof with aud = I
+   leaks only if U's Wallet or Issuer I is compromised. */
+#ifdef not ATT_PROOF
+lemma helper_proof_leak [reuse, heuristic={multi_origin}]:
+  "All U I bsk n #g #j.
+      BindingKeyIs(U, bsk) @ #g
+    & K(sign(<'openid4vci_proof', pk(bsk), I, n>, bsk)) @ #j
+     ==> (Ex #c. CompromiseWallet(U) @ #c & #c < #j)
+       | (Ex #c. CompromiseIssuer(I) @ #c & #c < #j)"
+#endif
+
+#ifdef ATT_PROOF
+lemma helper_proof_leak [reuse, heuristic={multi_origin}]:
+  "All U I cfg bsk n w paud #r #j #w0.
+      WalletRequests(U, I, cfg, pk(bsk), n) @ #r & WPKeyGen(w) @ #w0
+    & K(sign(<'key_attestation', 'WP', pk(bsk), n, paud>, w)) @ #j
+     ==> (Ex #c. CompromiseWallet(U) @ #c & #c < #j)
+       | (Ex #c. CompromiseIssuer(I) @ #c & #c < #j)"
+#endif
+
+/* H15 DPoP credential-endpoint proof secrecy: an uncompromised Wallet's
+   DPoP proof for Issuer I leaks only if U's Wallet or Issuer I is compromised. */
+lemma helper_dpop_cred_origin [reuse, heuristic={multi_origin}]:
+  "All U dsk I ath #g #j.
+      DpopKeyGen(U, dsk) @ #g
+    & K(sign(<'dpop', pk(dsk), I, 'credential', ath>, dsk)) @ #j
+     ==> (Ex #c. CompromiseWallet(U) @ #c & #c < #j)
+       | (Ex #c. CompromiseIssuer(I) @ #c & #c < #j)"
+
+/* H16 PKCE code_verifier secrecy under front-channel capabilities.
+   Under PAR (not FRONT_CHANNEL_REQ), both code_verifier and code_challenge
+   stay confidential unless A is compromised; under FRONT_CHANNEL_REQ,
+   code_challenge is observable on the front channel while code_verifier
+   remains confidential. */
+#ifdef AC & FRONT_CHANNEL & not FRONT_CHANNEL_REQ
+lemma helper_cv_leak [reuse, heuristic={multi_origin}]:
+  "(All U I A cv #s #j.
+      WalletCv(U, I, A, cv) @ #s & K(cv) @ #j
+     ==> (Ex #c. CompromiseAS(A) @ #c & #c < #j))
+ & (All U I A cv #s #j.
+      WalletCv(U, I, A, cv) @ #s & K(h(cv)) @ #j
+     ==> (Ex #c. CompromiseAS(A) @ #c & #c < #j))"
+#endif
+#ifdef AC & FRONT_CHANNEL & FRONT_CHANNEL_REQ
+lemma helper_cv_leak [reuse, heuristic={multi_origin}]:
+  "All U I A cv #s #j.
+      WalletCv(U, I, A, cv) @ #s & K(cv) @ #j
+     ==> (Ex #c. CompromiseAS(A) @ #c & #c < #j)"
+#endif
+
+/* H17 Linear connection binding for honest key proofs with aud = I:
+   an IssuerIssues using an honest binding key with proof audience I must
+   consume the Wallet's own linear Credential Request connection unless U's
+   Wallet or Issuer I was compromised beforehand. */
+#ifdef not ATT_PROOF
+lemma helper_issue_uses_wallet_conn [reuse, heuristic={multi_uniq}]:
+  "All I U V cfg bsk c cid #i #g.
+      IssuerIssues(I, U, cfg, pk(bsk), c) @ #i & CredIssuedOn(cid) @ #i
+    & CredProofAud(I) @ #i & BindingKeyIs(V, bsk) @ #g
+     ==> (Ex #w. WalletCredConn(V, I, pk(bsk), cid) @ #w & #w < #i)
+       | (Ex #r. CompromiseWallet(V) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)"
+#endif
+#ifdef ATT_PROOF & ATT_PROOF_AUD
+lemma helper_issue_uses_wallet_conn [reuse, heuristic={multi_uniq}]:
+  "All I U V cfg bsk c cid #i #g.
+      IssuerIssues(I, U, cfg, pk(bsk), c) @ #i & CredIssuedOn(cid) @ #i
+    & CredProofAud(I) @ #i & BindingKeyIs(V, bsk) @ #g
+     ==> (Ex #w. WalletCredConn(V, I, pk(bsk), cid) @ #w & #w < #i)
+       | (Ex #r. CompromiseWallet(V) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)"
+#endif
+
+
+/* H18 Credential signature origin: an Issuer's credential signature leaks
+   only if that Issuer legitimately issued the credential or was compromised. */
+lemma helper_cred_origin [reuse, use_induction, heuristic={multi_cred}]:
+  "All I li cfg subj bpk #i #j.
+      IssuerKeyGen(I, li) @ #i
+    & K(sign(<'credential', I, cfg, subj, bpk>, li)) @ #j
+     ==> (Ex cred #t. IssuerIssues(I, subj, cfg, bpk, cred) @ #t & #t < #j)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #j)"
+
+/* H19 Wallet credential reception origin: every credential accepted by an
+   honest Wallet on its binding key was either issued by I or forged after
+   CompromiseIssuer(I). */
+lemma helper_wallet_receives_origin [reuse, heuristic={multi_cred}]:
+  "All U V I cfg bpk cred #w.
+      WalletReceives(U, V, I, cfg, bpk, cred) @ #w
+     ==> (Ex #g #i. BindingKeyGen(U, bpk) @ #g & #g < #w
+                  & IssuerIssues(I, V, cfg, bpk, cred) @ #i & #i < #w)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #w)"
+
+/* ---------------- security properties P1-P8 ----------------------- */
+
+/* P1  Cryptographic Key Binding across principals. */
+lemma holder_binding [heuristic={multi_main}]:
+  "All I U cfg bpk cred #i #w.
+      IssuerIssues(I, U, cfg, bpk, cred) @ #i & WalletCreated(U) @ #w & not (U = 'ADV')
+     ==> (Ex #g. BindingKeyGen(U, bpk) @ #g & #g < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & RevealPwd(U, A) @ #r & #r < #i)
+       | (Ex #r. SMSRead(U, I) @ #r & #r < #i)"
+
+/* P1' Boundary form: additionally tolerating compromise of any Issuer or
+   any AS.  Expected to hold when neither plain public-offer replay
+   (PAC_noTXCODE, 14.6.1) nor unprotected front-channel code theft
+   (AC_FC_PAR_noPKCE) applies. */
+lemma holder_binding_cross [heuristic={multi_main}]:
+  "All I U cfg bpk cred #i #w.
+      IssuerIssues(I, U, cfg, bpk, cred) @ #i & WalletCreated(U) @ #w & not (U = 'ADV')
+     ==> (Ex #g. BindingKeyGen(U, bpk) @ #g & #g < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex I2 #r. CompromiseIssuer(I2) @ #r & #r < #i)
+       | (Ex A2 #r. CompromiseAS(A2) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & RevealPwd(U, A) @ #r & #r < #i)
+       | (Ex I2 #r. SMSRead(U, I2) @ #r & #r < #i)"
+
+/* P2  Key-proof subject: a Credential bound to a key of U's Wallet is
+   about U.  Under TXCODE_ISSUER, SMSInject is tightened to target Issuer I;
+   when PAC & TXCODE is off, SMS_Adv_Inject is uncompiled and omitted. */
+#ifdef PAC & TXCODE & not TXCODE_ISSUER
+lemma proof_subject [heuristic={multi_proof}]:
+  "All I U V cfg bpk cred #i #g.
+      IssuerIssues(I, V, cfg, bpk, cred) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)
+       | (Ex J #r. SMSInject(U, J) @ #r & #r < #i)"
+#endif
+#ifdef PAC & TXCODE & TXCODE_ISSUER
+lemma proof_subject [heuristic={multi_proof}]:
+  "All I U V cfg bpk cred #i #g.
+      IssuerIssues(I, V, cfg, bpk, cred) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)
+       | (Ex #r. SMSInject(U, I) @ #r & #r < #i)"
+#endif
+#ifdef not PAC
+lemma proof_subject [heuristic={multi_proof}]:
+  "All I U V cfg bpk cred #i #g.
+      IssuerIssues(I, V, cfg, bpk, cred) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)"
+#endif
+#ifdef PAC & not TXCODE
+lemma proof_subject [heuristic={multi_proof}]:
+  "All I U V cfg bpk cred #i #g.
+      IssuerIssues(I, V, cfg, bpk, cred) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)"
+#endif
+
+/* P3  Issuance authorization across principals: a Credential of
+   configuration cfg issued by I about U follows a grant for cfg at a
+   server protecting I, or I's own pre-authorization of U. */
+lemma auth_issuance [heuristic={multi_main}]:
+  "All I U cfg bpk cred #i.
+      IssuerIssues(I, U, cfg, bpk, cred) @ #i
+     ==> (Ex A #a #s. UserAuthorized(U, A, cfg, I) @ #a & Protects(A, I) @ #s & #a < #i)
+       | (Ex A #a. IssuerPreAuthorizes(I, U, cfg, A) @ #a & #a < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)"
+
+/* P4  Token for the Issuer: every access token accepted by I was granted
+   for I (aud = I). */
+lemma token_for_issuer [heuristic={multi_main}]:
+  "All I A aud U cfg #i.
+      TokenAccepted(I, A, aud, U, cfg) @ #i
+     ==> (Ex #a. UserAuthorized(U, A, cfg, I) @ #a & #a < #i & aud = I)
+       | (Ex #p. IssuerPreAuthorizes(I, U, cfg, A) @ #p & #p < #i & aud = I)
+       | (Ex #r. CompromiseAS(A) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)"
+
+/* P5  Key proof for the Issuer: every key proof accepted by I under a key
+   of U's Wallet was made by U's Wallet for I (no CompromiseIssuer escape
+   clause needed when PROOF_AUD / ATT_PROOF_AUD holds). */
+lemma proof_for_issuer [heuristic={multi_proof}]:
+  "All I U bpk aud n #i #g.
+      ProofAccepted(I, bpk, aud, n) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> (Ex cfg #r. WalletRequests(U, I, cfg, bpk, n) @ #r & #r < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)"
+
+/* P6  Wallet-side reception: a Credential accepted by U's Wallet is
+   about U.  Same SMSInject scoping as P2. */
+#ifdef PAC & TXCODE & not TXCODE_ISSUER
+lemma wallet_receives_own [heuristic={multi_proof}]:
+  "All U V I cfg bpk cred #w.
+      WalletReceives(U, V, I, cfg, bpk, cred) @ #w
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #w)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #w)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #w)
+       | (Ex J #r. SMSInject(U, J) @ #r & #r < #w)"
+#endif
+#ifdef PAC & TXCODE & TXCODE_ISSUER
+lemma wallet_receives_own [heuristic={multi_proof}]:
+  "All U V I cfg bpk cred #w.
+      WalletReceives(U, V, I, cfg, bpk, cred) @ #w
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #w)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #w)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #w)
+       | (Ex #r. SMSInject(U, I) @ #r & #r < #w)"
+#endif
+#ifdef not PAC
+lemma wallet_receives_own [heuristic={multi_proof}]:
+  "All U V I cfg bpk cred #w.
+      WalletReceives(U, V, I, cfg, bpk, cred) @ #w
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #w)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #w)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #w)"
+#endif
+#ifdef PAC & not TXCODE
+lemma wallet_receives_own [heuristic={multi_proof}]:
+  "All U V I cfg bpk cred #w.
+      WalletReceives(U, V, I, cfg, bpk, cred) @ #w
+     ==> U = V
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #w)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #w)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #w)"
+#endif
+
+/* P7  Wallet-intent and configuration agreement: every Credential issued
+   by I about U on U's binding key matches U's request for (I, cfg). */
+lemma issuance_agreement [heuristic={multi_proof}]:
+  "All I U cfg bpk cred #i #g.
+      IssuerIssues(I, U, cfg, bpk, cred) @ #i & BindingKeyGen(U, bpk) @ #g
+     ==> (Ex n #r. WalletRequests(U, I, cfg, bpk, n) @ #r & #r < #i)
+       | (Ex #r. CompromiseWallet(U) @ #r & #r < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)"
+
+/* P8  Single issuance per honest binding key (anti-replay, 14.8). */
+lemma one_issuance_per_key [heuristic={multi_uniq}]:
+  "All I I2 U U2 V cfg cfg2 bpk c1 c2 #i #j #g.
+      IssuerIssues(I, U, cfg, bpk, c1) @ #i & IssuerIssues(I2, U2, cfg2, bpk, c2) @ #j
+    & BindingKeyGen(V, bpk) @ #g
+     ==> #i = #j
+       | (Ex #r. CompromiseWallet(V) @ #r & (#r < #i | #r < #j))
+       | (Ex #r. CompromiseIssuer(I) @ #r & (#r < #i | #r < #j))
+       | (Ex #r. CompromiseIssuer(I2) @ #r & (#r < #i | #r < #j))"
+
+#ifdef AC & ISSUER_STATE & not TENANT_SCOPED
+/* 5.1.3: issuer_state accepted at Credential Issuance originated from the
+   issuing Credential Issuer I for configuration cfg. */
+lemma issuer_state_origin [heuristic={multi_istate}]:
+  "All I U cfg bpk ist #i.
+      IssuerIssuesIState(I, U, cfg, bpk, ist) @ #i
+     ==> (Ex #c. IssuerStateCreated(I, ist, cfg) @ #c & #c < #i)
+       | (Ex #r. CompromiseIssuer(I) @ #r & #r < #i)
+       | (Ex A #s #r. Protects(A, I) @ #s & CompromiseAS(A) @ #r & #r < #i)"
+
+#endif
+/* ---------------- attack witnesses (exists-trace) ----------------- */
+
+#ifdef AC
+/* W1  Mix-up (RFC 9700 4.4).  Capability: CompromiseAS(A2) only. */
+lemma witness_mixup [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 A2 cfg cfg2 code tok bpk cred #s #x #a #w #t #i #wc.
+        WalletStart(U, I2, A2, cfg2) @ #s
+      & UserRedirected(U, A2, A1, A2) @ #x
+      & CodeIssued(A1, code, U, cfg, I1) @ #a & CodeIssuedOn(A1, code, 'h') @ #a
+      & WalletTokenReq(U, I2, A2, code) @ #w
+      & CodeRedeemed(A1, code) @ #t & TokenIssuedOn(A1, tok, 'a') @ #t
+      & TokenAccepted(I1, A1, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & WalletCreated(U) @ #wc
+      & #s < #x & #x < #a & #a < #w & #w < #t & #t < #i
+      & not (A1 = A2) & not (I1 = I2)
+      & not (Ex A #s2 #r. Protects(A, I1) @ #s2 & CompromiseAS(A) @ #r)
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & (All V B C D #y. UserRedirected(V, B, C, D) @ #y ==> #y = #x)
+      & (All B c2 c J #y. CodeIssued(B, c2, U, c, J) @ #y ==> #y = #a)
+      & (All V J B c2 #y. WalletTokenReq(V, J, B, c2) @ #y ==> #y = #w)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex V J c k n #y. WalletRequests(V, J, c, k, n) @ #y)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #r. CompromiseWallet(V) @ #r)
+      & not (Ex I #r. CompromiseIssuer(I) @ #r)
+      & (All A #r. CompromiseAS(A) @ #r ==> A = A2)
+      & not (Ex V A #r. RevealPwd(V, A) @ #r)
+      & not (Ex V J #r. SMSRead(V, J) @ #r) & not (Ex V J #r. SMSInject(V, J) @ #r)"
+
+/* W2  Co-tenant token replay.  Capability: CompromiseIssuer(I2) only. */
+lemma witness_cotenant_replay [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A cfg code tok jkt bpk cred #s #a #t #w #r #i #c #wc.
+        WalletStart(U, I2, A, cfg) @ #s & WalletCreated(U) @ #wc
+      & CodeIssued(A, code, U, cfg, I2) @ #a & CodeIssuedOn(A, code, 'h') @ #a
+      & TokenIssued(A, tok, I2, U, cfg, jkt) @ #t & TokenIssuedOn(A, tok, 'h') @ #t
+      & WalletSendsToken(U, I2, tok) @ #w
+      & AdvReadsCredReq(I2) @ #r
+      & TokenAccepted(I1, A, I2, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & CompromiseIssuer(I2) @ #c & not (I1 = I2)
+      & #s < #a & #a < #t & #t < #w & #w < #r & #r < #i
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)
+      & (All B c2 V c J #y. CodeIssued(B, c2, V, c, J) @ #y ==> #y = #a)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #w)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All I #x. CompromiseIssuer(I) @ #x ==> I = I2)
+      & not (Ex A2 #x. CompromiseAS(A2) @ #x)
+      & not (Ex V A2 #x. RevealPwd(V, A2) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+/* W6  Zero-capability cross-tenant token self-misuse (AC): adversary uses
+   its own token for I2 at co-tenant I1 with its own DPoP proof (htu = I1).
+   Violates P3 and P4 without any compromise when TOKEN_AUD is off. */
+lemma witness_cross_tenant_self [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I1 I2 A cfg code tok jk bpk cred #a #t #i.
+        CodeIssued(A, code, 'ADV', cfg, I2) @ #a & CodeIssuedOn(A, code, 'a') @ #a
+      & TokenIssued(A, tok, I2, 'ADV', cfg, jk) @ #t & TokenIssuedOn(A, tok, 'a') @ #t
+      & TokenAccepted(I1, A, I2, 'ADV', cfg) @ #i & IssuerIssues(I1, 'ADV', cfg, bpk, cred) @ #i
+      & not (I1 = I2) & #a < #t & #t < #i
+      & (All B c2 V c J #y. CodeIssued(B, c2, V, c, J) @ #y ==> #y = #a)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex V J B c #y. WalletStart(V, J, B, c) @ #y)
+      & not (Ex #r. AdvCap() @ #r)"
+
+#endif
+#ifdef PAC
+/* W3  Tenant minting.  Capability: CompromiseIssuer(I2) only. */
+lemma witness_tenant_mint [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A cfg pac tok bpk cred #i #c #t #w #d.
+        WalletCreated(U) @ #w & CompromiseIssuer(I2) @ #c
+      & TenantAsserts(I2, A, U, cfg) @ #t
+      & PacRedeemed(A, pac) @ #d & TokenIssuedOn(A, tok, 'a') @ #d
+      & TokenAccepted(I1, A, I2, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & not (I1 = I2) & #t < #d & #d < #i
+      & not (Ex V J B c #y. WalletStart(V, J, B, c) @ #y)
+      & not (Ex J V c B #y. IssuerPreAuthorizes(J, V, c, B) @ #y)
+      & (All J B V c #y. TenantAsserts(J, B, V, c) @ #y ==> #y = #t)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #d)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All I #x. CompromiseIssuer(I) @ #x ==> I = I2)
+      & not (Ex A2 #x. CompromiseAS(A2) @ #x)
+      & not (Ex V A2 #x. RevealPwd(V, A2) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+/* W6p Zero-capability cross-tenant token self-misuse (PAC): adversary
+   redeems its own portal pre-authorization at honest I2 and presents the
+   token (aud = I2) to co-tenant I1.  Capability: none. */
+lemma witness_cross_tenant_self_pac [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I1 I2 A cfg pac tok jk bpk cred #p #t #i.
+        IssuerPreAuthorizes(I2, 'ADV', cfg, A) @ #p & PacCreated(pac, I2, 'ADV') @ #p
+      & PacRedeemed(A, pac) @ #t
+      & TokenIssued(A, tok, I2, 'ADV', cfg, jk) @ #t & TokenIssuedOn(A, tok, 'a') @ #t
+      & TokenAccepted(I1, A, I2, 'ADV', cfg) @ #i & IssuerIssues(I1, 'ADV', cfg, bpk, cred) @ #i
+      & not (I1 = I2) & #p < #t & #t < #i
+      & not (Ex #r. AdvCap() @ #r)
+      & not (Ex V J B c #y. WalletStart(V, J, B, c) @ #y)
+      & (All J V c B #y. IssuerPreAuthorizes(J, V, c, B) @ #y ==> #y = #p)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)"
+
+#endif
+#ifdef PAC & TXCODE
+/* W5  Offer substitution across Authorization Servers (Transaction Code
+   phishing; 14.5 unauthenticated offer).  Capability: CompromiseAS(A2). */
+lemma witness_offer_substitution [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 A2 cfg cfg2 pac txc tok bpk cred #p #s #r #d #i #wc.
+        WalletCreated(U) @ #wc
+      & IssuerPreAuthorizes(I1, U, cfg, A1) @ #p & PacCreated(pac, I1, U) @ #p
+      & TxCodeSent(U, txc, I1) @ #p
+      & WalletStart(U, I2, A2, cfg2) @ #s & WalletPacTokenReq(U, I2, A2, pac) @ #s
+      & TxCodeEntered(U, txc) @ #s
+      & AdvReadsToken(A2) @ #r
+      & PacRedeemed(A1, pac) @ #d & TokenIssuedOn(A1, tok, 'a') @ #d
+      & TokenAccepted(I1, A1, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & not (I1 = I2) & not (A1 = A2)
+      & not (Ex A #s2 #r2. Protects(A, I1) @ #s2 & CompromiseAS(A) @ #r2)
+      & #p < #s & #s < #r & #r < #d & #d < #i
+      & (All J V c B #y. IssuerPreAuthorizes(J, V, c, B) @ #y ==> #y = #p)
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #d)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex V J c k n #y. WalletRequests(V, J, c, k, n) @ #y)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & not (Ex I #x. CompromiseIssuer(I) @ #x)
+      & (All A #x. CompromiseAS(A) @ #x ==> A = A2)
+      & not (Ex V A #x. RevealPwd(V, A) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+/* W7  Offer substitution to a co-tenant Issuer of an honest AS: U's
+   Wallet redeems I1's code at honest A under a substituted offer naming
+   co-tenant I2, then sends the resulting I1-audience token to I2.
+   Capability: CompromiseIssuer(I2) only; TOKEN_AUD holds; TXCODE_ENDPOINT
+   also passes because both Issuers share A. */
+lemma witness_offer_cotenant [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A cfg cfg2 pac txc tok jkt bpk cred #p #s #t #w #r #i #c #wc.
+        WalletCreated(U) @ #wc
+      & IssuerPreAuthorizes(I1, U, cfg, A) @ #p & PacCreated(pac, I1, U) @ #p
+      & TxCodeSent(U, txc, I1) @ #p
+      & WalletStart(U, I2, A, cfg2) @ #s & WalletPacTokenReq(U, I2, A, pac) @ #s
+      & TxCodeEntered(U, txc) @ #s
+      & PacRedeemed(A, pac) @ #t
+      & TokenIssued(A, tok, I1, U, cfg, jkt) @ #t & TokenIssuedOn(A, tok, 'h') @ #t
+      & WalletSendsToken(U, I2, tok) @ #w
+      & AdvReadsCredReq(I2) @ #r
+      & TokenAccepted(I1, A, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & CompromiseIssuer(I2) @ #c & not (I1 = I2)
+      & #p < #s & #s < #t & #t < #w & #w < #r & #r < #i
+      & (All J V c B #y. IssuerPreAuthorizes(J, V, c, B) @ #y ==> #y = #p)
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #w)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All I #x. CompromiseIssuer(I) @ #x ==> I = I2)
+      & not (Ex A2 #x. CompromiseAS(A2) @ #x)
+      & not (Ex V A2 #x. RevealPwd(V, A2) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+#endif
+#ifdef not ATT_PROOF
+/* W4  Key-proof replay between Issuers (under NONCE_EP this entails nonce
+   laundering from I1's Nonce Endpoint).  Capability: CompromiseIssuer(I2). */
+lemma witness_proof_replay [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I1 I2 U A A1 cfg cfg2 n tokU jk tok jk2 bpk cred #s #tu #g #r #q #i #c.
+        WalletStart(U, I2, A, cfg2) @ #s
+      & TokenIssued(A, tokU, I2, U, cfg2, jk) @ #tu & TokenIssuedOn(A, tokU, 'h') @ #tu
+      & WalletSendsToken(U, I2, tokU) @ #g
+      & BindingKeyGen(U, bpk) @ #g & WalletRequests(U, I2, cfg2, bpk, n) @ #g
+      & AdvReadsCredReq(I2) @ #r
+      & TokenIssued(A1, tok, I1, 'ADV', cfg, jk2) @ #q & TokenIssuedOn(A1, tok, 'a') @ #q
+      & TokenAccepted(I1, A1, I1, 'ADV', cfg) @ #i & ProofAccepted(I1, bpk, I2, n) @ #i
+      & IssuerIssues(I1, 'ADV', cfg, bpk, cred) @ #i
+      & CompromiseIssuer(I2) @ #c & not (I1 = I2)
+      & #s < #tu & #tu < #g & #g < #r & #r < #i & #q < #i
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & (All J V c B #y. IssuerPreAuthorizes(J, V, c, B) @ #y ==> (V = U | V = 'ADV'))
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> (#y = #tu | #y = #q))
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #g)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex c #y. WalletRequests(U, I1, c, bpk, n) @ #y)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All I #x. CompromiseIssuer(I) @ #x ==> I = I2)
+      & not (Ex A2 #x. CompromiseAS(A2) @ #x)
+      & not (Ex V A2 #x. RevealPwd(V, A2) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+#endif
+#ifdef AC & FRONT_CHANNEL
+/* W8  Front-channel authorization code theft without PKCE. */
+lemma witness_pkce_theft [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg code tok bpk cred #s #a #fc #t #i #wc.
+        WalletCreated(U) @ #wc
+      & WalletStart(U, I, A, cfg) @ #s
+      & CodeIssued(A, code, U, cfg, I) @ #a & CodeIssuedOn(A, code, 'h') @ #a
+      & FrontChannelLeak(A, code) @ #fc
+      & CodeRedeemed(A, code) @ #t & TokenIssuedOn(A, tok, 'a') @ #t
+      & TokenAccepted(I, A, I, U, cfg) @ #i & IssuerIssues(I, U, cfg, bpk, cred) @ #i
+      & #s < #a & #a < #fc & #fc < #t & #t < #i
+      & (All V J B c #y. WalletStart(V, J, B, c) @ #y ==> #y = #s)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)
+      & not (Ex V J B c2 #y. WalletTokenReq(V, J, B, c2) @ #y)
+      & not (Ex V J c k n #y. WalletRequests(V, J, c, k, n) @ #y)
+      & (All B c2 V c J #y. CodeIssued(B, c2, V, c, J) @ #y ==> #y = #a)
+      & (All B tk J V c k #y. TokenIssued(B, tk, J, V, c, k) @ #y ==> #y = #t)
+      & (All J V c k cr #y. IssuerIssues(J, V, c, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & not (Ex J #x. CompromiseIssuer(J) @ #x)
+      & not (Ex B #x. CompromiseAS(B) @ #x)
+      & not (Ex V B #x. RevealPwd(V, B) @ #x)
+      & not (Ex V B c2 #x. FrontChannelInject(V, B, c2) @ #x)"
+
+
+/* W8b Composite redirect + front-channel code theft under PKCE & ISS_CHECK:
+   compromised A2 redirects U's browser to honest A1 with attacker-chosen
+   PKCE challenge h(cv_adv); front-channel interception steals A1's code
+   before W_Callback checks iss, breaking P1 even when PKCE and ISS_CHECK
+   are enabled (P1' still holds because A2 is compromised). */
+lemma witness_pkce_redirect_theft [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 A2 cfg cfg2 code tok jk bpk cred #s #x #a #fc #t #i #wc.
+        WalletCreated(U) @ #wc
+      & WalletStart(U, I2, A2, cfg2) @ #s
+      & UserRedirected(U, A2, A1, A2) @ #x
+      & CodeIssued(A1, code, U, cfg, I1) @ #a & CodeIssuedOn(A1, code, 'h') @ #a
+      & FrontChannelLeak(A1, code) @ #fc
+      & CodeRedeemed(A1, code) @ #t & TokenIssued(A1, tok, I1, U, cfg, jk) @ #t & TokenIssuedOn(A1, tok, 'a') @ #t
+      & TokenAccepted(I1, A1, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & not (A1 = A2) & not (I1 = I2)
+      & not (Ex A #s2 #r. Protects(A, I1) @ #s2 & CompromiseAS(A) @ #r)
+      & #s < #x & #x < #a & #a < #fc & #fc < #t & #t < #i
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & (All V B C D #y. UserRedirected(V, B, C, D) @ #y ==> #y = #x)
+      & not (Ex V J B c2 #y. WalletTokenReq(V, J, B, c2) @ #y)
+      & not (Ex V J c2 k n #y. WalletRequests(V, J, c2, k, n) @ #y)
+      & (All B c2 V c3 J #y. CodeIssued(B, c2, V, c3, J) @ #y ==> #y = #a)
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> #y = #t)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #r. CompromiseWallet(V) @ #r)
+      & not (Ex J #r. CompromiseIssuer(J) @ #r)
+      & (All B #r. CompromiseAS(B) @ #r ==> B = A2)
+      & not (Ex V B #r. RevealPwd(V, B) @ #r)
+      & not (Ex V B c2 #r. FrontChannelInject(V, B, c2) @ #r)"
+
+/* W8c Front-channel authorization code injection (RFC 9700 4.5.3 / 4.5.4):
+   adversary obtains a code for 'ADV' and injects it into U's Wallet
+   callback; U redeems it and receives a Credential about 'ADV' bound
+   to U's own binding key (breaking P2 and P6 without any server
+   compromise).  Blocked by PKCE when Authorization Requests are
+   confidential (PAR), but succeeds without PKCE (AC_FC_PAR_noPKCE) and
+   even under PKCE when FRONT_CHANNEL_REQ exposes code_challenge and state
+   (AC_FC_FULL_REC, non-PAR browser redirect). */
+lemma witness_pkce_code_injection [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg code tok jk bpk cred #s #a #fi #w #t #g #i #wr #wc.
+        WalletCreated(U) @ #wc
+      & WalletStart(U, I, A, cfg) @ #s
+      & CodeIssued(A, code, 'ADV', cfg, I) @ #a & CodeIssuedOn(A, code, 'a') @ #a
+      & FrontChannelInject(U, A, code) @ #fi
+      & WalletTokenReq(U, I, A, code) @ #w
+      & CodeRedeemed(A, code) @ #t & TokenIssued(A, tok, I, 'ADV', cfg, jk) @ #t & TokenIssuedOn(A, tok, 'h') @ #t
+      & BindingKeyGen(U, bpk) @ #g
+      & IssuerIssues(I, 'ADV', cfg, bpk, cred) @ #i
+      & WalletReceives(U, 'ADV', I, cfg, bpk, cred) @ #wr
+      & #s < #fi & #a < #fi & #fi < #w & #w < #t & #t < #g & #g < #i & #i < #wr
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)
+      & (All B c2 V c3 J #y. CodeIssued(B, c2, V, c3, J) @ #y
+           ==> (#y = #a | (B = A & V = U & c3 = cfg & J = I)))
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> #y = #t)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & not (Ex J #x. CompromiseIssuer(J) @ #x)
+      & not (Ex B #x. CompromiseAS(B) @ #x)
+      & not (Ex V B #x. RevealPwd(V, B) @ #x)"
+
+#endif
+#ifdef AC & META_DISHONEST & SCOPE_ONLY
+/* W9  Counterfeit resource server (RFC 9700 4.9.1) via dishonest metadata
+   and scope-only Authorization Request (5.1.2): I2 is NOT served by A1
+   yet lists A1 in metadata; U obtains an I1 token from A1 and sends it to
+   I2, which replays it to I1 when DPOP/DPOP_HTU is absent. */
+lemma witness_dishonest_meta_scope [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 cfg code tok jkt bpk cred #c #mf #s #a #t #w #r #i #wc.
+        WalletCreated(U) @ #wc
+      & CompromiseIssuer(I2) @ #c & MetaForged(I2, A1) @ #mf
+      & WalletStart(U, I2, A1, cfg) @ #s
+      & CodeIssued(A1, code, U, cfg, I1) @ #a & CodeIssuedOn(A1, code, 'h') @ #a
+      & TokenIssued(A1, tok, I1, U, cfg, jkt) @ #t & TokenIssuedOn(A1, tok, 'h') @ #t
+      & WalletSendsToken(U, I2, tok) @ #w
+      & AdvReadsCredReq(I2) @ #r
+      & TokenAccepted(I1, A1, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & not (I1 = I2) & not (Ex #ps. Protects(A1, I2) @ #ps)
+      & #c < #mf & #mf < #s & #s < #a & #a < #t & #t < #w & #w < #r & #r < #i
+      & (All J B #y. MetaForged(J, B) @ #y ==> #y = #mf)
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)
+      & (All B c2 V c3 J #y. CodeIssued(B, c2, V, c3, J) @ #y ==> #y = #a)
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> #y = #t)
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #w)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All J #x. CompromiseIssuer(J) @ #x ==> J = I2)
+      & not (Ex B #x. CompromiseAS(B) @ #x)
+      & not (Ex V B #x. RevealPwd(V, B) @ #x)"
+
+#endif
+#ifdef PAC & TXCODE & META_DISHONEST
+/* W9p Dishonest metadata in PAC: I2 is NOT a tenant of A1 yet forges
+   !Meta(I2, A1) and steals U's I1 token via offer substitution. */
+lemma witness_dishonest_meta_pac [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 cfg cfg2 pac txc tok jkt bpk cred #c #mf #p #s #t #w #r #i #wc.
+        WalletCreated(U) @ #wc
+      & CompromiseIssuer(I2) @ #c & MetaForged(I2, A1) @ #mf
+      & IssuerPreAuthorizes(I1, U, cfg, A1) @ #p & PacCreated(pac, I1, U) @ #p
+      & TxCodeSent(U, txc, I1) @ #p
+      & WalletStart(U, I2, A1, cfg2) @ #s & WalletPacTokenReq(U, I2, A1, pac) @ #s
+      & TxCodeEntered(U, txc) @ #s
+      & PacRedeemed(A1, pac) @ #t
+      & TokenIssued(A1, tok, I1, U, cfg, jkt) @ #t & TokenIssuedOn(A1, tok, 'h') @ #t
+      & WalletSendsToken(U, I2, tok) @ #w
+      & AdvReadsCredReq(I2) @ #r
+      & TokenAccepted(I1, A1, I1, U, cfg) @ #i & IssuerIssues(I1, U, cfg, bpk, cred) @ #i
+      & not (I1 = I2) & not (Ex #ps. Protects(A1, I2) @ #ps)
+      & #c < #mf & #mf < #s & #p < #s & #s < #t & #t < #w & #w < #r & #r < #i
+      & (All J B #y. MetaForged(J, B) @ #y ==> #y = #mf)
+      & (All J V c2 B #y. IssuerPreAuthorizes(J, V, c2, B) @ #y ==> #y = #p)
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> #y = #t)
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #w)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)
+      & not (Ex #g. BindingKeyGen(U, bpk) @ #g)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All J #x. CompromiseIssuer(J) @ #x ==> J = I2)
+      & not (Ex B #x. CompromiseAS(B) @ #x)
+      & not (Ex V B #x. RevealPwd(V, B) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+#endif
+#ifdef ATT_PROOF & not DEFERRED & not TENANT_SCOPED & not ISSUER_STATE
+/* W10 Attestation proof replay (Appendix D.1 / F.3 / F.4): while 9.2
+   states generally that proofs MUST incorporate the Credential Issuer
+   Identifier (audience), Appendix D.1, F.3 and F.4 omit aud from
+   key-attestation+jwt and define no audience check for attestation
+   proofs.  Compromised I2 launders I1's c_nonce and replays U's
+   key-attestation+jwt to honest I1 with 'ADV''s token, violating P2 and
+   P5 under Appendix D.1 / F.3 / F.4 conformance. */
+lemma witness_att_proof_replay [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I1 I2 U A A1 cfg cfg2 n paud tokU jk tok jk2 bpk cred #s #tu #g #r #q #i #c.
+        WalletStart(U, I2, A, cfg2) @ #s
+      & TokenIssued(A, tokU, I2, U, cfg2, jk) @ #tu & TokenIssuedOn(A, tokU, 'h') @ #tu
+      & WalletSendsToken(U, I2, tokU) @ #g
+      & BindingKeyGen(U, bpk) @ #g & WalletRequests(U, I2, cfg2, bpk, n) @ #g
+      & AdvReadsCredReq(I2) @ #r
+      & TokenIssued(A1, tok, I1, 'ADV', cfg, jk2) @ #q & TokenIssuedOn(A1, tok, 'a') @ #q
+      & TokenAccepted(I1, A1, I1, 'ADV', cfg) @ #i & ProofAccepted(I1, bpk, paud, n) @ #i
+      & IssuerIssues(I1, 'ADV', cfg, bpk, cred) @ #i
+      & CompromiseIssuer(I2) @ #c & not (I1 = I2)
+      & #s < #tu & #tu < #g & #g < #r & #r < #i & #q < #i
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> (#y = #tu | #y = #q))
+      & (All V J tk #y. WalletSendsToken(V, J, tk) @ #y ==> #y = #g)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)
+      & not (Ex c2 #y. WalletRequests(U, I1, c2, bpk, n) @ #y)
+      & not (Ex V #x. CompromiseWallet(V) @ #x)
+      & (All J #x. CompromiseIssuer(J) @ #x ==> J = I2)
+      & not (Ex B #x. CompromiseAS(B) @ #x)
+      & not (Ex V B #x. RevealPwd(V, B) @ #x)
+      & not (Ex V J #x. SMSRead(V, J) @ #x) & not (Ex V J #x. SMSInject(V, J) @ #x)"
+
+#endif
+#ifdef AC & DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+/* W11 Deferred Credential Endpoint co-tenant token replay (10): adversary
+   initiates a deferred transaction_id at I1 with an I1 token and redeems
+   it at I1's Deferred Endpoint with a co-tenant I2 token when
+   DEFERRED_TOKAUD is off.  Separates from W6 in AC_DEFERRED_noDEFAUD
+   where TOKEN_AUD holds on the Credential Endpoint (P3 holds, W6 NEG) yet
+   DEFERRED_TOKAUD is absent on the Deferred Endpoint (P4 fails, W11 POS). */
+lemma witness_deferred_cotenant_replay [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I1 I2 A cfg code1 code2 tok1 tok2 jk1 jk2 bpk txid cred #a1 #t1 #a2 #t2 #d #i.
+        CodeIssued(A, code1, 'ADV', cfg, I1) @ #a1 & CodeIssuedOn(A, code1, 'a') @ #a1
+      & CodeRedeemed(A, code1) @ #t1 & TokenIssued(A, tok1, I1, 'ADV', cfg, jk1) @ #t1 & TokenIssuedOn(A, tok1, 'a') @ #t1
+      & CodeIssued(A, code2, 'ADV', cfg, I2) @ #a2 & CodeIssuedOn(A, code2, 'a') @ #a2
+      & CodeRedeemed(A, code2) @ #t2 & TokenIssued(A, tok2, I2, 'ADV', cfg, jk2) @ #t2 & TokenIssuedOn(A, tok2, 'a') @ #t2
+      & DeferredAccepted(I1, 'ADV', cfg, bpk, txid) @ #d & TokenAccepted(I1, A, I1, 'ADV', cfg) @ #d
+      & DeferredIssued(I1, 'ADV', cfg, bpk, txid) @ #i & TokenAccepted(I1, A, I2, 'ADV', cfg) @ #i
+      & IssuerIssues(I1, 'ADV', cfg, bpk, cred) @ #i
+      & not (I1 = I2) & #a1 < #t1 & #t1 < #d & #d < #i & #a2 < #t2 & #t2 < #i
+      & not (Ex #r. AdvCap() @ #r)
+      & not (Ex V J B c2 #y. WalletStart(V, J, B, c2) @ #y)
+      & (All B c2 V c3 J #y. CodeIssued(B, c2, V, c3, J) @ #y ==> (#y = #a1 | #y = #a2))
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> (#y = #t1 | #y = #t2))
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)"
+
+#endif
+#ifdef AC & ISSUER_STATE & not TENANT_SCOPED
+/* W12 Cross-issuer issuer_state injection (5.1.3): adversary copies I2's
+   public issuer_state into an offer for I1; U completes the full flow and
+   I1 issues a Credential under I2's injected issuer_state when
+   ISSUER_STATE_BIND is off.  Capability: none. */
+lemma witness_istate_injection [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A cfg cfg2 ist tok jk bpk cred #c #s #a #t #i #wr.
+        IssuerStateCreated(I2, ist, cfg2) @ #c
+      & WalletStart(U, I1, A, cfg) @ #s
+      & UserAuthorizedIState(U, A, cfg, I1, ist) @ #a
+      & TokenIssued(A, tok, I1, U, cfg, jk) @ #t & TokenIssuedOn(A, tok, 'h') @ #t
+      & IssuerIssuesIState(I1, U, cfg, bpk, ist) @ #i
+      & WalletReceives(U, U, I1, cfg, bpk, cred) @ #wr
+      & not (I1 = I2) & #c < #s & #s < #a & #a < #t & #t < #i & #i < #wr
+      & not (Ex #r. AdvCap() @ #r)
+      & (All V J B c2 #y. WalletStart(V, J, B, c2) @ #y ==> #y = #s)
+      & (All B tk J V c2 k #y. TokenIssued(B, tk, J, V, c2, k) @ #y ==> #y = #t)
+      & (All J V c2 k cr #y. IssuerIssues(J, V, c2, k, cr) @ #y ==> #y = #i)"
+
+#endif
+/* ---------------- sanity and executability ------------------------ */
+
+#ifdef AC
+/* S1  Authorization code is single-use. */
+lemma sanity_code_single_use:
+  "All A c #i #j. CodeRedeemed(A, c) @ #i & CodeRedeemed(A, c) @ #j ==> #i = #j"
+
+#endif
+#ifdef PAC
+/* S2  Pre-authorized code is single-use. */
+lemma sanity_pac_single_use:
+  "All A c #i #j. PacRedeemed(A, c) @ #i & PacRedeemed(A, c) @ #j ==> #i = #j"
+
+#endif
+/* S3  Non-tautological metadata sanity: every Wallet session contacts an
+   AS that actually protects the target Issuer (holds under honest
+   metadata; falsifiable under META_DISHONEST). */
+lemma sanity_wallet_uses_serving_as:
+  "All U I A cfg #s. WalletStart(U, I, A, cfg) @ #s ==> (Ex #p. Protects(A, I) @ #p)"
+
+/* E1  Executability inside any profile (adversary rules present, no
+   capability used; reaches WalletReceives). */
+lemma exec_any_flow [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg k c #s #w.
+        WalletStart(U, I, A, cfg) @ #s & WalletReceives(U, U, I, cfg, k, c) @ #w & #s < #w
+      & not (Ex #r. AdvCap() @ #r)"
+
+#ifdef AC
+/* E2  Two honest Issuers with different Authorization Servers. */
+lemma exec_two_issuers [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A1 A2 cfg1 cfg2 k1 k2 c1 c2 #a #b #s1 #s2.
+        WalletStart(U, I1, A1, cfg1) @ #s1 & WalletStart(U, I2, A2, cfg2) @ #s2
+      & WalletReceives(U, U, I1, cfg1, k1, c1) @ #a
+      & WalletReceives(U, U, I2, cfg2, k2, c2) @ #b
+      & not (I1 = I2) & not (A1 = A2)
+      & not (Ex #r. AdvCap() @ #r)"
+
+/* E3  Two honest Issuers served by the same Authorization Server. */
+lemma exec_shared_as [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I1 I2 A cfg1 cfg2 k1 k2 c1 c2 #a #b #s1 #s2.
+        WalletStart(U, I1, A, cfg1) @ #s1 & WalletStart(U, I2, A, cfg2) @ #s2
+      & WalletReceives(U, U, I1, cfg1, k1, c1) @ #a
+      & WalletReceives(U, U, I2, cfg2, k2, c2) @ #b
+      & not (I1 = I2)
+      & not (Ex #r. AdvCap() @ #r)"
+
+#endif
+#ifdef PAC
+/* E4  Pre-Authorized Code Flow completes for an honest End-User. */
+lemma exec_pac [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg pac k c #p #r #w.
+        PacCreated(pac, I, U) @ #p & PacRedeemed(A, pac) @ #r
+      & WalletReceives(U, U, I, cfg, k, c) @ #w
+      & not (Ex #x. AdvCap() @ #x)"
+
+#endif
+#ifdef DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+/* E5  Deferred Credential Issuance completes for an honest End-User. */
+lemma exec_deferred [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg txid k c #s #d #w.
+        WalletStart(U, I, A, cfg) @ #s & DeferredIssued(I, U, cfg, k, txid) @ #d
+      & WalletReceives(U, U, I, cfg, k, c) @ #w & #s < #d & #d < #w
+      & not (Ex #x. AdvCap() @ #x)"
+
+#endif
+#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* E6  Refresh Token grant completes and yields a Credential. */
+lemma exec_refresh [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg rt k c #s #rf #w.
+        WalletStart(U, I, A, cfg) @ #s & RefreshUsed(A, rt) @ #rf
+      & WalletReceives(U, U, I, cfg, k, c) @ #w & #s < #rf & #rf < #w
+      & not (Ex #x. AdvCap() @ #x)"
+
+#endif
+#ifdef ATT_PROOF & not DEFERRED & not TENANT_SCOPED & not ISSUER_STATE
+/* E7  attestation Proof Type issuance completes for an honest End-User. */
+lemma exec_att_proof [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg k c #s #w.
+        WalletStart(U, I, A, cfg) @ #s & WalletReceives(U, U, I, cfg, k, c) @ #w & #s < #w
+      & not (Ex #x. AdvCap() @ #x)"
+
+#endif
+#ifdef AC & ISSUER_STATE & not TENANT_SCOPED
+/* E8  AC issuance with issuer_state completes for an honest End-User. */
+lemma exec_istate [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A cfg ist k c #c0 #a #i #w.
+        IssuerStateCreated(I, ist, cfg) @ #c0 & UserAuthorizedIState(U, A, cfg, I, ist) @ #a
+      & IssuerIssuesIState(I, U, cfg, k, ist) @ #i & WalletReceives(U, U, I, cfg, k, c) @ #w
+      & #c0 < #a & #a < #i & #i < #w
+      & not (Ex #x. AdvCap() @ #x)"
+
+#endif
+/* ---------------- capability & adversary rule reachability -------- */
+
+#ifdef not EXEC & AC
+lemma reach_cap_wallet_keys [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U #c #d #b. CompromiseWallet(U) @ #c & AdvDpopKey(U) @ #d & AdvBindingKey(U) @ #b
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)"
+#endif
+#ifdef not EXEC & not AC
+lemma reach_cap_wallet_keys [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U #c #d #b. CompromiseWallet(U) @ #c & AdvDpopKey(U) @ #d & AdvBindingKey(U) @ #b"
+#endif
+#ifdef not EXEC
+
+lemma reach_cap_reveal_pwd:
+  exists-trace
+  "Ex U A #r. RevealPwd(U, A) @ #r"
+
+lemma reach_cap_token_reply:
+  exists-trace
+  "Ex #r. AdvTokenResponds() @ #r"
+
+#endif
+#ifdef not EXEC & not DEFERRED
+lemma reach_cap_cred_reply:
+  exists-trace
+  "Ex #r. AdvCredResponds() @ #r"
+
+#endif
+#ifdef not EXEC & AC
+lemma reach_cap_redirect_read [heuristic={multi_witness}]:
+  exists-trace
+  "Ex A U #r. AdvReadsAuthzRedirected(A, U) @ #r"
+
+#endif
+#ifdef not EXEC & PAC
+lemma reach_cap_tenant_preauth:
+  exists-trace
+  "Ex I A U c #r. TenantAsserts(I, A, U, c) @ #r"
+
+#endif
+#ifdef not EXEC & PAC & TXCODE
+lemma reach_cap_sms_read:
+  exists-trace
+  "Ex U I #r. SMSRead(U, I) @ #r"
+
+lemma reach_cap_sms_inject:
+  exists-trace
+  "Ex U I #r. SMSInject(U, I) @ #r"
+
+#endif
+#ifdef not EXEC & AC & SCOPE_ONLY
+lemma reach_cap_scope_read:
+  exists-trace
+  "Ex A U #r. AdvReadsAuthzScope(A, U) @ #r"
+
+lemma reach_cap_scope_adv:
+  exists-trace
+  "Ex A c #r. CodeIssuedScopeAdv(A, c) @ #r"
+
+#endif
+#ifdef not EXEC & AC & ISSUER_STATE & not TENANT_SCOPED
+lemma reach_cap_istate_read [heuristic={multi_witness}]:
+  exists-trace
+  "Ex A U #r. AdvReadsAuthzIState(A, U) @ #r"
+
+lemma reach_cap_istate_adv [heuristic={multi_witness}]:
+  exists-trace
+  "Ex A c #r. CodeIssuedIStateAdv(A, c) @ #r"
+
+#endif
+#ifdef not EXEC & DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+lemma reach_cap_defer_read [heuristic={multi_witness}]:
+  exists-trace
+  "Ex I #r. AdvReadsDeferReq(I) @ #r"
+simplify
+solve( !CompromisedIssuer( $I ) ▶₁ #r )
+  case Compromise_Issuer
+  solve( DefReqTLS( $I, <~cid, 'h'>,
+                    <'deferred_request', 
+                     <<'access_token', $A, aud, $U, $cfg, jkt, jti>, atsig>, ~txid, 
+                     <'dpop', dpk, $I, 'deferred', ath>, dpsig>
+         ) ▶₀ #r )
+    case W_DeferReq_case_01
+    solve( !KU( ~code ) @ #vk.20 )
+      case fresh
+      solve( !KU( ~txid ) @ #vk.1 )
+        case fresh
+        solve( !KU( ~cn ) @ #vk.20 )
+          case fresh
+          solve( !KU( ~cid.1 ) @ #vk.5 )
+            case AdvAS_TokenAC_Read
+            solve( !KU( ~cidn ) @ #vk.20 )
+              case AdvISS_Nonce_Read
+              solve( !KU( ~st ) @ #vk.23 )
+                case AdvAS_Authz_Read
+                SOLVED // trace found
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+
+lemma reach_cap_defer_reply:
+  exists-trace
+  "Ex #r. AdvDeferCredResponds() @ #r"
+
+#endif
+#ifdef not EXEC & AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+lemma reach_cap_rt_read [heuristic={multi_witness}]:
+  exists-trace
+  "Ex A #r. AdvReadsTokenRT(A) @ #r"
+
+lemma reach_cap_refresh_read [heuristic={multi_witness}]:
+  exists-trace
+  "Ex A #r. AdvReadsRefresh(A) @ #r"
+
+lemma reach_cap_tls_refreq:
+  exists-trace
+  "Ex S #r. AdvTLSRefReq(S) @ #r"
+
+#endif
+#ifdef not EXEC & ATT_PROOF & not DEFERRED & not TENANT_SCOPED & not ISSUER_STATE
+lemma reach_cap_key_att:
+  exists-trace
+  "Ex k #r. AdvKeyAtt(k) @ #r"
+
+#endif
+#ifdef not EXEC & AC & FRONT_CHANNEL & FRONT_CHANNEL_REQ
+lemma reach_cap_fc_req:
+  exists-trace
+  "Ex U A st #r. FrontChannelReqLeak(U, A, st) @ #r"
+
+#endif
+#ifdef not EXEC & AC & not AS_NO_ISS
+/* End-to-end reachability: AdvAS_Authz_Reply feeds W_Callback / W_Callback_RT. */
+lemma reach_cap_authz_reply [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A code #r #w.
+        AdvAuthzResponds(A, A, code) @ #r
+      & WalletTokenReq(U, I, A, code) @ #w
+      & #r < #w
+      & not (Ex B U2 c2 I2 #ci. CodeIssued(B, code, U2, c2, I2) @ #ci)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)"
+
+#endif
+#ifdef not EXEC & AC & AS_NO_ISS
+/* End-to-end reachability: AdvAS_Authz_NoIss_Reply feeds W_Callback_NoIss. */
+lemma reach_cap_authz_noiss_reply [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A code #r #w.
+        AdvAuthzNoIssResponds(A, code) @ #r
+      & WalletTokenReq(U, I, A, code) @ #w
+      & #r < #w
+      & not (Ex B U2 c2 I2 #ci. CodeIssued(B, code, U2, c2, I2) @ #ci)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)"
+
+#endif
+#ifdef not EXEC & AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* End-to-end reachability: AdvAS_TokenRT_Reply feeds W_Refresh. */
+lemma reach_cap_token_rt_reply [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I A rt #r #rf.
+        AdvTokenRTResponds(A, rt) @ #r
+      & WalletRefreshReq(U, I, A, rt) @ #rf
+      & #r < #rf
+      & not (Ex B I2 U2 c2 #ri. RefreshIssued(B, rt, I2, U2, c2) @ #ri)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)"
+
+#endif
+#ifdef not EXEC & DEFERRED & not ATT_PROOF & not TENANT_SCOPED & not ISSUER_STATE
+/* End-to-end reachability: AdvISS_Defer_TxReply feeds W_DeferReq. */
+lemma reach_cap_defer_tx_reply [heuristic={multi_witness}]:
+  exists-trace
+  "Ex U I txid #r #df.
+        AdvDeferTxResponds(I, txid) @ #r
+      & WalletDeferReq(U, I, txid) @ #df
+      & #r < #df
+      & not (Ex I2 U2 c2 b2 #di. DeferredAccepted(I2, U2, c2, b2, txid) @ #di)
+      & not (Ex V B C D #y. UserRedirected(V, B, C, D) @ #y)"
+
+#endif
+end

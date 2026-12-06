@@ -1,0 +1,2277 @@
+theory OID4VCI_MultiPrincipal
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, pair/2, pk/1, sign/2, snd/1, true/0, verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+tactic: multi_origin
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!PkWP|!LtkWP|!PkAS|!LtkAS|!LtkI|!PkI"
+prio: {id}
+  regex"!KU\(~(bsk|ka|li|w|wik|dsk|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
+prio: {id}
+  regex"!KU\(sign\(<'access_token'|!KU\(sign\(<'dpop'"
+prio: {id}
+  regex"ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|W_tok|SMS_Tap"
+prio: {id}
+  regex"!KU\(~(code|p|t|txc|rt|cv)(|\.)"
+deprio: {id}
+  regex"!CNonce|NonceReady|W_authz|W_cred|W_cred_def|W_rt_wait|U_ua|AS_Code|PreAuthz|RespTLS|DefRespTLS|RTRespTLS|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT|AdvCredConn|AdvRTConn"
+deprio: {id}
+  regex"!KU\(h\(|!KU\(sign\(<'wallet|!KU\(~cid"
+tactic: multi_cred
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!PkI|!LtkI"
+prio: {id}
+  regex"!KU\(~li(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'credential'"
+prio: {id}
+  regex"W_cred|W_cred_def"
+prio: {id}
+  regex"'credential_response'"
+deprio: {id}
+  regex"ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|RTRespTLS|'token_response'|'token_response_rt'|'nonce_response'|'authz_response'|'authz_response_noiss'|'redirect'|'deferred_response'|W_tok|W_authz|W_rt_wait|U_ua|AS_Code|PreAuthz|!AS_RT|!CNonce|NonceReady|!KU\((h\(|pk\(|~cid|sign\(<'access_token'|sign\(<'dpop'|sign\(<'openid4vci_proof'|sign\(<'key_attestation')"
+tactic: multi_conn
+presort: s
+prio: {id}
+  regex"!KU\(~cid"
+deprio: {id}
+  regex"!CNonce|NonceReady|W_authz|W_cred|W_cred_def|W_rt_wait|U_ua|AS_Code|PreAuthz|RespTLS|DefRespTLS|RTRespTLS|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT|AdvCredConn|AdvRTConn"
+deprio: {id}
+  regex"!KU\((h\(|pk\(|sign)"
+tactic: multi_redirect
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"U_ua"
+prio: {id}
+  regex"RespTLS|!KU\(~cidu"
+deprio: {id}
+  regex"!ASAcct|!KU\((h\(|pk\(|sign)"
+tactic: multi_main
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
+prio: {id}
+  regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'access_token'"
+prio: {id}
+  regex"!KU\(sign\(<'dpop'"
+prio: {id}
+  regex"!WalletCompromised|!CompromisedIssuer"
+prio: {id}
+  regex"AS_Code|PreAuthz|ReqTLS|DefReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|SMS\(|SMS_Tap|!AS_RT"
+prio: {id}
+  regex"DeferredTx"
+prio: {id}
+  regex"!KU\(~(p|code|rt|cv)(|\.)|!KU\(h\(~cv"
+prio: {id}
+  regex"!KU\(~txc(|\.)"
+deprio: {id}
+  regex"!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio: {id}
+  regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
+deprio: {id}
+  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+tactic: multi_proof
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
+prio: {id}
+  regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'|!KU\(sign\(<'credential'"
+prio: {id}
+  regex"DeferredTx|!WalletCompromised|!Compromised|'credential_response'"
+prio: {id}
+  regex"AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
+prio: {id}
+  regex"!KU\(sign\(<'access_token'"
+prio: {id}
+  regex"!KU\(sign\(<'dpop'"
+prio: {id}
+  regex"!KU\(~(p|code|rt|cv)(|\.)|!KU\(h\(~cv"
+prio: {id}
+  regex"!KU\(~txc(|\.)"
+deprio: {id}
+  regex"!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio: {id}
+  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+tactic: multi_witness
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"WalletStart|UserRedirected|CodeIssued|WalletTokenReq|CodeRedeemed|TokenIssued|TokenAccepted|IssuerIssues|ProofAccepted|WalletSendsToken|AdvReads|AdvRedirects|TenantAsserts|PacRedeemed|PacCreated|IssuerPreAuthorizes|TxCode|WalletPacTokenReq|BindingKeyGen|WalletRequests|WalletCreated|CompromiseIssuer|CompromiseAS|CompromiseWallet|AdvDpopKey|AdvBindingKey|NonceIssued|FrontChannelLeak|FrontChannelInject|FrontChannelReqLeak|MetaForged|DeferredAccepted|DeferredIssued|WalletDeferReq|RefreshIssued|RefreshUsed|WalletRefreshReq|UserAuthorizedIState|IssuerStateCreated|WalletReceives|AdvAuthzResponds|AdvAuthzNoIssResponds|AdvTokenRTResponds|AdvDeferTxResponds"
+prio: {id}
+  regex"U_ua|W_authz|W_tok|W_cred|W_cred_def|W_rt_wait|AS_Code|PreAuthz|SMS\(|SMS_Tap|NonceReady|AdvConn|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|DeferredTx|!AS_RT"
+prio: {id}
+  regex"ReqTLS|RespTLS|DefReqTLS|DefRespTLS|RTReqTLS|RefReqTLS|RTRespTLS"
+prio: {id}
+  regex"!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
+prio: {id}
+  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)(|\.)"
+prio: {id}
+  regex"!KU\(sign\("
+deprio: {id}
+  regex"!KU\((h\(|pk\()"
+deprio: {id}
+  regex"!KU\(~st"
+tactic: multi_uniq
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!WalletCompromised|!CompromisedIssuer"
+prio: {id}
+  regex"!KU\(~(bsk|ka|li|w|wik|dsk|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
+prio: {id}
+  regex"DeferredTx|ReqTLS"
+prio: {id}
+  regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves"
+deprio: {id}
+  regex"!CNonce|NonceReady|W_tok|W_authz|W_rt_wait|W_cred|W_cred_def|DefReqTLS|AS_Code|PreAuthz|U_ua|SMS|RespTLS|DefRespTLS|RTRespTLS|!KU\(~cid|!KU\(~st|!KU\(sign\(<'access_token'|!KU\(sign\(<'dpop'|!KU\(h\(|!KU\(pk\("
+tactic: multi_istate
+presort: s
+prio: {id}
+  regex"∃|∥"
+prio: {id}
+  regex"!IState"
+prio: {id}
+  regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves"
+prio: {id}
+  regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(sign\(<'access_token'"
+prio: {id}
+  regex"!KU\(sign\(<'dpop'"
+prio: {id}
+  regex"AS_Code|ReqTLS|W_authz|W_tok"
+deprio: {id}
+  regex"U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
+deprio: {id}
+  regex"!KU\((h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OnlyOnce:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x #i #j. ((OnlyOnce( x ) @ #i) ∧ (OnlyOnce( x ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction AdvNotHonest:
+  "∀ #i. (HonestUser( 'ADV' ) @ #i) ⇒ (⊥)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i. (HonestUser( 'ADV' ) @ #i) ⇒ (⊥)"
+  */
+
+restriction Enforce_PacClientAtt:
+  "∀ x y #i. (EqPacClientAtt( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (EqPacClientAtt( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Enforce_TokenAud:
+  "∀ x y #i. (EqTokAud( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (EqTokAud( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Enforce_ProofAud:
+  "∀ x y #i. (EqProofAud( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (EqProofAud( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Enforce_TxCode:
+  "∀ x y #i. (EqTxCode( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (EqTxCode( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+rule (modulo E) WP_Setup:
+   [ Fr( ~w ) ]
+  --[ OnlyOnce( 'wallet_provider' ), WPKeyGen( ~w ) ]->
+   [ !LtkWP( ~w ), !PkWP( pk(~w) ), Out( pk(~w) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Issuer_Setup:
+   [ Fr( ~li ) ]
+  --[ OnlyOnce( <'issuer', $I> ), IssuerKeyGen( $I, ~li ) ]->
+   [ !LtkI( $I, ~li ), !PkI( $I, pk(~li) ), Out( pk(~li) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AS_Setup:
+   [ Fr( ~ka ) ]
+  --[ OnlyOnce( <'as', $A> ), ASKeyGen( $A, ~ka ) ]->
+   [ !LtkAS( $A, ~ka ), !PkAS( $A, pk(~ka) ), Out( pk(~ka) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Serves_Setup:
+   [ !LtkAS( $A, ka ), !LtkI( $I, li ) ]
+  --[
+  OnlyOnce( <'serves', $A, $I> ), Protects( $A, $I ),
+  MetaPublished( $I, $A )
+  ]->
+   [ !Serves( $A, $I ), !Meta( $I, $A ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Wallet_Setup:
+   [ Fr( ~wik ), !LtkWP( w ) ]
+  --[
+  OnlyOnce( <'wallet', $U> ), HonestUser( $U ), WalletCreated( $U ),
+  InstanceKeyGen( $U, ~wik )
+  ]->
+   [
+   !Wallet( $U, ~wik ),
+   !WalletAtt( $U,
+               <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, 
+                sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, w)>
+   ),
+   Out( <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, 
+         sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, w)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ASAccount_Setup:
+   [ Fr( ~p ) ]
+  --[
+  OnlyOnce( <'acct', $U, $A> ), ASAccount( $U, $A ), PwdIs( $U, $A, ~p )
+  ]->
+   [ !ASAcct( $U, $A, ~p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Portal_Setup:
+   [ ]
+  --[ OnlyOnce( <'portal', $U, $I> ), PortalAccount( $U, $I ) ]->
+   [ !Portal( $U, $I ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_OwnPwd:
+   [ !ASAcct( 'ADV', $A, p ) ] --[ AdvOwnAccount( $A ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_Instance:
+   [ Fr( ~aik ), !LtkWP( w ) ]
+  --[ AdvInstance( pk(~aik) ) ]->
+   [
+   Out( ~aik ),
+   Out( <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik)>, 
+         sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik)>, w)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_TLS_Request:
+   [ In( <$S, req> ), Fr( ~cid ) ]
+  --[ AdvTLSReq( $S ) ]->
+   [ ReqTLS( $S, <~cid, 'a'>, req ), AdvConn( ~cid ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_TLS_Response:
+   [ AdvConn( ~cid ), RespTLS( <~cid, 'a'>, resp ) ]
+  --[ AdvTLSResp( ) ]->
+   [ Out( resp ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvAS_TokenPAC_Read:
+   [
+   ReqTLS( $A, <~cid, 'h'>,
+           <'token', 'pre-authorized_code', pac, txc, loc, wa, pop, dp>
+   ),
+   !CompromisedAS( $A )
+   ]
+  --[ AdvReadsToken( $A ) ]->
+   [ Out( <~cid, pac, txc, loc, wa, pop, dp> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvAS_Token_Reply:
+   [ In( <~cid, $A2, $aud, $U2, $cfg2, dpk, jti, k> ) ]
+  --[ AdvTokenResponds( ) ]->
+   [
+   RespTLS( <~cid, 'h'>,
+            <'token_response', <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, 
+             sign(<'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, k)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Nonce_Read:
+   [ ReqTLS( $I, <~cid, 'h'>, 'nonce_request' ), !CompromisedIssuer( $I ) ]
+  --[ AdvReadsNonceReq( $I ) ]->
+   [ Out( ~cid ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Nonce_Reply:
+   [ In( <~cid, ~cn> ) ]
+  --[ AdvServesNonce( ~cn ) ]->
+   [ RespTLS( <~cid, 'h'>, <'nonce_response', ~cn> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Cred_Read:
+   [
+   ReqTLS( $I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof> ),
+   !CompromisedIssuer( $I )
+   ]
+  --[ AdvReadsCredReq( $I ) ]->
+   [ Out( <~cid, at, cfgreq, dp, proof> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Cred_Reply:
+   [ In( <~cid, cred> ) ]
+  --[ AdvCredResponds( ) ]->
+   [ RespTLS( <~cid, 'h'>, <'credential_response', cred> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Compromise_Issuer:
+   [ !LtkI( $I, li ) ]
+  --[
+  CompromiseIssuer( $I ), AdvCap( ), OnlyOnce( <'compromise_issuer', $I> )
+  ]->
+   [ Out( li ), !CompromisedIssuer( $I ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Compromise_AS:
+   [ !LtkAS( $A, ka ) ]
+  --[ CompromiseAS( $A ), AdvCap( ), OnlyOnce( <'compromise_as', $A> ) ]->
+   [ Out( ka ), !CompromisedAS( $A ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Compromise_Wallet:
+   [ !Wallet( $U, wik ) ]
+  --[
+  CompromiseWallet( $U ), AdvCap( ), OnlyOnce( <'compromise_wallet', $U> )
+  ]->
+   [ Out( wik ), !WalletCompromised( $U ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_Wallet_DpopKey:
+   [ !WalletCompromised( $U ), !DSK( $U, dsk ) ]
+  --[ AdvDpopKey( $U ) ]->
+   [ Out( dsk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_Wallet_BindingKey:
+   [ !WalletCompromised( $U ), !BSK( $U, bsk ) ]
+  --[ AdvBindingKey( $U ) ]->
+   [ Out( bsk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_ASPwd:
+   [ !ASAcct( $U, $A, p ) ]
+  --[ RevealPwd( $U, $A ), AdvCap( ), OnlyOnce( <'reveal_pwd', $U, $A> )
+  ]->
+   [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Meta_Dishonest:
+   [ !CompromisedIssuer( $I ), !LtkAS( $A, ka ) ]
+  --[ MetaForged( $I, $A ), AdvCap( ), OnlyOnce( <'meta_forged', $I, $A> )
+  ]->
+   [ !Meta( $I, $A ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_SMS_Own:
+   [ SMS( 'ADV', t, 'portal', $I, $A ) ] --[ AdvOwnSMS( ) ]-> [ Out( t ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Adv_Tenant_PreAuth:
+   [
+   !CompromisedIssuer( $I ), !Serves( $A, $I ), In( <$U, $cfg> ),
+   Fr( ~pac ), Fr( ~txc )
+   ]
+  --[ TenantAsserts( $I, $A, $U, $cfg ), AdvCap( ) ]->
+   [ PreAuthz( $A, ~pac, $U, $cfg, $I, ~txc ), Out( <~pac, ~txc> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SMS_Adv_Read:
+   [ SMS_Tap( $U, t, $I ) ]
+  --[ SMSRead( $U, $I ), AdvCap( ) ]->
+   [ Out( t ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SMS_Adv_Inject:
+   [ In( <$U, ~t, $I, $A> ) ]
+  --[ SMSInject( $U, $I ), AdvCap( ) ]->
+   [ SMS( $U, ~t, 'injected', $I, $A ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ISS_Portal:
+   [
+   !Portal( $U, $I ), !Serves( $A, $I ), !LtkI( $I, li ), In( $cfg ),
+   Fr( ~pac ), Fr( ~txc )
+   ]
+  --[
+  IssuerPreAuthorizes( $I, $U, $cfg, $A ), PacCreated( ~pac, $I, $U ),
+  TxCodeSent( $U, ~txc, $I )
+  ]->
+   [
+   PreAuthz( $A, ~pac, $U, $cfg, $I, ~txc ),
+   SMS( $U, ~txc, 'portal', $I, $A ), SMS_Tap( $U, ~txc, $I ),
+   Out( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) W_Start_PAC:
+   [
+   !Wallet( $U, ~wik ), !WalletAtt( $U, wa ), !Meta( $I, $A ),
+   In( <'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A> ),
+   SMS( $U, ~txc, src, $Isms, $Asms ), Fr( ~dsk ), Fr( ~cid ), Fr( ~cidn )
+   ]
+  --[
+  WalletStart( $U, $I, $A, $cfg ), WalletPacTokenReq( $U, $I, $A, ~pac ),
+  DpopKeyGen( $U, ~dsk ), TxCodeEntered( $U, ~txc ),
+  EqTxIssuer( $Isms, $I ), EqTxEndpoint( $Asms, $A ), Conn( ~cid, $A ),
+  Conn( ~cidn, $I )
+  ]->
+   [
+   ReqTLS( $A, <~cid, 'h'>,
+           <'token', 'pre-authorized_code', ~pac, ~txc, $I, wa, 
+            <<'wallet_att_pop', 'CLIENT_ID', $A>, 
+             sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~wik)>, 
+            <'dpop', pk(~dsk), $A, 'token', 'no_ath'>, 
+            sign(<'dpop', pk(~dsk), $A, 'token', 'no_ath'>, ~dsk)>
+   ),
+   ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' ), !DSK( $U, ~dsk ),
+   W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AS_Token_PAC:
+   [
+   PreAuthz( $A, pac, $U, $cfg, $I, txc ),
+   ReqTLS( $A, <~c, tag>,
+           <'token', 'pre-authorized_code', pac, txc_in, loc, 
+            <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>, 
+            <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>, 
+            <'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>
+   ),
+   !LtkAS( $A, ka ), !PkWP( pkWP ), Fr( ~jti )
+   ]
+  --[
+  PacRedeemed( $A, pac ),
+  TokenIssued( $A,
+               <<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+                sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>,
+               $I, $U, $cfg, h(dpk)
+  ),
+  TokenIssuedOn( $A,
+                 <<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+                  sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>,
+                 tag
+  ),
+  EqTxCode( txc_in, txc ), EqPacLoc( loc, $I ),
+  EqPacClientAtt( verify(wasig,
+                         <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP),
+                  true
+  ),
+  EqPacClientAtt( verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>,
+                         wpk),
+                  true
+  ),
+  EqPacClientAtt( popaud, $A ),
+  EqDpop( verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true )
+  ]->
+   [
+   RespTLS( <~c, tag>,
+            <'token_response', <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+             sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>
+   )
+   ]
+
+  /*
+  rule (modulo AC) AS_Token_PAC:
+     [
+     PreAuthz( $A, pac, $U, $cfg, $I, txc ),
+     ReqTLS( $A, <~c, tag>,
+             <'token', 'pre-authorized_code', pac, txc_in, loc, 
+              <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>, 
+              <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>, 
+              <'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>
+     ),
+     !LtkAS( $A, ka ), !PkWP( pkWP ), Fr( ~jti )
+     ]
+    --[
+    PacRedeemed( $A, pac ),
+    TokenIssued( $A,
+                 <<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+                  sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>,
+                 $I, $U, $cfg, h(dpk)
+    ),
+    TokenIssuedOn( $A,
+                   <<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+                    sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>,
+                   tag
+    ),
+    EqTxCode( txc_in, txc ), EqPacLoc( loc, $I ), EqPacClientAtt( z, true ),
+    EqPacClientAtt( z.1, true ), EqPacClientAtt( popaud, $A ),
+    EqDpop( z.2, true )
+    ]->
+     [
+     RespTLS( <~c, tag>,
+              <'token_response', <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, 
+               sign(<'access_token', $A, $I, $U, $cfg, h(dpk), ~jti>, ka)>
+     )
+     ]
+    variants (modulo AC)
+    1. $A    = $A.52
+       dpk   = dpk.58
+       dpsig = dpsig.59
+       pkWP  = pkWP.63
+       popaud
+             = popaud.64
+       popsig
+             = popsig.65
+       wasig = wasig.69
+       wpk   = wpk.70
+       z     = verify(wasig.69,
+                      <'wallet_attestation', 'WP', 'CLIENT_ID', wpk.70>, pkWP.63)
+       z.1   = verify(popsig.65, <'wallet_att_pop', 'CLIENT_ID', popaud.64>,
+                      wpk.70)
+       z.2   = verify(dpsig.59, <'dpop', dpk.58, $A.52, 'token', 'no_ath'>,
+                      dpk.58)
+    
+    2. $A    = $A.322
+       dpk   = dpk.328
+       dpsig = dpsig.329
+       pkWP  = pk(x.642)
+       popaud
+             = popaud.334
+       popsig
+             = popsig.335
+       wasig = sign(<'wallet_attestation', 'WP', 'CLIENT_ID', wpk.340>, x.642)
+       wpk   = wpk.340
+       z     = true
+       z.1   = verify(popsig.335, <'wallet_att_pop', 'CLIENT_ID', popaud.334>,
+                      wpk.340)
+       z.2   = verify(dpsig.329, <'dpop', dpk.328, $A.322, 'token', 'no_ath'>,
+                      dpk.328)
+    
+    3. $A    = $A.323
+       dpk   = dpk.329
+       dpsig = dpsig.330
+       pkWP  = pkWP.334
+       popaud
+             = popaud.335
+       popsig
+             = sign(<'wallet_att_pop', 'CLIENT_ID', popaud.335>, x.644)
+       wasig = wasig.340
+       wpk   = pk(x.644)
+       z     = verify(wasig.340,
+                      <'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.644)>, pkWP.334)
+       z.1   = true
+       z.2   = verify(dpsig.330, <'dpop', dpk.329, $A.323, 'token', 'no_ath'>,
+                      dpk.329)
+    
+    4. $A    = $A.324
+       dpk   = dpk.330
+       dpsig = dpsig.331
+       pkWP  = pk(x.644)
+       popaud
+             = popaud.336
+       popsig
+             = sign(<'wallet_att_pop', 'CLIENT_ID', popaud.336>, x.646)
+       wasig = sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.646)>, x.644)
+       wpk   = pk(x.646)
+       z     = true
+       z.1   = true
+       z.2   = verify(dpsig.331, <'dpop', dpk.330, $A.324, 'token', 'no_ath'>,
+                      dpk.330)
+    
+    5. $A    = $A.328
+       dpk   = pk(x.654)
+       dpsig = sign(<'dpop', pk(x.654), $A.328, 'token', 'no_ath'>, x.654)
+       pkWP  = pkWP.339
+       popaud
+             = popaud.340
+       popsig
+             = popsig.341
+       wasig = wasig.345
+       wpk   = wpk.346
+       z     = verify(wasig.345,
+                      <'wallet_attestation', 'WP', 'CLIENT_ID', wpk.346>, pkWP.339)
+       z.1   = verify(popsig.341, <'wallet_att_pop', 'CLIENT_ID', popaud.340>,
+                      wpk.346)
+       z.2   = true
+    
+    6. $A    = $A.332
+       dpk   = pk(x.658)
+       dpsig = sign(<'dpop', pk(x.658), $A.332, 'token', 'no_ath'>, x.658)
+       pkWP  = pk(x.662)
+       popaud
+             = popaud.344
+       popsig
+             = popsig.345
+       wasig = sign(<'wallet_attestation', 'WP', 'CLIENT_ID', wpk.350>, x.662)
+       wpk   = wpk.350
+       z     = true
+       z.1   = verify(popsig.345, <'wallet_att_pop', 'CLIENT_ID', popaud.344>,
+                      wpk.350)
+       z.2   = true
+    
+    7. $A    = $A.334
+       dpk   = pk(x.660)
+       dpsig = sign(<'dpop', pk(x.660), $A.334, 'token', 'no_ath'>, x.660)
+       pkWP  = pkWP.345
+       popaud
+             = popaud.346
+       popsig
+             = sign(<'wallet_att_pop', 'CLIENT_ID', popaud.346>, x.666)
+       wasig = wasig.351
+       wpk   = pk(x.666)
+       z     = verify(wasig.351,
+                      <'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.666)>, pkWP.345)
+       z.1   = true
+       z.2   = true
+    
+    8. $A    = $A.334
+       dpk   = pk(x.660)
+       dpsig = sign(<'dpop', pk(x.660), $A.334, 'token', 'no_ath'>, x.660)
+       pkWP  = pk(x.664)
+       popaud
+             = popaud.346
+       popsig
+             = sign(<'wallet_att_pop', 'CLIENT_ID', popaud.346>, x.666)
+       wasig = sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.666)>, x.664)
+       wpk   = pk(x.666)
+       z     = true
+       z.1   = true
+       z.2   = true
+  */
+
+rule (modulo E) ISS_Nonce_Gen:
+   [ !LtkI( $I, li ), Fr( ~cn ) ]
+  --[ NonceIssued( $I, ~cn ) ]->
+   [ !CNonce( $I, ~cn ), NonceReady( $I, ~cn ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ISS_Nonce:
+   [ ReqTLS( $I, cid, 'nonce_request' ), NonceReady( $I, ~cn ) ]
+  --[ NonceServed( $I, ~cn ) ]->
+   [ RespTLS( cid, <'nonce_response', ~cn> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) W_CredReq:
+   [
+   W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ),
+   RespTLS( <~cid, 'h'>, <'token_response', at> ),
+   RespTLS( <~cidn, 'h'>, <'nonce_response', cn> ), Fr( ~cid3 ), Fr( ~bsk )
+   ]
+  --[
+  WalletHasAT( $U, $I, $A, at ), BindingKeyGen( $U, pk(~bsk) ),
+  BindingKeyIs( $U, ~bsk ), WalletRequests( $U, $I, $cfg, pk(~bsk), cn ),
+  WalletCredConn( $U, $I, pk(~bsk), <~cid3, 'h'> ),
+  WalletSendsToken( $U, $I, at ), Conn( ~cid3, $I )
+  ]->
+   [
+   ReqTLS( $I, <~cid3, 'h'>,
+           <'credential_request', at, $cfg, 
+            <<'dpop', pk(~dsk), $I, 'credential', h(at)>, 
+             sign(<'dpop', pk(~dsk), $I, 'credential', h(at)>, ~dsk)>, 
+            <'openid4vci_proof', pk(~bsk), $I, cn>, 
+            sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>
+   ),
+   !BSK( $U, ~bsk ), W_cred( $U, ~cid3, $I, $cfg, ~dsk, ~bsk, at )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ISS_Credential:
+   [
+   ReqTLS( $I, cid,
+           <'credential_request', 
+            <<'access_token', $A, aud, $U, $cfg, jkt, jti>, atsig>, cfgreq, 
+            <<'dpop', dpk, htu, 'credential', ath>, dpsig>, 
+            <'openid4vci_proof', bpk, paud, cn>, psig>
+   ),
+   !CNonce( $I, cn ), !LtkI( $I, li ), !PkAS( $A, pkA ), !Serves( $A, $I )
+   ]
+  --[
+  IssuerIssues( $I, $U, $cfg, bpk,
+                <<'credential', $I, $cfg, $U, bpk>, 
+                 sign(<'credential', $I, $cfg, $U, bpk>, li)>
+  ),
+  CredIssuedOn( cid ), CredProofAud( paud ),
+  TokenAccepted( $I, $A, aud, $U, $cfg ),
+  ProofAccepted( $I, bpk, paud, cn ),
+  Eq( verify(atsig, <'access_token', $A, aud, $U, $cfg, jkt, jti>, pkA),
+      true
+  ),
+  Eq( cfgreq, $cfg ),
+  Eq( verify(psig, <'openid4vci_proof', bpk, paud, cn>, bpk), true ),
+  EqTokAud( aud, $I ),
+  EqDpop( verify(dpsig, <'dpop', dpk, htu, 'credential', ath>, dpk), true
+  ),
+  EqDpop( jkt, h(dpk) ),
+  EqDpop( ath, h(<<'access_token', $A, aud, $U, $cfg, jkt, jti>, atsig>) ),
+  EqDpopHtu( htu, $I ), EqProofAud( paud, $I )
+  ]->
+   [
+   RespTLS( cid,
+            <'credential_response', <'credential', $I, $cfg, $U, bpk>, 
+             sign(<'credential', $I, $cfg, $U, bpk>, li)>
+   )
+   ]
+
+  /*
+  rule (modulo AC) ISS_Credential:
+     [
+     ReqTLS( $I, cid,
+             <'credential_request', 
+              <<'access_token', $A, aud, $U, $cfg, jkt, jti>, atsig>, cfgreq, 
+              <<'dpop', dpk, htu, 'credential', ath>, dpsig>, 
+              <'openid4vci_proof', bpk, paud, cn>, psig>
+     ),
+     !CNonce( $I, cn ), !LtkI( $I, li ), !PkAS( $A, pkA ), !Serves( $A, $I )
+     ]
+    --[
+    IssuerIssues( $I, $U, $cfg, bpk,
+                  <<'credential', $I, $cfg, $U, bpk>, 
+                   sign(<'credential', $I, $cfg, $U, bpk>, li)>
+    ),
+    CredIssuedOn( cid ), CredProofAud( paud ),
+    TokenAccepted( $I, $A, aud, $U, $cfg ),
+    ProofAccepted( $I, bpk, paud, cn ), Eq( z, true ), Eq( cfgreq, $cfg ),
+    Eq( z.1, true ), EqTokAud( aud, $I ), EqDpop( z.2, true ),
+    EqDpop( jkt, h(dpk) ),
+    EqDpop( ath, h(<<'access_token', $A, aud, $U, $cfg, jkt, jti>, atsig>) ),
+    EqDpopHtu( htu, $I ), EqProofAud( paud, $I )
+    ]->
+     [
+     RespTLS( cid,
+              <'credential_response', <'credential', $I, $cfg, $U, bpk>, 
+               sign(<'credential', $I, $cfg, $U, bpk>, li)>
+     )
+     ]
+    variants (modulo AC)
+    1. $A    = $A.50
+       $U    = $U.52
+       $cfg  = $cfg.53
+       ath   = ath.54
+       atsig = atsig.55
+       aud   = aud.56
+       bpk   = bpk.57
+       cn    = cn.60
+       dpk   = dpk.61
+       dpsig = dpsig.62
+       htu   = htu.63
+       jkt   = jkt.64
+       jti   = jti.65
+       paud  = paud.67
+       pkA   = pkA.68
+       psig  = psig.69
+       z     = verify(atsig.55,
+                      <'access_token', $A.50, aud.56, $U.52, $cfg.53, jkt.64, jti.65>, pkA.68)
+       z.1   = verify(psig.69, <'openid4vci_proof', bpk.57, paud.67, cn.60>,
+                      bpk.57)
+       z.2   = verify(dpsig.62, <'dpop', dpk.61, htu.63, 'credential', ath.54>,
+                      dpk.61)
+    
+    2. $A    = $A.176
+       $U    = $U.178
+       $cfg  = $cfg.179
+       ath   = ath.180
+       atsig = atsig.181
+       aud   = aud.182
+       bpk   = pk(x.350)
+       cn    = cn.186
+       dpk   = dpk.187
+       dpsig = dpsig.188
+       htu   = htu.189
+       jkt   = jkt.190
+       jti   = jti.191
+       paud  = paud.193
+       pkA   = pkA.194
+       psig  = sign(<'openid4vci_proof', pk(x.350), paud.193, cn.186>, x.350)
+       z     = verify(atsig.181,
+                      <'access_token', $A.176, aud.182, $U.178, $cfg.179, jkt.190, jti.191>,
+                      pkA.194)
+       z.1   = true
+       z.2   = verify(dpsig.188,
+                      <'dpop', dpk.187, htu.189, 'credential', ath.180>, dpk.187)
+    
+    3. $A    = $A.183
+       $U    = $U.185
+       $cfg  = $cfg.186
+       ath   = ath.187
+       atsig = atsig.188
+       aud   = aud.189
+       bpk   = bpk.190
+       cn    = cn.193
+       dpk   = pk(x.364)
+       dpsig = sign(<'dpop', pk(x.364), htu.196, 'credential', ath.187>, x.364)
+       htu   = htu.196
+       jkt   = jkt.197
+       jti   = jti.198
+       paud  = paud.200
+       pkA   = pkA.201
+       psig  = psig.202
+       z     = verify(atsig.188,
+                      <'access_token', $A.183, aud.189, $U.185, $cfg.186, jkt.197, jti.198>,
+                      pkA.201)
+       z.1   = verify(psig.202, <'openid4vci_proof', bpk.190, paud.200, cn.193>,
+                      bpk.190)
+       z.2   = true
+    
+    4. $A    = $A.183
+       $U    = $U.185
+       $cfg  = $cfg.186
+       ath   = ath.187
+       atsig = atsig.188
+       aud   = aud.189
+       bpk   = pk(x.360)
+       cn    = cn.193
+       dpk   = pk(x.364)
+       dpsig = sign(<'dpop', pk(x.364), htu.196, 'credential', ath.187>, x.364)
+       htu   = htu.196
+       jkt   = jkt.197
+       jti   = jti.198
+       paud  = paud.200
+       pkA   = pkA.201
+       psig  = sign(<'openid4vci_proof', pk(x.360), paud.200, cn.193>, x.360)
+       z     = verify(atsig.188,
+                      <'access_token', $A.183, aud.189, $U.185, $cfg.186, jkt.197, jti.198>,
+                      pkA.201)
+       z.1   = true
+       z.2   = true
+    
+    5. $A    = $A.184
+       $U    = $U.186
+       $cfg  = $cfg.187
+       ath   = ath.188
+       atsig = sign(<'access_token', $A.184, aud.190, $U.186, $cfg.187, 
+                     jkt.198, jti.199>,
+                    x.366)
+       aud   = aud.190
+       bpk   = bpk.191
+       cn    = cn.194
+       dpk   = dpk.195
+       dpsig = dpsig.196
+       htu   = htu.197
+       jkt   = jkt.198
+       jti   = jti.199
+       paud  = paud.201
+       pkA   = pk(x.366)
+       psig  = psig.203
+       z     = true
+       z.1   = verify(psig.203, <'openid4vci_proof', bpk.191, paud.201, cn.194>,
+                      bpk.191)
+       z.2   = verify(dpsig.196,
+                      <'dpop', dpk.195, htu.197, 'credential', ath.188>, dpk.195)
+    
+    6. $A    = $A.185
+       $U    = $U.187
+       $cfg  = $cfg.188
+       ath   = ath.189
+       atsig = sign(<'access_token', $A.185, aud.191, $U.187, $cfg.188, 
+                     jkt.199, jti.200>,
+                    x.367)
+       aud   = aud.191
+       bpk   = pk(x.368)
+       cn    = cn.195
+       dpk   = dpk.196
+       dpsig = dpsig.197
+       htu   = htu.198
+       jkt   = jkt.199
+       jti   = jti.200
+       paud  = paud.202
+       pkA   = pk(x.367)
+       psig  = sign(<'openid4vci_proof', pk(x.368), paud.202, cn.195>, x.368)
+       z     = true
+       z.1   = true
+       z.2   = verify(dpsig.197,
+                      <'dpop', dpk.196, htu.198, 'credential', ath.189>, dpk.196)
+    
+    7. $A    = $A.189
+       $U    = $U.191
+       $cfg  = $cfg.192
+       ath   = ath.193
+       atsig = sign(<'access_token', $A.189, aud.195, $U.191, $cfg.192, 
+                     jkt.203, jti.204>,
+                    x.371)
+       aud   = aud.195
+       bpk   = bpk.196
+       cn    = cn.199
+       dpk   = pk(x.376)
+       dpsig = sign(<'dpop', pk(x.376), htu.202, 'credential', ath.193>, x.376)
+       htu   = htu.202
+       jkt   = jkt.203
+       jti   = jti.204
+       paud  = paud.206
+       pkA   = pk(x.371)
+       psig  = psig.208
+       z     = true
+       z.1   = verify(psig.208, <'openid4vci_proof', bpk.196, paud.206, cn.199>,
+                      bpk.196)
+       z.2   = true
+    
+    8. $A    = $A.189
+       $U    = $U.191
+       $cfg  = $cfg.192
+       ath   = ath.193
+       atsig = sign(<'access_token', $A.189, aud.195, $U.191, $cfg.192, 
+                     jkt.203, jti.204>,
+                    x.371)
+       aud   = aud.195
+       bpk   = pk(x.372)
+       cn    = cn.199
+       dpk   = pk(x.376)
+       dpsig = sign(<'dpop', pk(x.376), htu.202, 'credential', ath.193>, x.376)
+       htu   = htu.202
+       jkt   = jkt.203
+       jti   = jti.204
+       paud  = paud.206
+       pkA   = pk(x.371)
+       psig  = sign(<'openid4vci_proof', pk(x.372), paud.206, cn.199>, x.372)
+       z     = true
+       z.1   = true
+       z.2   = true
+  */
+
+rule (modulo E) W_CredResp:
+   [
+   W_cred( $U, ~cid3, $I, $cfg, ~dsk, ~bsk, at ),
+   RespTLS( <~cid3, 'h'>,
+            <'credential_response', <'credential', $I, $cfg, subj, bpk_c>, csig>
+   ),
+   !PkI( $I, pkI )
+   ]
+  --[
+  WalletReceives( $U, subj, $I, $cfg, pk(~bsk),
+                  <<'credential', $I, $cfg, subj, bpk_c>, csig>
+  ),
+  Eq( verify(csig, <'credential', $I, $cfg, subj, bpk_c>, pkI), true ),
+  Eq( bpk_c, pk(~bsk) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) W_CredResp:
+     [
+     W_cred( $U, ~cid3, $I, $cfg, ~dsk, ~bsk, at ),
+     RespTLS( <~cid3, 'h'>,
+              <'credential_response', <'credential', $I, $cfg, subj, bpk_c>, csig>
+     ),
+     !PkI( $I, pkI )
+     ]
+    --[
+    WalletReceives( $U, subj, $I, $cfg, pk(~bsk),
+                    <<'credential', $I, $cfg, subj, bpk_c>, csig>
+    ),
+    Eq( z, true ), Eq( bpk_c, pk(~bsk) )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. $I    = $I.27
+       $cfg  = $cfg.29
+       bpk_c = bpk_c.34
+       csig  = csig.35
+       pkI   = pkI.36
+       subj  = subj.37
+       z     = verify(csig.35,
+                      <'credential', $I.27, $cfg.29, subj.37, bpk_c.34>, pkI.36)
+    
+    2. $I    = $I.56
+       $cfg  = $cfg.58
+       bpk_c = bpk_c.63
+       csig  = sign(<'credential', $I.56, $cfg.58, subj.66, bpk_c.63>, x.110)
+       pkI   = pk(x.110)
+       subj  = subj.66
+       z     = true
+  */
+
+lemma helper_wp_key_secret [reuse]:
+  all-traces "∀ w #i #j. ((WPKeyGen( w ) @ #i) ∧ (K( w ) @ #j)) ⇒ (⊥)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ w #i #j. (WPKeyGen( w ) @ #i) ∧ (K( w ) @ #j)"
+*/
+by sorry
+
+lemma helper_iss_key_secret [reuse]:
+  all-traces
+  "∀ I li #i #j.
+    ((IssuerKeyGen( I, li ) @ #i) ∧ (K( li ) @ #j)) ⇒
+    (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I li #i #j.
+  (IssuerKeyGen( I, li ) @ #i) ∧ (K( li ) @ #j)
+ ∧
+  ∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma helper_as_key_secret [reuse]:
+  all-traces
+  "∀ A ka #i #j.
+    ((ASKeyGen( A, ka ) @ #i) ∧ (K( ka ) @ #j)) ⇒
+    (∃ #r. (CompromiseAS( A ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A ka #i #j.
+  (ASKeyGen( A, ka ) @ #i) ∧ (K( ka ) @ #j)
+ ∧
+  ∀ #r. (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma helper_wallet_keys_secret [reuse, heuristic={multi_origin}]:
+  all-traces
+  "((∀ U wik #i #j.
+      ((InstanceKeyGen( U, wik ) @ #i) ∧ (K( wik ) @ #j)) ⇒
+      (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #j))) ∧
+    (∀ U dsk #i #j.
+      ((DpopKeyGen( U, dsk ) @ #i) ∧ (K( dsk ) @ #j)) ⇒
+      (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #j)))) ∧
+   (∀ U bsk #i #j.
+     ((BindingKeyIs( U, bsk ) @ #i) ∧ (K( bsk ) @ #j)) ⇒
+     (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"((∃ U wik #i #j.
+    (InstanceKeyGen( U, wik ) @ #i) ∧ (K( wik ) @ #j)
+   ∧
+    ∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #j)) ∨
+  (∃ U dsk #i #j.
+    (DpopKeyGen( U, dsk ) @ #i) ∧ (K( dsk ) @ #j)
+   ∧
+    ∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #j)) ∨
+  (∃ U bsk #i #j.
+    (BindingKeyIs( U, bsk ) @ #i) ∧ (K( bsk ) @ #j)
+   ∧
+    ∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #j)))"
+*/
+by sorry
+
+lemma helper_token_origin [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ A ka aud U cfg jkt jti #i #j.
+    ((ASKeyGen( A, ka ) @ #i) ∧
+     (K( sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka) ) @ #j)) ⇒
+    ((∃ #t.
+       (TokenIssued( A,
+                     <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                      sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                     aud, U, cfg, jkt
+        ) @ #t) ∧
+       (#t < #j)) ∨
+     (∃ #r. (CompromiseAS( A ) @ #r) ∧ (#r < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A ka aud U cfg jkt jti #i #j.
+  (ASKeyGen( A, ka ) @ #i) ∧
+  (K( sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka) ) @ #j)
+ ∧
+  (∀ #t.
+    (TokenIssued( A,
+                  <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                   sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                  aud, U, cfg, jkt
+     ) @ #t)
+   ⇒
+    ¬(#t < #j)) ∧
+  (∀ #r. (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #j))"
+*/
+by sorry
+
+lemma helper_proof_origin [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ I U bsk aud n #i #g.
+    ((ProofAccepted( I, pk(bsk), aud, n ) @ #i) ∧
+     (BindingKeyIs( U, bsk ) @ #g)) ⇒
+    ((∃ cfg #r.
+       (WalletRequests( U, aud, cfg, pk(bsk), n ) @ #r) ∧ (#r < #i)) ∨
+     (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U bsk aud n #i #g.
+  (ProofAccepted( I, pk(bsk), aud, n ) @ #i) ∧
+  (BindingKeyIs( U, bsk ) @ #g)
+ ∧
+  (∀ cfg #r.
+    (WalletRequests( U, aud, cfg, pk(bsk), n ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma helper_conn_leak [reuse, heuristic={multi_conn}]:
+  all-traces
+  "∀ c S #i #j.
+    ((Conn( c, S ) @ #i) ∧ (K( c ) @ #j)) ⇒
+    ((∃ #r. (CompromiseAS( S ) @ #r) ∧ (#r < #j)) ∨
+     (∃ #r. (CompromiseIssuer( S ) @ #r) ∧ (#r < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ c S #i #j.
+  (Conn( c, S ) @ #i) ∧ (K( c ) @ #j)
+ ∧
+  (∀ #r. (CompromiseAS( S ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (∀ #r. (CompromiseIssuer( S ) @ #r) ⇒ ¬(#r < #j))"
+*/
+by sorry
+
+lemma helper_pwd_leak [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ U A p #i #j.
+    ((PwdIs( U, A, p ) @ #i) ∧ (K( p ) @ #j)) ⇒
+    (((∃ #r. (RevealPwd( U, A ) @ #r) ∧ (#r < #j)) ∨ (U = 'ADV')) ∨
+     (∃ #r. (CompromiseAS( A ) @ #r) ∧ (#r < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U A p #i #j.
+  (PwdIs( U, A, p ) @ #i) ∧ (K( p ) @ #j)
+ ∧
+  (∀ #r. (RevealPwd( U, A ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (¬(U = 'ADV')) ∧
+  (∀ #r. (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #j))"
+*/
+by sorry
+
+lemma helper_txc_leak [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ U t I #i #j.
+    ((TxCodeSent( U, t, I ) @ #i) ∧ (K( t ) @ #j)) ⇒
+    (((∃ #r. (SMSRead( U, I ) @ #r) ∧ (#r < #j)) ∨ (U = 'ADV')) ∨
+     (∃ I2 A pac #w #r.
+       (((WalletPacTokenReq( U, I2, A, pac ) @ #w) ∧ (CompromiseAS( A ) @ #r)) ∧
+        (#r < #j)) ∧
+       (#w < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U t I #i #j.
+  (TxCodeSent( U, t, I ) @ #i) ∧ (K( t ) @ #j)
+ ∧
+  (∀ #r. (SMSRead( U, I ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (¬(U = 'ADV')) ∧
+  (∀ I2 A pac #w #r.
+    (WalletPacTokenReq( U, I2, A, pac ) @ #w) ∧ (CompromiseAS( A ) @ #r)
+   ⇒
+    ((¬(#r < #j)) ∨ (¬(#w < #j))))"
+*/
+by sorry
+
+lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ A ka aud U cfg jkt jti #i #j.
+    ((ASKeyGen( A, ka ) @ #i) ∧
+     (K( sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka) ) @ #j)) ⇒
+    (((∃ #r. (CompromiseAS( A ) @ #r) ∧ (#r < #j)) ∨
+      (∃ #t.
+        (TokenIssuedOn( A,
+                        <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                         sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                        'a'
+         ) @ #t) ∧
+        (#t < #j))) ∨
+     (∃ U2 I2 #t #w #r.
+       (((((TokenIssuedOn( A,
+                           <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                            sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                           'h'
+            ) @ #t) ∧
+           (WalletSendsToken( U2, I2,
+                              <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                               sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>
+            ) @ #w)) ∧
+          (CompromiseIssuer( I2 ) @ #r)) ∧
+         (#r < #j)) ∧
+        (#t < #w)) ∧
+       (#w < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A ka aud U cfg jkt jti #i #j.
+  (ASKeyGen( A, ka ) @ #i) ∧
+  (K( sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka) ) @ #j)
+ ∧
+  (∀ #r. (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (∀ #t.
+    (TokenIssuedOn( A,
+                    <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                     sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                    'a'
+     ) @ #t)
+   ⇒
+    ¬(#t < #j)) ∧
+  (∀ U2 I2 #t #w #r.
+    (TokenIssuedOn( A,
+                    <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                     sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>,
+                    'h'
+     ) @ #t) ∧
+    (WalletSendsToken( U2, I2,
+                       <<'access_token', A, aud, U, cfg, jkt, jti>, 
+                        sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)>
+     ) @ #w) ∧
+    (CompromiseIssuer( I2 ) @ #r)
+   ⇒
+    ((¬(#r < #j)) ∨ (¬(#t < #w)) ∨ (¬(#w < #j))))"
+*/
+by sorry
+
+lemma helper_bsk_unique [reuse]:
+  all-traces
+  "∀ U1 U2 I1 I2 c1 c2 bsk n1 n2 #i #j.
+    ((WalletRequests( U1, I1, c1, pk(bsk), n1 ) @ #i) ∧
+     (WalletRequests( U2, I2, c2, pk(bsk), n2 ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U1 U2 I1 I2 c1 c2 bsk n1 n2 #i #j.
+  (WalletRequests( U1, I1, c1, pk(bsk), n1 ) @ #i) ∧
+  (WalletRequests( U2, I2, c2, pk(bsk), n2 ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+by sorry
+
+lemma helper_proof_leak [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ U I bsk n #g #j.
+    ((BindingKeyIs( U, bsk ) @ #g) ∧
+     (K( sign(<'openid4vci_proof', pk(bsk), I, n>, bsk) ) @ #j)) ⇒
+    ((∃ #c. (CompromiseWallet( U ) @ #c) ∧ (#c < #j)) ∨
+     (∃ #c. (CompromiseIssuer( I ) @ #c) ∧ (#c < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U I bsk n #g #j.
+  (BindingKeyIs( U, bsk ) @ #g) ∧
+  (K( sign(<'openid4vci_proof', pk(bsk), I, n>, bsk) ) @ #j)
+ ∧
+  (∀ #c. (CompromiseWallet( U ) @ #c) ⇒ ¬(#c < #j)) ∧
+  (∀ #c. (CompromiseIssuer( I ) @ #c) ⇒ ¬(#c < #j))"
+*/
+by sorry
+
+lemma helper_dpop_cred_origin [reuse, heuristic={multi_origin}]:
+  all-traces
+  "∀ U dsk I ath #g #j.
+    ((DpopKeyGen( U, dsk ) @ #g) ∧
+     (K( sign(<'dpop', pk(dsk), I, 'credential', ath>, dsk) ) @ #j)) ⇒
+    ((∃ #c. (CompromiseWallet( U ) @ #c) ∧ (#c < #j)) ∨
+     (∃ #c. (CompromiseIssuer( I ) @ #c) ∧ (#c < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U dsk I ath #g #j.
+  (DpopKeyGen( U, dsk ) @ #g) ∧
+  (K( sign(<'dpop', pk(dsk), I, 'credential', ath>, dsk) ) @ #j)
+ ∧
+  (∀ #c. (CompromiseWallet( U ) @ #c) ⇒ ¬(#c < #j)) ∧
+  (∀ #c. (CompromiseIssuer( I ) @ #c) ⇒ ¬(#c < #j))"
+*/
+by sorry
+
+lemma helper_issue_uses_wallet_conn [reuse, heuristic={multi_uniq}]:
+  all-traces
+  "∀ I U V cfg bsk c cid #i #g.
+    ((((IssuerIssues( I, U, cfg, pk(bsk), c ) @ #i) ∧
+       (CredIssuedOn( cid ) @ #i)) ∧
+      (CredProofAud( I ) @ #i)) ∧
+     (BindingKeyIs( V, bsk ) @ #g)) ⇒
+    (((∃ #w. (WalletCredConn( V, I, pk(bsk), cid ) @ #w) ∧ (#w < #i)) ∨
+      (∃ #r. (CompromiseWallet( V ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U V cfg bsk c cid #i #g.
+  (IssuerIssues( I, U, cfg, pk(bsk), c ) @ #i) ∧
+  (CredIssuedOn( cid ) @ #i) ∧
+  (CredProofAud( I ) @ #i) ∧
+  (BindingKeyIs( V, bsk ) @ #g)
+ ∧
+  (∀ #w. (WalletCredConn( V, I, pk(bsk), cid ) @ #w) ⇒ ¬(#w < #i)) ∧
+  (∀ #r. (CompromiseWallet( V ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma helper_cred_origin [reuse, use_induction, heuristic={multi_cred}]:
+  all-traces
+  "∀ I li cfg subj bpk #i #j.
+    ((IssuerKeyGen( I, li ) @ #i) ∧
+     (K( sign(<'credential', I, cfg, subj, bpk>, li) ) @ #j)) ⇒
+    ((∃ cred #t.
+       (IssuerIssues( I, subj, cfg, bpk, cred ) @ #t) ∧ (#t < #j)) ∨
+     (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I li cfg subj bpk #i #j.
+  (IssuerKeyGen( I, li ) @ #i) ∧
+  (K( sign(<'credential', I, cfg, subj, bpk>, li) ) @ #j)
+ ∧
+  (∀ cred #t.
+    (IssuerIssues( I, subj, cfg, bpk, cred ) @ #t) ⇒ ¬(#t < #j)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #j))"
+*/
+by sorry
+
+lemma helper_wallet_receives_origin [reuse, heuristic={multi_cred}]:
+  all-traces
+  "∀ U V I cfg bpk cred #w.
+    (WalletReceives( U, V, I, cfg, bpk, cred ) @ #w) ⇒
+    ((∃ #g #i.
+       (((BindingKeyGen( U, bpk ) @ #g) ∧ (#g < #w)) ∧
+        (IssuerIssues( I, V, cfg, bpk, cred ) @ #i)) ∧
+       (#i < #w)) ∨
+     (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #w)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U V I cfg bpk cred #w.
+  (WalletReceives( U, V, I, cfg, bpk, cred ) @ #w)
+ ∧
+  (∀ #g #i.
+    (BindingKeyGen( U, bpk ) @ #g) ∧
+    (IssuerIssues( I, V, cfg, bpk, cred ) @ #i)
+   ⇒
+    ((¬(#g < #w)) ∨ (¬(#i < #w)))) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #w))"
+*/
+by sorry
+
+lemma holder_binding [heuristic={multi_main}]:
+  all-traces
+  "∀ I U cfg bpk cred #i #w.
+    (((IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧
+      (WalletCreated( U ) @ #w)) ∧
+     (¬(U = 'ADV'))) ⇒
+    ((((((∃ #g. (BindingKeyGen( U, bpk ) @ #g) ∧ (#g < #i)) ∨
+         (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i))) ∨
+        (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i))) ∨
+       (∃ A #s #r.
+         ((Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r)) ∧ (#r < #i))) ∨
+      (∃ A #s #r.
+        ((Protects( A, I ) @ #s) ∧ (RevealPwd( U, A ) @ #r)) ∧ (#r < #i))) ∨
+     (∃ #r. (SMSRead( U, I ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U cfg bpk cred #i #w.
+  (IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧ (WalletCreated( U ) @ #w)
+ ∧
+  (¬(U = 'ADV')) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ¬(#g < #i)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (RevealPwd( U, A ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (SMSRead( U, I ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma holder_binding_cross [heuristic={multi_main}]:
+  all-traces
+  "∀ I U cfg bpk cred #i #w.
+    (((IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧
+      (WalletCreated( U ) @ #w)) ∧
+     (¬(U = 'ADV'))) ⇒
+    ((((((∃ #g. (BindingKeyGen( U, bpk ) @ #g) ∧ (#g < #i)) ∨
+         (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i))) ∨
+        (∃ I2 #r. (CompromiseIssuer( I2 ) @ #r) ∧ (#r < #i))) ∨
+       (∃ A2 #r. (CompromiseAS( A2 ) @ #r) ∧ (#r < #i))) ∨
+      (∃ A #s #r.
+        ((Protects( A, I ) @ #s) ∧ (RevealPwd( U, A ) @ #r)) ∧ (#r < #i))) ∨
+     (∃ I2 #r. (SMSRead( U, I2 ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U cfg bpk cred #i #w.
+  (IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧ (WalletCreated( U ) @ #w)
+ ∧
+  (¬(U = 'ADV')) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ¬(#g < #i)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ I2 #r. (CompromiseIssuer( I2 ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A2 #r. (CompromiseAS( A2 ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (RevealPwd( U, A ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ I2 #r. (SMSRead( U, I2 ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma proof_subject [heuristic={multi_proof}]:
+  all-traces
+  "∀ I U V cfg bpk cred #i #g.
+    ((IssuerIssues( I, V, cfg, bpk, cred ) @ #i) ∧
+     (BindingKeyGen( U, bpk ) @ #g)) ⇒
+    (((((U = V) ∨ (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i))) ∨
+       (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i))) ∨
+      (∃ A #s #r.
+        ((Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r)) ∧ (#r < #i))) ∨
+     (∃ J #r. (SMSInject( U, J ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U V cfg bpk cred #i #g.
+  (IssuerIssues( I, V, cfg, bpk, cred ) @ #i) ∧
+  (BindingKeyGen( U, bpk ) @ #g)
+ ∧
+  (¬(U = V)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ J #r. (SMSInject( U, J ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma auth_issuance [heuristic={multi_main}]:
+  all-traces
+  "∀ I U cfg bpk cred #i.
+    (IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ⇒
+    ((((∃ A #a #s.
+         ((UserAuthorized( U, A, cfg, I ) @ #a) ∧ (Protects( A, I ) @ #s)) ∧
+         (#a < #i)) ∨
+       (∃ A #a. (IssuerPreAuthorizes( I, U, cfg, A ) @ #a) ∧ (#a < #i))) ∨
+      (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i))) ∨
+     (∃ A #s #r.
+       ((Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r)) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U cfg bpk cred #i.
+  (IssuerIssues( I, U, cfg, bpk, cred ) @ #i)
+ ∧
+  (∀ A #a #s.
+    (UserAuthorized( U, A, cfg, I ) @ #a) ∧ (Protects( A, I ) @ #s)
+   ⇒
+    ¬(#a < #i)) ∧
+  (∀ A #a. (IssuerPreAuthorizes( I, U, cfg, A ) @ #a) ⇒ ¬(#a < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma token_for_issuer [heuristic={multi_main}]:
+  all-traces
+  "∀ I A aud U cfg #i.
+    (TokenAccepted( I, A, aud, U, cfg ) @ #i) ⇒
+    ((((∃ #a.
+         ((UserAuthorized( U, A, cfg, I ) @ #a) ∧ (#a < #i)) ∧ (aud = I)) ∨
+       (∃ #p.
+         ((IssuerPreAuthorizes( I, U, cfg, A ) @ #p) ∧ (#p < #i)) ∧ (aud = I))) ∨
+      (∃ #r. (CompromiseAS( A ) @ #r) ∧ (#r < #i))) ∨
+     (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I A aud U cfg #i.
+  (TokenAccepted( I, A, aud, U, cfg ) @ #i)
+ ∧
+  (∀ #a. (UserAuthorized( U, A, cfg, I ) @ #a) ∧ (aud = I) ⇒ ¬(#a < #i)) ∧
+  (∀ #p.
+    (IssuerPreAuthorizes( I, U, cfg, A ) @ #p) ∧ (aud = I) ⇒ ¬(#p < #i)) ∧
+  (∀ #r. (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma proof_for_issuer [heuristic={multi_proof}]:
+  all-traces
+  "∀ I U bpk aud n #i #g.
+    ((ProofAccepted( I, bpk, aud, n ) @ #i) ∧
+     (BindingKeyGen( U, bpk ) @ #g)) ⇒
+    ((∃ cfg #r. (WalletRequests( U, I, cfg, bpk, n ) @ #r) ∧ (#r < #i)) ∨
+     (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U bpk aud n #i #g.
+  (ProofAccepted( I, bpk, aud, n ) @ #i) ∧ (BindingKeyGen( U, bpk ) @ #g)
+ ∧
+  (∀ cfg #r. (WalletRequests( U, I, cfg, bpk, n ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma wallet_receives_own [heuristic={multi_proof}]:
+  all-traces
+  "∀ U V I cfg bpk cred #w.
+    (WalletReceives( U, V, I, cfg, bpk, cred ) @ #w) ⇒
+    (((((U = V) ∨ (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #w))) ∨
+       (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #w))) ∨
+      (∃ A #s #r.
+        ((Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r)) ∧ (#r < #w))) ∨
+     (∃ J #r. (SMSInject( U, J ) @ #r) ∧ (#r < #w)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U V I cfg bpk cred #w.
+  (WalletReceives( U, V, I, cfg, bpk, cred ) @ #w)
+ ∧
+  (¬(U = V)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #w)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #w)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #w)) ∧
+  (∀ J #r. (SMSInject( U, J ) @ #r) ⇒ ¬(#r < #w))"
+*/
+by sorry
+
+lemma issuance_agreement [heuristic={multi_proof}]:
+  all-traces
+  "∀ I U cfg bpk cred #i #g.
+    ((IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧
+     (BindingKeyGen( U, bpk ) @ #g)) ⇒
+    ((((∃ n #r. (WalletRequests( U, I, cfg, bpk, n ) @ #r) ∧ (#r < #i)) ∨
+       (∃ #r. (CompromiseWallet( U ) @ #r) ∧ (#r < #i))) ∨
+      (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ (#r < #i))) ∨
+     (∃ A #s #r.
+       ((Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r)) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I U cfg bpk cred #i #g.
+  (IssuerIssues( I, U, cfg, bpk, cred ) @ #i) ∧
+  (BindingKeyGen( U, bpk ) @ #g)
+ ∧
+  (∀ n #r. (WalletRequests( U, I, cfg, bpk, n ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseWallet( U ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ A #s #r.
+    (Protects( A, I ) @ #s) ∧ (CompromiseAS( A ) @ #r) ⇒ ¬(#r < #i))"
+*/
+by sorry
+
+lemma one_issuance_per_key [heuristic={multi_uniq}]:
+  all-traces
+  "∀ I I2 U U2 V cfg cfg2 bpk c1 c2 #i #j #g.
+    (((IssuerIssues( I, U, cfg, bpk, c1 ) @ #i) ∧
+      (IssuerIssues( I2, U2, cfg2, bpk, c2 ) @ #j)) ∧
+     (BindingKeyGen( V, bpk ) @ #g)) ⇒
+    ((((#i = #j) ∨
+       (∃ #r. (CompromiseWallet( V ) @ #r) ∧ ((#r < #i) ∨ (#r < #j)))) ∨
+      (∃ #r. (CompromiseIssuer( I ) @ #r) ∧ ((#r < #i) ∨ (#r < #j)))) ∨
+     (∃ #r. (CompromiseIssuer( I2 ) @ #r) ∧ ((#r < #i) ∨ (#r < #j))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I I2 U U2 V cfg cfg2 bpk c1 c2 #i #j #g.
+  (IssuerIssues( I, U, cfg, bpk, c1 ) @ #i) ∧
+  (IssuerIssues( I2, U2, cfg2, bpk, c2 ) @ #j) ∧
+  (BindingKeyGen( V, bpk ) @ #g)
+ ∧
+  (¬(#i = #j)) ∧
+  (∀ #r. (CompromiseWallet( V ) @ #r) ⇒ (¬(#r < #i)) ∧ (¬(#r < #j))) ∧
+  (∀ #r. (CompromiseIssuer( I ) @ #r) ⇒ (¬(#r < #i)) ∧ (¬(#r < #j))) ∧
+  (∀ #r. (CompromiseIssuer( I2 ) @ #r) ⇒ (¬(#r < #i)) ∧ (¬(#r < #j)))"
+*/
+by sorry
+
+lemma witness_tenant_mint [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I1 I2 A cfg pac tok bpk cred #i #c #t #w #d.
+    (((((((((((((((((((((WalletCreated( U ) @ #w) ∧
+                        (CompromiseIssuer( I2 ) @ #c)) ∧
+                       (TenantAsserts( I2, A, U, cfg ) @ #t)) ∧
+                      (PacRedeemed( A, pac ) @ #d)) ∧
+                     (TokenIssuedOn( A, tok, 'a' ) @ #d)) ∧
+                    (TokenAccepted( I1, A, I2, U, cfg ) @ #i)) ∧
+                   (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)) ∧
+                  (¬(I1 = I2))) ∧
+                 (#t < #d)) ∧
+                (#d < #i)) ∧
+               (¬(∃ V J B c.1 #y. WalletStart( V, J, B, c.1 ) @ #y))) ∧
+              (¬(∃ J V c.1 B #y. IssuerPreAuthorizes( J, V, c.1, B ) @ #y))) ∧
+             (∀ J B V c.1 #y. (TenantAsserts( J, B, V, c.1 ) @ #y) ⇒ (#y = #t))) ∧
+            (∀ B tk J V c.1 k #y.
+              (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ (#y = #d))) ∧
+           (∀ J V c.1 k cr #y.
+             (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ (#y = #i))) ∧
+          (¬(∃ #g. BindingKeyGen( U, bpk ) @ #g))) ∧
+         (¬(∃ V #x. CompromiseWallet( V ) @ #x))) ∧
+        (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ (I = I2))) ∧
+       (¬(∃ A2 #x. CompromiseAS( A2 ) @ #x))) ∧
+      (¬(∃ V A2 #x. RevealPwd( V, A2 ) @ #x))) ∧
+     (¬(∃ V J #x. SMSRead( V, J ) @ #x))) ∧
+    (¬(∃ V J #x. SMSInject( V, J ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I1 I2 A cfg pac tok bpk cred #i #c #t #w #d.
+  (WalletCreated( U ) @ #w) ∧
+  (CompromiseIssuer( I2 ) @ #c) ∧
+  (TenantAsserts( I2, A, U, cfg ) @ #t) ∧
+  (PacRedeemed( A, pac ) @ #d) ∧
+  (TokenIssuedOn( A, tok, 'a' ) @ #d) ∧
+  (TokenAccepted( I1, A, I2, U, cfg ) @ #i) ∧
+  (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)
+ ∧
+  (¬(I1 = I2)) ∧
+  (#t < #d) ∧
+  (#d < #i) ∧
+  (∀ V J B c.1 #y. (WalletStart( V, J, B, c.1 ) @ #y) ⇒ ⊥) ∧
+  (∀ J V c.1 B #y. (IssuerPreAuthorizes( J, V, c.1, B ) @ #y) ⇒ ⊥) ∧
+  (∀ J B V c.1 #y. (TenantAsserts( J, B, V, c.1 ) @ #y) ⇒ #y = #t) ∧
+  (∀ B tk J V c.1 k #y.
+    (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ #y = #d) ∧
+  (∀ J V c.1 k cr #y. (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ #y = #i) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ⊥) ∧
+  (∀ V #x. (CompromiseWallet( V ) @ #x) ⇒ ⊥) ∧
+  (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ I = I2) ∧
+  (∀ A2 #x. (CompromiseAS( A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V A2 #x. (RevealPwd( V, A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSRead( V, J ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSInject( V, J ) @ #x) ⇒ ⊥)"
+*/
+by sorry
+
+lemma witness_cross_tenant_self_pac [heuristic={multi_witness}]:
+  exists-trace
+  "∃ I1 I2 A cfg pac tok jk bpk cred #p #t #i.
+    ((((((((((((((IssuerPreAuthorizes( I2, 'ADV', cfg, A ) @ #p) ∧
+                 (PacCreated( pac, I2, 'ADV' ) @ #p)) ∧
+                (PacRedeemed( A, pac ) @ #t)) ∧
+               (TokenIssued( A, tok, I2, 'ADV', cfg, jk ) @ #t)) ∧
+              (TokenIssuedOn( A, tok, 'a' ) @ #t)) ∧
+             (TokenAccepted( I1, A, I2, 'ADV', cfg ) @ #i)) ∧
+            (IssuerIssues( I1, 'ADV', cfg, bpk, cred ) @ #i)) ∧
+           (¬(I1 = I2))) ∧
+          (#p < #t)) ∧
+         (#t < #i)) ∧
+        (¬(∃ #r. AdvCap( ) @ #r))) ∧
+       (¬(∃ V J B c #y. WalletStart( V, J, B, c ) @ #y))) ∧
+      (∀ J V c B #y. (IssuerPreAuthorizes( J, V, c, B ) @ #y) ⇒ (#y = #p))) ∧
+     (∀ B tk J V c k #y.
+       (TokenIssued( B, tk, J, V, c, k ) @ #y) ⇒ (#y = #t))) ∧
+    (∀ J V c k cr #y. (IssuerIssues( J, V, c, k, cr ) @ #y) ⇒ (#y = #i))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I1 I2 A cfg pac tok jk bpk cred #p #t #i.
+  (IssuerPreAuthorizes( I2, 'ADV', cfg, A ) @ #p) ∧
+  (PacCreated( pac, I2, 'ADV' ) @ #p) ∧
+  (PacRedeemed( A, pac ) @ #t) ∧
+  (TokenIssued( A, tok, I2, 'ADV', cfg, jk ) @ #t) ∧
+  (TokenIssuedOn( A, tok, 'a' ) @ #t) ∧
+  (TokenAccepted( I1, A, I2, 'ADV', cfg ) @ #i) ∧
+  (IssuerIssues( I1, 'ADV', cfg, bpk, cred ) @ #i)
+ ∧
+  (¬(I1 = I2)) ∧
+  (#p < #t) ∧
+  (#t < #i) ∧
+  (∀ #r. (AdvCap( ) @ #r) ⇒ ⊥) ∧
+  (∀ V J B c #y. (WalletStart( V, J, B, c ) @ #y) ⇒ ⊥) ∧
+  (∀ J V c B #y. (IssuerPreAuthorizes( J, V, c, B ) @ #y) ⇒ #y = #p) ∧
+  (∀ B tk J V c k #y. (TokenIssued( B, tk, J, V, c, k ) @ #y) ⇒ #y = #t) ∧
+  (∀ J V c k cr #y. (IssuerIssues( J, V, c, k, cr ) @ #y) ⇒ #y = #i)"
+*/
+by sorry
+
+lemma witness_offer_substitution [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I1 I2 A1 A2 cfg cfg2 pac txc tok bpk cred #p #s #r #d #i #wc.
+    ((((((((((((((((((((((((((((((WalletCreated( U ) @ #wc) ∧
+                                 (IssuerPreAuthorizes( I1, U, cfg, A1 ) @ #p)) ∧
+                                (PacCreated( pac, I1, U ) @ #p)) ∧
+                               (TxCodeSent( U, txc, I1 ) @ #p)) ∧
+                              (WalletStart( U, I2, A2, cfg2 ) @ #s)) ∧
+                             (WalletPacTokenReq( U, I2, A2, pac ) @ #s)) ∧
+                            (TxCodeEntered( U, txc ) @ #s)) ∧
+                           (AdvReadsToken( A2 ) @ #r)) ∧
+                          (PacRedeemed( A1, pac ) @ #d)) ∧
+                         (TokenIssuedOn( A1, tok, 'a' ) @ #d)) ∧
+                        (TokenAccepted( I1, A1, I1, U, cfg ) @ #i)) ∧
+                       (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)) ∧
+                      (¬(I1 = I2))) ∧
+                     (¬(A1 = A2))) ∧
+                    (¬(∃ A #s2 #r2.
+                        (Protects( A, I1 ) @ #s2) ∧ (CompromiseAS( A ) @ #r2)))) ∧
+                   (#p < #s)) ∧
+                  (#s < #r)) ∧
+                 (#r < #d)) ∧
+                (#d < #i)) ∧
+               (∀ J V c B #y. (IssuerPreAuthorizes( J, V, c, B ) @ #y) ⇒ (#y = #p))) ∧
+              (∀ V J B c #y. (WalletStart( V, J, B, c ) @ #y) ⇒ (#y = #s))) ∧
+             (∀ B tk J V c k #y.
+               (TokenIssued( B, tk, J, V, c, k ) @ #y) ⇒ (#y = #d))) ∧
+            (∀ J V c k cr #y. (IssuerIssues( J, V, c, k, cr ) @ #y) ⇒ (#y = #i))) ∧
+           (¬(∃ V J c k n #y. WalletRequests( V, J, c, k, n ) @ #y))) ∧
+          (¬(∃ #g. BindingKeyGen( U, bpk ) @ #g))) ∧
+         (¬(∃ V #x. CompromiseWallet( V ) @ #x))) ∧
+        (¬(∃ I #x. CompromiseIssuer( I ) @ #x))) ∧
+       (∀ A #x. (CompromiseAS( A ) @ #x) ⇒ (A = A2))) ∧
+      (¬(∃ V A #x. RevealPwd( V, A ) @ #x))) ∧
+     (¬(∃ V J #x. SMSRead( V, J ) @ #x))) ∧
+    (¬(∃ V J #x. SMSInject( V, J ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I1 I2 A1 A2 cfg cfg2 pac txc tok bpk cred #p #s #r #d #i #wc.
+  (WalletCreated( U ) @ #wc) ∧
+  (IssuerPreAuthorizes( I1, U, cfg, A1 ) @ #p) ∧
+  (PacCreated( pac, I1, U ) @ #p) ∧
+  (TxCodeSent( U, txc, I1 ) @ #p) ∧
+  (WalletStart( U, I2, A2, cfg2 ) @ #s) ∧
+  (WalletPacTokenReq( U, I2, A2, pac ) @ #s) ∧
+  (TxCodeEntered( U, txc ) @ #s) ∧
+  (AdvReadsToken( A2 ) @ #r) ∧
+  (PacRedeemed( A1, pac ) @ #d) ∧
+  (TokenIssuedOn( A1, tok, 'a' ) @ #d) ∧
+  (TokenAccepted( I1, A1, I1, U, cfg ) @ #i) ∧
+  (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)
+ ∧
+  (¬(I1 = I2)) ∧
+  (¬(A1 = A2)) ∧
+  (∀ A #s2 #r2.
+    (Protects( A, I1 ) @ #s2) ∧ (CompromiseAS( A ) @ #r2) ⇒ ⊥) ∧
+  (#p < #s) ∧
+  (#s < #r) ∧
+  (#r < #d) ∧
+  (#d < #i) ∧
+  (∀ J V c B #y. (IssuerPreAuthorizes( J, V, c, B ) @ #y) ⇒ #y = #p) ∧
+  (∀ V J B c #y. (WalletStart( V, J, B, c ) @ #y) ⇒ #y = #s) ∧
+  (∀ B tk J V c k #y. (TokenIssued( B, tk, J, V, c, k ) @ #y) ⇒ #y = #d) ∧
+  (∀ J V c k cr #y. (IssuerIssues( J, V, c, k, cr ) @ #y) ⇒ #y = #i) ∧
+  (∀ V J c k n #y. (WalletRequests( V, J, c, k, n ) @ #y) ⇒ ⊥) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ⊥) ∧
+  (∀ V #x. (CompromiseWallet( V ) @ #x) ⇒ ⊥) ∧
+  (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ ⊥) ∧
+  (∀ A #x. (CompromiseAS( A ) @ #x) ⇒ A = A2) ∧
+  (∀ V A #x. (RevealPwd( V, A ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSRead( V, J ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSInject( V, J ) @ #x) ⇒ ⊥)"
+*/
+by sorry
+
+lemma witness_offer_cotenant [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I1 I2 A cfg cfg2 pac txc tok jkt bpk cred #p #s #t #w #r #i #c #wc.
+    ((((((((((((((((((((((((((((((((WalletCreated( U ) @ #wc) ∧
+                                   (IssuerPreAuthorizes( I1, U, cfg, A ) @ #p)) ∧
+                                  (PacCreated( pac, I1, U ) @ #p)) ∧
+                                 (TxCodeSent( U, txc, I1 ) @ #p)) ∧
+                                (WalletStart( U, I2, A, cfg2 ) @ #s)) ∧
+                               (WalletPacTokenReq( U, I2, A, pac ) @ #s)) ∧
+                              (TxCodeEntered( U, txc ) @ #s)) ∧
+                             (PacRedeemed( A, pac ) @ #t)) ∧
+                            (TokenIssued( A, tok, I1, U, cfg, jkt ) @ #t)) ∧
+                           (TokenIssuedOn( A, tok, 'h' ) @ #t)) ∧
+                          (WalletSendsToken( U, I2, tok ) @ #w)) ∧
+                         (AdvReadsCredReq( I2 ) @ #r)) ∧
+                        (TokenAccepted( I1, A, I1, U, cfg ) @ #i)) ∧
+                       (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)) ∧
+                      (CompromiseIssuer( I2 ) @ #c)) ∧
+                     (¬(I1 = I2))) ∧
+                    (#p < #s)) ∧
+                   (#s < #t)) ∧
+                  (#t < #w)) ∧
+                 (#w < #r)) ∧
+                (#r < #i)) ∧
+               (∀ J V c.1 B #y.
+                 (IssuerPreAuthorizes( J, V, c.1, B ) @ #y) ⇒ (#y = #p))) ∧
+              (∀ V J B c.1 #y. (WalletStart( V, J, B, c.1 ) @ #y) ⇒ (#y = #s))) ∧
+             (∀ B tk J V c.1 k #y.
+               (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ (#y = #t))) ∧
+            (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ (#y = #w))) ∧
+           (∀ J V c.1 k cr #y.
+             (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ (#y = #i))) ∧
+          (¬(∃ #g. BindingKeyGen( U, bpk ) @ #g))) ∧
+         (¬(∃ V #x. CompromiseWallet( V ) @ #x))) ∧
+        (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ (I = I2))) ∧
+       (¬(∃ A2 #x. CompromiseAS( A2 ) @ #x))) ∧
+      (¬(∃ V A2 #x. RevealPwd( V, A2 ) @ #x))) ∧
+     (¬(∃ V J #x. SMSRead( V, J ) @ #x))) ∧
+    (¬(∃ V J #x. SMSInject( V, J ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I1 I2 A cfg cfg2 pac txc tok jkt bpk cred #p #s #t #w #r #i #c #wc.
+  (WalletCreated( U ) @ #wc) ∧
+  (IssuerPreAuthorizes( I1, U, cfg, A ) @ #p) ∧
+  (PacCreated( pac, I1, U ) @ #p) ∧
+  (TxCodeSent( U, txc, I1 ) @ #p) ∧
+  (WalletStart( U, I2, A, cfg2 ) @ #s) ∧
+  (WalletPacTokenReq( U, I2, A, pac ) @ #s) ∧
+  (TxCodeEntered( U, txc ) @ #s) ∧
+  (PacRedeemed( A, pac ) @ #t) ∧
+  (TokenIssued( A, tok, I1, U, cfg, jkt ) @ #t) ∧
+  (TokenIssuedOn( A, tok, 'h' ) @ #t) ∧
+  (WalletSendsToken( U, I2, tok ) @ #w) ∧
+  (AdvReadsCredReq( I2 ) @ #r) ∧
+  (TokenAccepted( I1, A, I1, U, cfg ) @ #i) ∧
+  (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i) ∧
+  (CompromiseIssuer( I2 ) @ #c)
+ ∧
+  (¬(I1 = I2)) ∧
+  (#p < #s) ∧
+  (#s < #t) ∧
+  (#t < #w) ∧
+  (#w < #r) ∧
+  (#r < #i) ∧
+  (∀ J V c.1 B #y. (IssuerPreAuthorizes( J, V, c.1, B ) @ #y) ⇒ #y = #p) ∧
+  (∀ V J B c.1 #y. (WalletStart( V, J, B, c.1 ) @ #y) ⇒ #y = #s) ∧
+  (∀ B tk J V c.1 k #y.
+    (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ #y = #t) ∧
+  (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ #y = #w) ∧
+  (∀ J V c.1 k cr #y. (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ #y = #i) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ⊥) ∧
+  (∀ V #x. (CompromiseWallet( V ) @ #x) ⇒ ⊥) ∧
+  (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ I = I2) ∧
+  (∀ A2 #x. (CompromiseAS( A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V A2 #x. (RevealPwd( V, A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSRead( V, J ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSInject( V, J ) @ #x) ⇒ ⊥)"
+*/
+by sorry
+
+lemma witness_proof_replay [heuristic={multi_witness}]:
+  exists-trace
+  "∃ I1 I2 U A A1 cfg cfg2 n tokU jk tok jk2 bpk cred #s #tu #g #r #q #i
+     #c.
+    ((((((((((((((((((((((((((((((WalletStart( U, I2, A, cfg2 ) @ #s) ∧
+                                 (TokenIssued( A, tokU, I2, U, cfg2, jk ) @ #tu)) ∧
+                                (TokenIssuedOn( A, tokU, 'h' ) @ #tu)) ∧
+                               (WalletSendsToken( U, I2, tokU ) @ #g)) ∧
+                              (BindingKeyGen( U, bpk ) @ #g)) ∧
+                             (WalletRequests( U, I2, cfg2, bpk, n ) @ #g)) ∧
+                            (AdvReadsCredReq( I2 ) @ #r)) ∧
+                           (TokenIssued( A1, tok, I1, 'ADV', cfg, jk2 ) @ #q)) ∧
+                          (TokenIssuedOn( A1, tok, 'a' ) @ #q)) ∧
+                         (TokenAccepted( I1, A1, I1, 'ADV', cfg ) @ #i)) ∧
+                        (ProofAccepted( I1, bpk, I2, n ) @ #i)) ∧
+                       (IssuerIssues( I1, 'ADV', cfg, bpk, cred ) @ #i)) ∧
+                      (CompromiseIssuer( I2 ) @ #c)) ∧
+                     (¬(I1 = I2))) ∧
+                    (#s < #tu)) ∧
+                   (#tu < #g)) ∧
+                  (#g < #r)) ∧
+                 (#r < #i)) ∧
+                (#q < #i)) ∧
+               (∀ V J B c.1 #y. (WalletStart( V, J, B, c.1 ) @ #y) ⇒ (#y = #s))) ∧
+              (∀ J V c.1 B #y.
+                (IssuerPreAuthorizes( J, V, c.1, B ) @ #y) ⇒ ((V = U) ∨ (V = 'ADV')))) ∧
+             (∀ B tk J V c.1 k #y.
+               (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ ((#y = #tu) ∨ (#y = #q)))) ∧
+            (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ (#y = #g))) ∧
+           (∀ J V c.1 k cr #y.
+             (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ (#y = #i))) ∧
+          (¬(∃ c.1 #y. WalletRequests( U, I1, c.1, bpk, n ) @ #y))) ∧
+         (¬(∃ V #x. CompromiseWallet( V ) @ #x))) ∧
+        (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ (I = I2))) ∧
+       (¬(∃ A2 #x. CompromiseAS( A2 ) @ #x))) ∧
+      (¬(∃ V A2 #x. RevealPwd( V, A2 ) @ #x))) ∧
+     (¬(∃ V J #x. SMSRead( V, J ) @ #x))) ∧
+    (¬(∃ V J #x. SMSInject( V, J ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I1 I2 U A A1 cfg cfg2 n tokU jk tok jk2 bpk cred #s #tu #g #r #q #i
+   #c.
+  (WalletStart( U, I2, A, cfg2 ) @ #s) ∧
+  (TokenIssued( A, tokU, I2, U, cfg2, jk ) @ #tu) ∧
+  (TokenIssuedOn( A, tokU, 'h' ) @ #tu) ∧
+  (WalletSendsToken( U, I2, tokU ) @ #g) ∧
+  (BindingKeyGen( U, bpk ) @ #g) ∧
+  (WalletRequests( U, I2, cfg2, bpk, n ) @ #g) ∧
+  (AdvReadsCredReq( I2 ) @ #r) ∧
+  (TokenIssued( A1, tok, I1, 'ADV', cfg, jk2 ) @ #q) ∧
+  (TokenIssuedOn( A1, tok, 'a' ) @ #q) ∧
+  (TokenAccepted( I1, A1, I1, 'ADV', cfg ) @ #i) ∧
+  (ProofAccepted( I1, bpk, I2, n ) @ #i) ∧
+  (IssuerIssues( I1, 'ADV', cfg, bpk, cred ) @ #i) ∧
+  (CompromiseIssuer( I2 ) @ #c)
+ ∧
+  (¬(I1 = I2)) ∧
+  (#s < #tu) ∧
+  (#tu < #g) ∧
+  (#g < #r) ∧
+  (#r < #i) ∧
+  (#q < #i) ∧
+  (∀ V J B c.1 #y. (WalletStart( V, J, B, c.1 ) @ #y) ⇒ #y = #s) ∧
+  (∀ J V c.1 B #y.
+    (IssuerPreAuthorizes( J, V, c.1, B ) @ #y) ⇒ ((V = U) ∨ (V = 'ADV'))) ∧
+  (∀ B tk J V c.1 k #y.
+    (TokenIssued( B, tk, J, V, c.1, k ) @ #y) ⇒ ((#y = #tu) ∨ (#y = #q))) ∧
+  (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ #y = #g) ∧
+  (∀ J V c.1 k cr #y. (IssuerIssues( J, V, c.1, k, cr ) @ #y) ⇒ #y = #i) ∧
+  (∀ c.1 #y. (WalletRequests( U, I1, c.1, bpk, n ) @ #y) ⇒ ⊥) ∧
+  (∀ V #x. (CompromiseWallet( V ) @ #x) ⇒ ⊥) ∧
+  (∀ I #x. (CompromiseIssuer( I ) @ #x) ⇒ I = I2) ∧
+  (∀ A2 #x. (CompromiseAS( A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V A2 #x. (RevealPwd( V, A2 ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSRead( V, J ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSInject( V, J ) @ #x) ⇒ ⊥)"
+*/
+by sorry
+
+lemma witness_dishonest_meta_pac [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I1 I2 A1 cfg cfg2 pac txc tok jkt bpk cred #c #mf #p #s #t #w #r #i
+     #wc.
+    (((((((((((((((((((((((((((((((((((((WalletCreated( U ) @ #wc) ∧
+                                        (CompromiseIssuer( I2 ) @ #c)) ∧
+                                       (MetaForged( I2, A1 ) @ #mf)) ∧
+                                      (IssuerPreAuthorizes( I1, U, cfg, A1 ) @ #p)) ∧
+                                     (PacCreated( pac, I1, U ) @ #p)) ∧
+                                    (TxCodeSent( U, txc, I1 ) @ #p)) ∧
+                                   (WalletStart( U, I2, A1, cfg2 ) @ #s)) ∧
+                                  (WalletPacTokenReq( U, I2, A1, pac ) @ #s)) ∧
+                                 (TxCodeEntered( U, txc ) @ #s)) ∧
+                                (PacRedeemed( A1, pac ) @ #t)) ∧
+                               (TokenIssued( A1, tok, I1, U, cfg, jkt ) @ #t)) ∧
+                              (TokenIssuedOn( A1, tok, 'h' ) @ #t)) ∧
+                             (WalletSendsToken( U, I2, tok ) @ #w)) ∧
+                            (AdvReadsCredReq( I2 ) @ #r)) ∧
+                           (TokenAccepted( I1, A1, I1, U, cfg ) @ #i)) ∧
+                          (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)) ∧
+                         (¬(I1 = I2))) ∧
+                        (¬(∃ #ps. Protects( A1, I2 ) @ #ps))) ∧
+                       (#c < #mf)) ∧
+                      (#mf < #s)) ∧
+                     (#p < #s)) ∧
+                    (#s < #t)) ∧
+                   (#t < #w)) ∧
+                  (#w < #r)) ∧
+                 (#r < #i)) ∧
+                (∀ J B #y. (MetaForged( J, B ) @ #y) ⇒ (#y = #mf))) ∧
+               (∀ J V c2 B #y. (IssuerPreAuthorizes( J, V, c2, B ) @ #y) ⇒ (#y = #p))) ∧
+              (∀ V J B c2 #y. (WalletStart( V, J, B, c2 ) @ #y) ⇒ (#y = #s))) ∧
+             (∀ B tk J V c2 k #y.
+               (TokenIssued( B, tk, J, V, c2, k ) @ #y) ⇒ (#y = #t))) ∧
+            (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ (#y = #w))) ∧
+           (∀ J V c2 k cr #y. (IssuerIssues( J, V, c2, k, cr ) @ #y) ⇒ (#y = #i))) ∧
+          (¬(∃ #g. BindingKeyGen( U, bpk ) @ #g))) ∧
+         (¬(∃ V #x. CompromiseWallet( V ) @ #x))) ∧
+        (∀ J #x. (CompromiseIssuer( J ) @ #x) ⇒ (J = I2))) ∧
+       (¬(∃ B #x. CompromiseAS( B ) @ #x))) ∧
+      (¬(∃ V B #x. RevealPwd( V, B ) @ #x))) ∧
+     (¬(∃ V J #x. SMSRead( V, J ) @ #x))) ∧
+    (¬(∃ V J #x. SMSInject( V, J ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I1 I2 A1 cfg cfg2 pac txc tok jkt bpk cred #c #mf #p #s #t #w #r #i
+   #wc.
+  (WalletCreated( U ) @ #wc) ∧
+  (CompromiseIssuer( I2 ) @ #c) ∧
+  (MetaForged( I2, A1 ) @ #mf) ∧
+  (IssuerPreAuthorizes( I1, U, cfg, A1 ) @ #p) ∧
+  (PacCreated( pac, I1, U ) @ #p) ∧
+  (TxCodeSent( U, txc, I1 ) @ #p) ∧
+  (WalletStart( U, I2, A1, cfg2 ) @ #s) ∧
+  (WalletPacTokenReq( U, I2, A1, pac ) @ #s) ∧
+  (TxCodeEntered( U, txc ) @ #s) ∧
+  (PacRedeemed( A1, pac ) @ #t) ∧
+  (TokenIssued( A1, tok, I1, U, cfg, jkt ) @ #t) ∧
+  (TokenIssuedOn( A1, tok, 'h' ) @ #t) ∧
+  (WalletSendsToken( U, I2, tok ) @ #w) ∧
+  (AdvReadsCredReq( I2 ) @ #r) ∧
+  (TokenAccepted( I1, A1, I1, U, cfg ) @ #i) ∧
+  (IssuerIssues( I1, U, cfg, bpk, cred ) @ #i)
+ ∧
+  (¬(I1 = I2)) ∧
+  (∀ #ps. (Protects( A1, I2 ) @ #ps) ⇒ ⊥) ∧
+  (#c < #mf) ∧
+  (#mf < #s) ∧
+  (#p < #s) ∧
+  (#s < #t) ∧
+  (#t < #w) ∧
+  (#w < #r) ∧
+  (#r < #i) ∧
+  (∀ J B #y. (MetaForged( J, B ) @ #y) ⇒ #y = #mf) ∧
+  (∀ J V c2 B #y. (IssuerPreAuthorizes( J, V, c2, B ) @ #y) ⇒ #y = #p) ∧
+  (∀ V J B c2 #y. (WalletStart( V, J, B, c2 ) @ #y) ⇒ #y = #s) ∧
+  (∀ B tk J V c2 k #y.
+    (TokenIssued( B, tk, J, V, c2, k ) @ #y) ⇒ #y = #t) ∧
+  (∀ V J tk #y. (WalletSendsToken( V, J, tk ) @ #y) ⇒ #y = #w) ∧
+  (∀ J V c2 k cr #y. (IssuerIssues( J, V, c2, k, cr ) @ #y) ⇒ #y = #i) ∧
+  (∀ #g. (BindingKeyGen( U, bpk ) @ #g) ⇒ ⊥) ∧
+  (∀ V #x. (CompromiseWallet( V ) @ #x) ⇒ ⊥) ∧
+  (∀ J #x. (CompromiseIssuer( J ) @ #x) ⇒ J = I2) ∧
+  (∀ B #x. (CompromiseAS( B ) @ #x) ⇒ ⊥) ∧
+  (∀ V B #x. (RevealPwd( V, B ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSRead( V, J ) @ #x) ⇒ ⊥) ∧
+  (∀ V J #x. (SMSInject( V, J ) @ #x) ⇒ ⊥)"
+*/
+simplify
+solve( SMS( $U, ~txc, src, $Isms, $Asms ) ▶₄ #s )
+  case ISS_Portal
+  solve( PreAuthz( $A, ~pac, $U, $cfg, $Isms, txc.1 ) ▶₀ #t )
+    case ISS_Portal
+    solve( W_tok( $U, ~cid.3, ~cidn.1, $I, $A.1, $cfg.2, ~dsk.1 ) ▶₀ #w )
+      case W_Start_PAC_case_2
+      solve( ReqTLS( $A, <~c.1, 'h'>,
+                     <'token', 'pre-authorized_code', ~pac, ~txc, loc, 
+                      <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, 
+                       sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, x.3)>, 
+                      <<'wallet_att_pop', 'CLIENT_ID', $A>, 
+                       sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2)>, 
+                      <'dpop', dpk.1, $A, 'token', 'no_ath'>, dpsig.1>
+             ) ▶₁ #t )
+        case W_Start_PAC
+        solve( RespTLS( <~c.1, 'h'>,
+                        <'token_response', 
+                         <'access_token', $A, $Isms, $U, $cfg, h(pk(~dsk)), ~jti.1>, 
+                         sign(<'access_token', $A, $Isms, $U, $cfg, h(pk(~dsk)), ~jti.1>, ka.1)>
+               ) ▶₁ #w.1 )
+          case AS_Token_PAC
+          solve( RespTLS( <~cidn, 'h'>, <'nonce_response', cn.1> ) ▶₂ #w.1 )
+            case AdvISS_Nonce_Reply
+            solve( ReqTLS( $I, <~cid.1, 'h'>,
+                           <'credential_request', at, cfgreq, dp, proof>
+                   ) ▶₀ #r )
+              case W_CredReq
+              solve( ReqTLS( $Isms, cid,
+                             <'credential_request', 
+                              <<'access_token', $A, $Isms, $U, $cfg, jkt, jti>, 
+                               sign(<'access_token', $A, $Isms, $U, $cfg, jkt, jti>, x)>, 
+                              $cfg, <<'dpop', dpk, htu, 'credential', ath>, dpsig>, 
+                              <'openid4vci_proof', pk(x.1), $Isms, cn>, 
+                              sign(<'openid4vci_proof', pk(x.1), $Isms, cn>, x.1)>
+                     ) ▶₀ #i )
+                case Adv_TLS_Request
+                solve( !CompromisedIssuer( $I ) ▶₁ #r )
+                  case Compromise_Issuer
+                  solve( !CNonce( $Isms, cn ) ▶₁ #i )
+                    case ISS_Nonce_Gen
+                    solve( !LtkI( $Isms, li.1 ) ▶₂ #i )
+                      case Issuer_Setup
+                      solve( !PkAS( $A, pk(x) ) ▶₃ #i )
+                        case AS_Setup
+                        solve( !Serves( $A, $Isms ) ▶₄ #i )
+                          case Serves_Setup
+                          solve( !KU( ~cn.1 ) @ #vk.24 )
+                            case AdvISS_Nonce_Read
+                            solve( !KU( ~cn ) @ #vk.50 )
+                              case Adv_TLS_Response
+                              solve( !KU( ~pac ) @ #vk.23 )
+                                case ISS_Portal
+                                solve( !KU( sign(<'access_token', $A, $Isms, $U, $cfg, jkt, jti>, ~ka)
+                                       ) @ #vk.38 )
+                                  case AdvISS_Cred_Read
+                                  solve( !KU( ~jti ) @ #vk.38 )
+                                    case AdvISS_Cred_Read
+                                    solve( !KU( sign(<'openid4vci_proof', pk(x), $Isms, ~cn>, x) ) @ #vk.52 )
+                                      case c_sign
+                                      solve( splitEqs(7) )
+                                        case split_case_1
+                                        solve( !KU( pk(x) ) @ #vk.52 )
+                                          case Adv_Instance
+                                          solve( !KU( ~aik ) @ #vk.54 )
+                                            case Adv_Instance
+                                            solve( !KU( h(pk(~dsk)) ) @ #vk.41 )
+                                              case AdvISS_Cred_Read
+                                              SOLVED // trace found
+                                            qed
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma sanity_pac_single_use:
+  all-traces
+  "∀ A c #i #j.
+    ((PacRedeemed( A, c ) @ #i) ∧ (PacRedeemed( A, c ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ A c #i #j.
+  (PacRedeemed( A, c ) @ #i) ∧ (PacRedeemed( A, c ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma sanity_wallet_uses_serving_as:
+  all-traces
+  "∀ U I A cfg #s.
+    (WalletStart( U, I, A, cfg ) @ #s) ⇒ (∃ #p. Protects( A, I ) @ #p)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ U I A cfg #s.
+  (WalletStart( U, I, A, cfg ) @ #s) ∧ ∀ #p. (Protects( A, I ) @ #p) ⇒ ⊥"
+*/
+by sorry
+
+lemma exec_any_flow [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I A cfg k c #s #w.
+    (((WalletStart( U, I, A, cfg ) @ #s) ∧
+      (WalletReceives( U, U, I, cfg, k, c ) @ #w)) ∧
+     (#s < #w)) ∧
+    (¬(∃ #r. AdvCap( ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I A cfg k c #s #w.
+  (WalletStart( U, I, A, cfg ) @ #s) ∧
+  (WalletReceives( U, U, I, cfg, k, c ) @ #w)
+ ∧
+  (#s < #w) ∧ (∀ #r. (AdvCap( ) @ #r) ⇒ ⊥)"
+*/
+by sorry
+
+lemma exec_pac [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U I A cfg pac k c #p #r #w.
+    (((PacCreated( pac, I, U ) @ #p) ∧ (PacRedeemed( A, pac ) @ #r)) ∧
+     (WalletReceives( U, U, I, cfg, k, c ) @ #w)) ∧
+    (¬(∃ #x. AdvCap( ) @ #x))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I A cfg pac k c #p #r #w.
+  (PacCreated( pac, I, U ) @ #p) ∧
+  (PacRedeemed( A, pac ) @ #r) ∧
+  (WalletReceives( U, U, I, cfg, k, c ) @ #w)
+ ∧
+  ∀ #x. (AdvCap( ) @ #x) ⇒ ⊥"
+*/
+by sorry
+
+lemma reach_cap_wallet_keys [heuristic={multi_witness}]:
+  exists-trace
+  "∃ U #c #d #b.
+    ((CompromiseWallet( U ) @ #c) ∧ (AdvDpopKey( U ) @ #d)) ∧
+    (AdvBindingKey( U ) @ #b)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U #c #d #b.
+  (CompromiseWallet( U ) @ #c) ∧
+  (AdvDpopKey( U ) @ #d) ∧
+  (AdvBindingKey( U ) @ #b)"
+*/
+by sorry
+
+lemma reach_cap_reveal_pwd:
+  exists-trace "∃ U A #r. RevealPwd( U, A ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U A #r. (RevealPwd( U, A ) @ #r)"
+*/
+by sorry
+
+lemma reach_cap_token_reply:
+  exists-trace "∃ #r. AdvTokenResponds( ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ #r. (AdvTokenResponds( ) @ #r)"
+*/
+by sorry
+
+lemma reach_cap_cred_reply:
+  exists-trace "∃ #r. AdvCredResponds( ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ #r. (AdvCredResponds( ) @ #r)"
+*/
+by sorry
+
+lemma reach_cap_tenant_preauth:
+  exists-trace "∃ I A U c #r. TenantAsserts( I, A, U, c ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I A U c #r. (TenantAsserts( I, A, U, c ) @ #r)"
+*/
+by sorry
+
+lemma reach_cap_sms_read:
+  exists-trace "∃ U I #r. SMSRead( U, I ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I #r. (SMSRead( U, I ) @ #r)"
+*/
+by sorry
+
+lemma reach_cap_sms_inject:
+  exists-trace "∃ U I #r. SMSInject( U, I ) @ #r"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ U I #r. (SMSInject( U, I ) @ #r)"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end

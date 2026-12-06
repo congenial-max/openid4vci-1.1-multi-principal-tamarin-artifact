@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_ATT_PROOF",
+  "lemma": "one_issuance_per_key",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (408 steps)",
+  "steps": 408,
+  "wall_s": 126.12,
+  "rss_kb": 5379720,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_51_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "NONCE_EP",
+    "ATT_PROOF"
+  ]
+}

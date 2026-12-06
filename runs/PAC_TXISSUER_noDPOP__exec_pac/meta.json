@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "profile": "PAC_TXISSUER_noDPOP",
+  "lemma": "exec_pac",
+  "quant": "exists-trace",
+  "outcome": "verified (17 steps)",
+  "steps": 17,
+  "wall_s": 129.43,
+  "rss_kb": 3678804,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

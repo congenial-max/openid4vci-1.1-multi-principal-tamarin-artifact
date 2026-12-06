@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "PAC_TXISSUER_noTOKAUD",
+  "lemma": "witness_tenant_mint",
+  "quant": "exists-trace",
+  "outcome": "verified (30 steps)",
+  "steps": 30,
+  "wall_s": 44.21,
+  "rss_kb": 1971008,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

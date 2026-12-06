@@ -1,0 +1,175 @@
+{
+  "status": "ok",
+  "profile": "PAC_META_noDPOP",
+  "batch_tag": "main",
+  "wall_s": 370.36,
+  "rss_kb": 5048596,
+  "n_lemmas": 31,
+  "results": {
+    "helper_wp_key_secret": {
+      "quant": "all-traces",
+      "outcome": "verified (2 steps)",
+      "steps": 2
+    },
+    "helper_iss_key_secret": {
+      "quant": "all-traces",
+      "outcome": "verified (3 steps)",
+      "steps": 3
+    },
+    "helper_as_key_secret": {
+      "quant": "all-traces",
+      "outcome": "verified (3 steps)",
+      "steps": 3
+    },
+    "helper_wallet_keys_secret": {
+      "quant": "all-traces",
+      "outcome": "verified (38 steps)",
+      "steps": 38
+    },
+    "helper_token_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (34 steps)",
+      "steps": 34
+    },
+    "helper_proof_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (66 steps)",
+      "steps": 66
+    },
+    "helper_conn_leak": {
+      "quant": "all-traces",
+      "outcome": "verified (33 steps)",
+      "steps": 33
+    },
+    "helper_pwd_leak": {
+      "quant": "all-traces",
+      "outcome": "verified (4 steps)",
+      "steps": 4
+    },
+    "helper_txc_leak": {
+      "quant": "all-traces",
+      "outcome": "verified (7 steps)",
+      "steps": 7
+    },
+    "helper_token_leak": {
+      "quant": "all-traces",
+      "outcome": "verified (38 steps)",
+      "steps": 38
+    },
+    "helper_bsk_unique": {
+      "quant": "all-traces",
+      "outcome": "verified (2 steps)",
+      "steps": 2
+    },
+    "helper_proof_leak": {
+      "quant": "all-traces",
+      "outcome": "verified (43 steps)",
+      "steps": 43
+    },
+    "helper_dpop_cred_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (27 steps)",
+      "steps": 27
+    },
+    "helper_issue_uses_wallet_conn": {
+      "quant": "all-traces",
+      "outcome": "verified (66 steps)",
+      "steps": 66
+    },
+    "helper_cred_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (9 steps)",
+      "steps": 9
+    },
+    "helper_wallet_receives_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (73 steps)",
+      "steps": 73
+    },
+    "holder_binding_cross": {
+      "quant": "all-traces",
+      "outcome": "verified (145 steps)",
+      "steps": 145
+    },
+    "proof_subject": {
+      "quant": "all-traces",
+      "outcome": "verified (32 steps)",
+      "steps": 32
+    },
+    "auth_issuance": {
+      "quant": "all-traces",
+      "outcome": "verified (102 steps)",
+      "steps": 102
+    },
+    "token_for_issuer": {
+      "quant": "all-traces",
+      "outcome": "verified (102 steps)",
+      "steps": 102
+    },
+    "proof_for_issuer": {
+      "quant": "all-traces",
+      "outcome": "verified (9 steps)",
+      "steps": 9
+    },
+    "wallet_receives_own": {
+      "quant": "all-traces",
+      "outcome": "verified (51 steps)",
+      "steps": 51
+    },
+    "issuance_agreement": {
+      "quant": "all-traces",
+      "outcome": "verified (30 steps)",
+      "steps": 30
+    },
+    "one_issuance_per_key": {
+      "quant": "all-traces",
+      "outcome": "verified (80 steps)",
+      "steps": 80
+    },
+    "witness_tenant_mint": {
+      "quant": "exists-trace",
+      "outcome": "falsified - no trace found (2 steps)",
+      "steps": 2
+    },
+    "witness_cross_tenant_self_pac": {
+      "quant": "exists-trace",
+      "outcome": "falsified - no trace found (2 steps)",
+      "steps": 2
+    },
+    "witness_offer_substitution": {
+      "quant": "exists-trace",
+      "outcome": "verified (29 steps)",
+      "steps": 29
+    },
+    "witness_offer_cotenant": {
+      "quant": "exists-trace",
+      "outcome": "verified (25 steps)",
+      "steps": 25
+    },
+    "witness_proof_replay": {
+      "quant": "exists-trace",
+      "outcome": "falsified - no trace found (2 steps)",
+      "steps": 2
+    },
+    "witness_dishonest_meta_pac": {
+      "quant": "exists-trace",
+      "outcome": "verified (25 steps)",
+      "steps": 25
+    },
+    "sanity_pac_single_use": {
+      "quant": "all-traces",
+      "outcome": "verified (72 steps)",
+      "steps": 72
+    }
+  },
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST"
+  ],
+  "method": "auto_batch"
+}

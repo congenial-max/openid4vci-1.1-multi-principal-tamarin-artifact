@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "profile": "AC_FC_FULL_REC",
+  "lemma": "wallet_receives_own",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (59 steps)",
+  "steps": 59,
+  "wall_s": 87.72,
+  "rss_kb": 7288244,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_44_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "FRONT_CHANNEL",
+    "FRONT_CHANNEL_REQ"
+  ]
+}

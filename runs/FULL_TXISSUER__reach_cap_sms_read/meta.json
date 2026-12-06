@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "profile": "FULL_TXISSUER",
+  "lemma": "reach_cap_sms_read",
+  "quant": "exists-trace",
+  "outcome": "verified (3 steps)",
+  "steps": 3,
+  "wall_s": 80.82,
+  "rss_kb": 6399596,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

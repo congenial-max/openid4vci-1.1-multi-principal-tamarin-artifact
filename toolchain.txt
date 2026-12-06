@@ -1,0 +1,36 @@
+# OpenID4VCI 1.1 Multi-Principal Tamarin Analysis — Toolchain & Provenance
+# Campaign Generated: 2026-12-04T05:27:05Z
+
+Host OS        : Linux-7.0.0-42-generic-x86_64-with-glibc2.39
+CPU Cores      : 16
+Python         : 3.12.3
+
+Tamarin Source : Official GitHub Release tamarin-prover 1.12.0 (https://github.com/tamarin-prover/tamarin-prover/releases, asset: tamarin-prover-1.12.0-linux64-ubuntu.tar.gz)
+Tarball SHA-256: 201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6
+Binary SHA-256 : 9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9
+Provenance Note: The official upstream GitHub release binary for Tamarin 1.12.0 itself embeds
+                 "Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes)"
+                 in its --version banner (verified by byte-for-byte SHA-256 match against the
+                 freshly downloaded upstream release tarball). No local modifications were made
+                 to Tamarin. Third-party binaries are not redistributed in this repository.
+
+Tamarin --version:
+tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023
+
+This program comes with ABSOLUTELY NO WARRANTY. It is free software, and you
+are welcome to redistribute it according to its LICENSE, see
+'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.
+
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+
+Maude Version  : 3.4 (linux64)
+Maude SHA-256  : 959ef22549240519ab2843b5dfcfbafd0a0c9ec77226866e76a0b13ecc52b39d
+
+Model File     : oid4vci_multi.spthy
+Model SHA-256  : 6c8af815fe1e3be216cce7f0af012cfba0ac27cf0d86cdc1b4af89dc9e84dd64
+Spec File      : openid-4-verifiable-credential-issuance-1_1_commit-9115217.md
+Spec SHA-256   : a15a5ca03ae753c0b9b82767f940d31e4b399ae44820390426b203ec0200449e

@@ -1,0 +1,19 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Downloaded third-party solver binaries (do not commit)
+tools/
+
+# Temporary interactive Tamarin work directories created by Stage 2b
+.iwork_*/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

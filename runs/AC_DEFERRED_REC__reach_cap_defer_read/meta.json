@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "profile": "AC_DEFERRED_REC",
+  "lemma": "reach_cap_defer_read",
+  "quant": "exists-trace",
+  "outcome": "verified (422 steps)",
+  "steps": 422,
+  "wall_s": 317.64,
+  "rss_kb": 18182860,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_8_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "DEFERRED",
+    "DEFERRED_TOKAUD"
+  ]
+}

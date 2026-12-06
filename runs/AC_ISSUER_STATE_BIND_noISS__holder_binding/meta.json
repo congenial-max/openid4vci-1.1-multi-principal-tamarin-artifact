@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "profile": "AC_ISSUER_STATE_BIND_noISS",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (341 steps)",
+  "steps": 341,
+  "wall_s": 103.25,
+  "rss_kb": 5979016,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_39_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "ISSUER_STATE",
+    "ISSUER_STATE_BIND"
+  ]
+}

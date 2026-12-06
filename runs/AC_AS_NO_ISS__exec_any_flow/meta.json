@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_AS_NO_ISS",
+  "lemma": "exec_any_flow",
+  "quant": "exists-trace",
+  "outcome": "verified (14 steps)",
+  "steps": 14,
+  "wall_s": 77.22,
+  "rss_kb": 4757000,
+  "trace": "yes",
+  "method": "auto_seqdfs",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "AS_NO_ISS"
+  ]
+}

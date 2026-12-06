@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "PAC_LOC_noDPOP",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (172 steps)",
+  "steps": 172,
+  "wall_s": 35.76,
+  "rss_kb": 1743428,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_21_steps",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "PAC_LOC"
+  ]
+}

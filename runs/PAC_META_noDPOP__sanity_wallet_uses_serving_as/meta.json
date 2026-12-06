@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "PAC_META_noDPOP",
+  "lemma": "sanity_wallet_uses_serving_as",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (99 steps)",
+  "steps": 99,
+  "wall_s": 37.2,
+  "rss_kb": 3354248,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_5_steps",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_ISSUER_STATE",
+  "lemma": "reach_cap_istate_adv",
+  "quant": "exists-trace",
+  "outcome": "verified (7 steps)",
+  "steps": 7,
+  "wall_s": 68.01,
+  "rss_kb": 6090424,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "ISSUER_STATE"
+  ]
+}

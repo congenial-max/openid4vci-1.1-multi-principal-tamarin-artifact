@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "AC_noTOKAUD",
+  "lemma": "witness_cross_tenant_self",
+  "quant": "exists-trace",
+  "outcome": "verified (32 steps)",
+  "steps": 32,
+  "wall_s": 90.63,
+  "rss_kb": 5126852,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

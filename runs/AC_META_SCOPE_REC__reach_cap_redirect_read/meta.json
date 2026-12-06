@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "profile": "AC_META_SCOPE_REC",
+  "lemma": "reach_cap_redirect_read",
+  "quant": "exists-trace",
+  "outcome": "verified (8 steps)",
+  "steps": 8,
+  "wall_s": 165.77,
+  "rss_kb": 13126148,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST",
+    "SCOPE_ONLY"
+  ]
+}

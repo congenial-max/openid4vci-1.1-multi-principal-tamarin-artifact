@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_FC_PAR_noPKCE",
+  "lemma": "proof_subject",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (11 steps)",
+  "steps": 11,
+  "wall_s": 131.1,
+  "rss_kb": 8224212,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "FRONT_CHANNEL"
+  ]
+}

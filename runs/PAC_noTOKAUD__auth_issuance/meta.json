@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "PAC_noTOKAUD",
+  "lemma": "auth_issuance",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (149 steps)",
+  "steps": 149,
+  "wall_s": 33.94,
+  "rss_kb": 1912652,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_21_steps",
+  "flags": [
+    "PAC",
+    "TXCODE",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

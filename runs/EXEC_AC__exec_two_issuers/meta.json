@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "EXEC_AC",
+  "lemma": "exec_two_issuers",
+  "quant": "exists-trace",
+  "outcome": "verified (26 steps)",
+  "steps": 26,
+  "wall_s": 18.41,
+  "rss_kb": 190584,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "EXEC"
+  ]
+}

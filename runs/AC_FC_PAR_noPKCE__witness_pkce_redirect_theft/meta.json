@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_FC_PAR_noPKCE",
+  "lemma": "witness_pkce_redirect_theft",
+  "quant": "exists-trace",
+  "outcome": "verified (35 steps)",
+  "steps": 35,
+  "wall_s": 119.0,
+  "rss_kb": 7586200,
+  "trace": "yes",
+  "method": "auto_seqdfs",
+  "flags": [
+    "AC",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "FRONT_CHANNEL"
+  ]
+}

@@ -1,0 +1,507 @@
+maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory OID4VCI_MultiPrincipal] Theory loaded
+[Theory OID4VCI_MultiPrincipal] Theory translated
+[Theory OID4VCI_MultiPrincipal] Derivation checks started
+[Theory OID4VCI_MultiPrincipal] Derivation checks ended
+[Theory OID4VCI_MultiPrincipal] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: ReqTLS( $A, <~cid, 'h'>,        <'authorize_istate_redirected', $U, pwd, 'authorize_istate',          'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>) ▶₀ #r
+1: !CompromisedAS( $A ) ▶₁ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+[Saturating Sources] Step 1 (Max 1000)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: U_ua( $U, ~cidu, $A.1, $As ) ▶₀ #vr
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: U_ua( $U, ~cidu.1, $A.2, $As ) ▶₀ #vr.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+2
+4
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: U_ua( $U, ~cidu.2, $A.3, $As ) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+0
+1
+2
+4
+6
+3
+5
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
+10: U_ua( $U, ~cidu.3, $A.4, $As ) ▶₀ #vr.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+0
+1
+2
+4
+6
+8
+3
+5
+7
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+6
+3
+5
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
+10: !KU( ~cidu.4 ) @ #vk.53
+11: !KU( ~st2.3 ) @ #vk.59
+12: U_ua( $U, ~cidu.4, $A.5, $As ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+12
+0
+1
+2
+4
+6
+8
+10
+3
+5
+7
+9
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+6
+8
+3
+5
+7
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
+10: !KU( ~cidu.4 ) @ #vk.53
+11: !KU( ~st2.3 ) @ #vk.59
+12: !KU( ~cidu.5 ) @ #vk.66
+13: !KU( ~st2.4 ) @ #vk.72
+14: U_ua( $U, ~cidu.5, $A.6, $As ) ▶₀ #vr.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+14
+0
+1
+2
+4
+6
+8
+10
+12
+3
+5
+7
+9
+11
+13
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
+10: !KU( ~cidu.4 ) @ #vk.53
+11: !KU( ~st2.3 ) @ #vk.59
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+6
+8
+10
+3
+5
+7
+9
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As, ka ) ▶₀ #r.1
+1: !KU( ~cidu ) @ #vk.1
+2: !KU( ~st ) @ #vk.7
+3: !KU( ~cidu.1 ) @ #vk.14
+4: !KU( ~st2 ) @ #vk.20
+5: !KU( ~cidu.2 ) @ #vk.27
+6: !KU( ~st2.1 ) @ #vk.33
+7: !KU( ~cidu.3 ) @ #vk.40
+8: !KU( ~st2.2 ) @ #vk.46
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+5
+7
+2
+4
+6
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As, ka ) ▶₀ #r.1
+1: !KU( ~cidu ) @ #vk.1
+2: !KU( ~st ) @ #vk.7
+3: !KU( ~cidu.1 ) @ #vk.14
+4: !KU( ~st2 ) @ #vk.20
+5: !KU( ~cidu.2 ) @ #vk.27
+6: !KU( ~st2.1 ) @ #vk.33
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+5
+2
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidu ) @ #vk.1
+1: !KU( ~st ) @ #vk.7
+2: !KU( ~cidu.1 ) @ #vk.14
+3: !KU( ~st2 ) @ #vk.20
+4: !KU( ~cidu.2 ) @ #vk.27
+5: !KU( ~st2.1 ) @ #vk.33
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+4
+1
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As, ka ) ▶₀ #r.1
+1: !KU( ~cidu ) @ #vk.1
+2: !KU( ~st ) @ #vk.7
+3: !KU( ~cidu.1 ) @ #vk.14
+4: !KU( ~st2 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+2
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidu ) @ #vk.1
+1: !KU( ~st ) @ #vk.7
+2: !KU( ~cidu.1 ) @ #vk.14
+3: !KU( ~st2 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~st ) @ #vk.7
+1: !KU( ~cidu.1 ) @ #vk.14
+2: !KU( ~st2 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As, ka ) ▶₀ #r.1
+1: !KU( ~cidu ) @ #vk.1
+2: !KU( ~st ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~st ) @ #vk.8
+1: !KU( ~st2 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidu ) @ #vk.1
+1: !KU( ~st ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~st ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As.1, ka.3 ) ▶₀ #r.2
+1: !KU( ~cidu.1 ) @ #vk.23
+2: !KU( ~st.2 ) @ #vk.29
+3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $As.1, ka.3 ) ▶₀ #r.2
+1: !KU( ~cidu.1 ) @ #vk.23
+2: !KU( ~st.2 ) @ #vk.29
+3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.17
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.39
+1: !KU( ~st.2 ) @ #vk.40
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidu.3 ) @ #vk.32
+1: !KU( ~st.2 ) @ #vk.36
+2: U_ua( $U.1, ~cidu.3, $A.2, $A.1 ) ▶₀ #vr.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cidu.3 ) @ #vk.32
+1: !KU( ~st.2 ) @ #vk.36
+2: U_ua( $U.1, ~cidu.3, $A.2, $A.1 ) ▶₀ #vr.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~code ) @ #vk.39
+1: !KU( ~st.2 ) @ #vk.40
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

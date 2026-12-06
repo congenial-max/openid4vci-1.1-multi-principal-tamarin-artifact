@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_META_SCOPE_noDPOP",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (326 steps)",
+  "steps": 326,
+  "wall_s": 158.19,
+  "rss_kb": 12299412,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_75_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST",
+    "SCOPE_ONLY"
+  ]
+}

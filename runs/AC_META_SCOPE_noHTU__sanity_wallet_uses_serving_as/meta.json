@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_META_SCOPE_noHTU",
+  "lemma": "sanity_wallet_uses_serving_as",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (5 steps)",
+  "steps": 5,
+  "wall_s": 116.3,
+  "rss_kb": 9523832,
+  "trace": "yes",
+  "method": "auto_seqdfs",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST",
+    "SCOPE_ONLY"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "EXEC_PAC_noTXCODE",
+  "lemma": "exec_pac",
+  "quant": "exists-trace",
+  "outcome": "verified (17 steps)",
+  "steps": 17,
+  "wall_s": 8.41,
+  "rss_kb": 105640,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "PAC",
+    "PAC_CLIENT_ATT",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "EXEC"
+  ]
+}

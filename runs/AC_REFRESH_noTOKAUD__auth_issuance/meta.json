@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_REFRESH_noTOKAUD",
+  "lemma": "auth_issuance",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (653 steps)",
+  "steps": 653,
+  "wall_s": 315.25,
+  "rss_kb": 20407744,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_25_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "REFRESH"
+  ]
+}

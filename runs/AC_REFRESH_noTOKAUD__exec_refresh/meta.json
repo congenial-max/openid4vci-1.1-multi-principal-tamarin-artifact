@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "profile": "AC_REFRESH_noTOKAUD",
+  "lemma": "exec_refresh",
+  "quant": "exists-trace",
+  "outcome": "verified (18 steps)",
+  "steps": 18,
+  "wall_s": 599.76,
+  "rss_kb": 24224492,
+  "trace": "yes",
+  "method": "auto_single",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "REFRESH"
+  ]
+}
