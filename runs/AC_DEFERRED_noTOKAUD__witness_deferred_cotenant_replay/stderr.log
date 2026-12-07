@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -1629,62 +1629,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~p ) @ #vk.64
-1: !KU( ~ka ) @ #vk.149
-2: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>, ~ka)>)          >,          x)) @ #vk.115
-3: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.118
-4: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, ~w)) @ #vk.126
-5: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.5)>, ~w)) @ #vk.134
-6: !KU( sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1          >,          ~ka)) @ #vk.142
-7: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.147
-8: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>, ~ka)>)) @ #vk.114
-9: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.146
-10: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.3) ) @ #vk.128
-11: !KU( sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)) @ #vk.131
-12: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.5) ) @ #vk.135
-13: !KU( sign(<'dpop', pk(x.6), $A, 'token', 'no_ath'>, x.6)) @ #vk.137
-14: !KU( h(cv) ) @ #vk.80
-15: !KU( h(cv.1) ) @ #vk.102
-16: !KU( h(pk(x)) ) @ #vk.108
-17: !KU( pk(x) ) @ #vk.111
-18: !KU( pk(x.1) ) @ #vk.117
-19: !KU( pk(x.3) ) @ #vk.125
-20: !KU( pk(x.4) ) @ #vk.129
-21: !KU( pk(x.5) ) @ #vk.133
-22: !KU( pk(x.6) ) @ #vk.136
-23: !KU( h(pk(x.2)) ) @ #vk.140
-24: !KU( pk(x.2) ) @ #vk.143
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-1
-2
-3
-4
-5
-6
-7
-10
-11
-12
-13
-0
-8
-9
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0:  (#vr.31 = #a1)  ∥ (#vr.31 = #a2)
 1:  (#vr.28 = #t1)  ∥ (#vr.28 = #t2)
 2: !KU( ~p ) @ #vk.71
@@ -1753,6 +1697,62 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 29
 30
 32
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.64
+1: !KU( ~ka ) @ #vk.149
+2: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>, ~ka)>)          >,          x)) @ #vk.115
+3: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.118
+4: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, ~w)) @ #vk.126
+5: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.5)>, ~w)) @ #vk.134
+6: !KU( sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1          >,          ~ka)) @ #vk.142
+7: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.147
+8: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), jti>, ~ka)>)) @ #vk.114
+9: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.146
+10: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.3) ) @ #vk.128
+11: !KU( sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)) @ #vk.131
+12: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.5) ) @ #vk.135
+13: !KU( sign(<'dpop', pk(x.6), $A, 'token', 'no_ath'>, x.6)) @ #vk.137
+14: !KU( h(cv) ) @ #vk.80
+15: !KU( h(cv.1) ) @ #vk.102
+16: !KU( h(pk(x)) ) @ #vk.108
+17: !KU( pk(x) ) @ #vk.111
+18: !KU( pk(x.1) ) @ #vk.117
+19: !KU( pk(x.3) ) @ #vk.125
+20: !KU( pk(x.4) ) @ #vk.129
+21: !KU( pk(x.5) ) @ #vk.133
+22: !KU( pk(x.6) ) @ #vk.136
+23: !KU( h(pk(x.2)) ) @ #vk.140
+24: !KU( pk(x.2) ) @ #vk.143
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+10
+11
+12
+13
+0
+8
+9
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1962,52 +1962,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~p ) @ #vk.73
-1: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~aik) ) @ #vk.128
-2: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, ~w)) @ #vk.133
-3: !KU( sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1          >,          ~ka)) @ #vk.141
-4: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.146
-5: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.117
-6: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.145
-7: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.130
-8: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.3) ) @ #vk.134
-9: !KU( sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)) @ #vk.136
-10: !KU( h(cv) ) @ #vk.89
-11: !KU( h(cv.1) ) @ #vk.107
-12: !KU( pk(x) ) @ #vk.114
-13: !KU( pk(x.1) ) @ #vk.119
-14: !KU( pk(x.3) ) @ #vk.132
-15: !KU( pk(x.4) ) @ #vk.135
-16: !KU( h(pk(x.2)) ) @ #vk.139
-17: !KU( pk(x.2) ) @ #vk.142
-18: !KU( h(pk(x)) ) @ #vk.112
-19: !KU( pk(~aik) ) @ #vk.126
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-1
-2
-3
-4
-7
-8
-9
-0
-5
-6
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~p ) @ #vk.73
 1: !KU( ~w ) @ #vk.150
 2: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.4)>, ~w)) @ #vk.133
 3: !KU( sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1          >,          ~ka)) @ #vk.141
@@ -2051,6 +2005,52 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 18
 19
 20
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.73
+1: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~aik) ) @ #vk.128
+2: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.3)>, ~w)) @ #vk.133
+3: !KU( sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1          >,          ~ka)) @ #vk.141
+4: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.146
+5: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.117
+6: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.145
+7: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.130
+8: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.3) ) @ #vk.134
+9: !KU( sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)) @ #vk.136
+10: !KU( h(cv) ) @ #vk.89
+11: !KU( h(cv.1) ) @ #vk.107
+12: !KU( pk(x) ) @ #vk.114
+13: !KU( pk(x.1) ) @ #vk.119
+14: !KU( pk(x.3) ) @ #vk.132
+15: !KU( pk(x.4) ) @ #vk.135
+16: !KU( h(pk(x.2)) ) @ #vk.139
+17: !KU( pk(x.2) ) @ #vk.142
+18: !KU( h(pk(x)) ) @ #vk.112
+19: !KU( pk(~aik) ) @ #vk.126
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+7
+8
+9
+0
+5
+6
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -2447,46 +2447,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~p ) @ #vk.81
-1: !KU( ~ka ) @ #vk.152
-2: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.148
-3: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.123
-4: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.147
-5: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.135
-6: !KU( sign(<'dpop', pk(x.3), $A, 'token', 'no_ath'>, x.3)) @ #vk.139
-7: !KU( h(cv) ) @ #vk.95
-8: !KU( h(cv.1) ) @ #vk.113
-9: !KU( pk(x) ) @ #vk.120
-10: !KU( pk(x.1) ) @ #vk.125
-11: !KU( pk(x.3) ) @ #vk.138
-12: !KU( h(pk(x.2)) ) @ #vk.142
-13: !KU( pk(x.2) ) @ #vk.144
-14: !KU( h(pk(x)) ) @ #vk.118
-15: !KU( pk(~aik) ) @ #vk.132
-16: !KU( pk(~aik.1) ) @ #vk.137
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-1
-2
-5
-6
-0
-3
-4
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0:  (#vr.45 = #a1)  ∥ (#vr.45 = #a2)
 1:  (#vr.42 = #t1)  ∥ (#vr.42 = #t2)
 2: !KU( ~p ) @ #vk.88
@@ -2539,6 +2499,46 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 22
 23
 24
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.81
+1: !KU( ~ka ) @ #vk.152
+2: !KU( sign(<'dpop', pk(x.2), $I, 'deferred',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,                   ~ka)             >)          >,          x.2)) @ #vk.148
+3: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.123
+4: !KU( h(<        <'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x.2)), jti.1>,             ~ka)       >)) @ #vk.147
+5: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.135
+6: !KU( sign(<'dpop', pk(x.3), $A, 'token', 'no_ath'>, x.3)) @ #vk.139
+7: !KU( h(cv) ) @ #vk.95
+8: !KU( h(cv.1) ) @ #vk.113
+9: !KU( pk(x) ) @ #vk.120
+10: !KU( pk(x.1) ) @ #vk.125
+11: !KU( pk(x.3) ) @ #vk.138
+12: !KU( h(pk(x.2)) ) @ #vk.142
+13: !KU( pk(x.2) ) @ #vk.144
+14: !KU( h(pk(x)) ) @ #vk.118
+15: !KU( pk(~aik) ) @ #vk.132
+16: !KU( pk(~aik.1) ) @ #vk.137
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+5
+6
+0
+3
+4
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 

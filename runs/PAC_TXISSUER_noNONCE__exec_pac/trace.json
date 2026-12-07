@@ -40,10 +40,10 @@
                         "jgnConst": "NO2"
                     },
                     "jgaExpansion": {
-                        "jgnConst": "'nonce_request'"
+                        "jgnConst": "'no_nonce'"
                     },
                     "jgaTerm": {
-                        "jgnConst": "'nonce_request'"
+                        "jgnConst": "'no_nonce'"
                     }
                 },
                 {
@@ -968,7 +968,7 @@
                 },
                 {
                     "jgeRelation": "ProtoFact",
-                    "jgeSource": "#vr.4:c3",
+                    "jgeSource": "#vr.4:c2",
                     "jgeTarget": "#g:p0"
                 },
                 {
@@ -1072,14 +1072,14 @@
                     "jgeTarget": "#i:p1"
                 },
                 {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.13:c0",
+                    "jgeTarget": "#vr.8:p3"
+                },
+                {
                     "jgeRelation": "KFact",
                     "jgeSource": "#vr.13:c0",
                     "jgeTarget": "#vr.14:p0"
-                },
-                {
-                    "jgeRelation": "default",
-                    "jgeSource": "#vf.14:c0",
-                    "jgeTarget": "#vr.8:p3"
                 },
                 {
                     "jgeRelation": "KFact",
@@ -1098,7 +1098,7 @@
                 },
                 {
                     "jgeRelation": "default",
-                    "jgeSource": "#vf.19:c0",
+                    "jgeSource": "#vf.18:c0",
                     "jgeTarget": "#vr.11:p3"
                 },
                 {
@@ -1107,14 +1107,14 @@
                     "jgeTarget": "#vr.21:p0"
                 },
                 {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.21:c0",
+                    "jgeTarget": "#vr.12:p0"
+                },
+                {
                     "jgeRelation": "KFact",
                     "jgeSource": "#vr.21:c0",
                     "jgeTarget": "#vk.1:p0"
-                },
-                {
-                    "jgeRelation": "default",
-                    "jgeSource": "#vf.23:c0",
-                    "jgeTarget": "#vr.12:p0"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1129,7 +1129,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.1",
-                    "jgeTarget": "#vf.19"
+                    "jgeTarget": "#vf.18"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1154,12 +1154,12 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.20",
-                    "jgeTarget": "#vf.19"
+                    "jgeTarget": "#vf.18"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.21",
-                    "jgeTarget": "#vf.19"
+                    "jgeTarget": "#vf.18"
                 }
             ],
             "jgLabel": "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_exec_pac-case_1-case_1-case_1-ISS_Portal-W_CredReq_case_5-W_Start_PAC_case_2-ISS_Credential-case_1-case_1-W_CredReq-AS_Setup-WP_Setup-Issuer_Setup-ISS_Portal-ISS_Portal",
@@ -2539,7 +2539,7 @@
                                 "jgnFactId": "#g:p0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -2549,7 +2549,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -7107,21 +7107,6 @@
                                         "jgnConst": "$A"
                                     }
                                 ]
-                            },
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Conn",
-                                "jgnFactShow": "Conn( ~cidn, $I )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
-                                    },
-                                    {
-                                        "jgnConst": "$I"
-                                    }
-                                ]
                             }
                         ],
                         "jgnConcs": [
@@ -7457,33 +7442,6 @@
                             },
                             {
                                 "jgnFactId": "#vr.4:c1",
-                                "jgnFactMult": "",
-                                "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$I"
-                                    },
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "~cidn"
-                                            },
-                                            {
-                                                "jgnConst": "'h'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair(~cidn,'h')"
-                                    },
-                                    {
-                                        "jgnConst": "'nonce_request'"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.4:c2",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!DSK",
                                 "jgnFactShow": "!DSK( $U, ~dsk )",
@@ -7498,10 +7456,10 @@
                                 ]
                             },
                             {
-                                "jgnFactId": "#vr.4:c3",
+                                "jgnFactId": "#vr.4:c2",
                                 "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -7511,7 +7469,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -7760,18 +7718,6 @@
                                 "jgnFactTerms": [
                                     {
                                         "jgnConst": "~cid"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.4:p7",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Fr",
-                                "jgnFactShow": "Fr( ~cidn )",
-                                "jgnFactTag": "FreshFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
                                     }
                                 ]
                             }
@@ -10085,21 +10031,6 @@
                                         "jgnConst": "$A.1"
                                     }
                                 ]
-                            },
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Conn",
-                                "jgnFactShow": "Conn( ~cidn.1, $I )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn.1"
-                                    },
-                                    {
-                                        "jgnConst": "$I"
-                                    }
-                                ]
                             }
                         ],
                         "jgnConcs": [
@@ -10435,33 +10366,6 @@
                             },
                             {
                                 "jgnFactId": "#vr.11:c1",
-                                "jgnFactMult": "",
-                                "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $I, <~cidn.1, 'h'>, 'nonce_request' )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$I"
-                                    },
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "~cidn.1"
-                                            },
-                                            {
-                                                "jgnConst": "'h'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair(~cidn.1,'h')"
-                                    },
-                                    {
-                                        "jgnConst": "'nonce_request'"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.11:c2",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!DSK",
                                 "jgnFactShow": "!DSK( $U, ~dsk.1 )",
@@ -10476,10 +10380,10 @@
                                 ]
                             },
                             {
-                                "jgnFactId": "#vr.11:c3",
+                                "jgnFactId": "#vr.11:c2",
                                 "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~c, ~cidn.1, $I, $A.1, $cfg.2, ~dsk.1 )",
+                                "jgnFactShow": "W_tok( $U, ~c, 'no_nonce', $I, $A.1, $cfg.2, ~dsk.1 )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -10489,7 +10393,7 @@
                                         "jgnConst": "~c"
                                     },
                                     {
-                                        "jgnConst": "~cidn.1"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -10740,18 +10644,6 @@
                                         "jgnConst": "~c"
                                     }
                                 ]
-                            },
-                            {
-                                "jgnFactId": "#vr.11:p7",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Fr",
-                                "jgnFactShow": "Fr( ~cidn.1 )",
-                                "jgnFactTag": "FreshFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn.1"
-                                    }
-                                ]
                             }
                         ]
                     },
@@ -10820,6 +10712,55 @@
                         ]
                     },
                     "jgnType": "isProtocolRule"
+                },
+                {
+                    "jgnId": "#vf.13",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( $cfg )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf.13:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( $cfg )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf.13:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( $cfg )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnConst": "$cfg"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
                 },
                 {
                     "jgnId": "#vr.13",
@@ -10931,55 +10872,6 @@
                                             }
                                         ],
                                         "jgnShow": "pair('offer',pair($I,pair($cfg,pair('pre-authorized_code',pair(~pac.1,$A)))))"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "jgnType": "isIntruderRule"
-                },
-                {
-                    "jgnId": "#vf.14",
-                    "jgnLabel": "Send",
-                    "jgnMetadata": {
-                        "jgnActs": [
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "K",
-                                "jgnFactShow": "K( $cfg )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$cfg"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnConcs": [
-                            {
-                                "jgnFactId": "#vf.14:c0",
-                                "jgnFactMult": "",
-                                "jgnFactName": "In",
-                                "jgnFactShow": "In( $cfg )",
-                                "jgnFactTag": "InFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$cfg"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnPrems": [
-                            {
-                                "jgnFactId": "#vf.14:p0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( $cfg )",
-                                "jgnFactTag": "KUFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$cfg"
                                     }
                                 ]
                             }
@@ -11231,7 +11123,7 @@
                     "jgnType": "isIntruderRule"
                 },
                 {
-                    "jgnId": "#vf.19",
+                    "jgnId": "#vf.18",
                     "jgnLabel": "Send",
                     "jgnMetadata": {
                         "jgnActs": [
@@ -11295,7 +11187,7 @@
                         ],
                         "jgnConcs": [
                             {
-                                "jgnFactId": "#vf.19:c0",
+                                "jgnFactId": "#vf.18:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
                                 "jgnFactShow": "In( <'offer', $I, $cfg.2, 'pre-authorized_code', ~pac, $A.1> )",
@@ -11354,7 +11246,7 @@
                         ],
                         "jgnPrems": [
                             {
-                                "jgnFactId": "#vf.19:p0",
+                                "jgnFactId": "#vf.18:p0",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
                                 "jgnFactShow": "!KU( <'offer', $I, $cfg.2, 'pre-authorized_code', ~pac, $A.1> )",
@@ -11496,6 +11388,82 @@
                     "jgnType": "isIntruderRule"
                 },
                 {
+                    "jgnId": "#vf.21",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( <$I, 'no_cnonce'> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf.21:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( <$I, 'no_cnonce'> )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf.21:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( <$I, 'no_cnonce'> )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
                     "jgnId": "#vr.21",
                     "jgnLabel": "Destrd_0_snd",
                     "jgnMetadata": {
@@ -11551,82 +11519,6 @@
                                             }
                                         ],
                                         "jgnShow": "pair('pre-authorized_code',pair(~pac,$A.1))"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "jgnType": "isIntruderRule"
-                },
-                {
-                    "jgnId": "#vf.23",
-                    "jgnLabel": "Send",
-                    "jgnMetadata": {
-                        "jgnActs": [
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "K",
-                                "jgnFactShow": "K( <$I, 'no_cnonce'> )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I,'no_cnonce')"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnConcs": [
-                            {
-                                "jgnFactId": "#vf.23:c0",
-                                "jgnFactMult": "",
-                                "jgnFactName": "In",
-                                "jgnFactShow": "In( <$I, 'no_cnonce'> )",
-                                "jgnFactTag": "InFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I,'no_cnonce')"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnPrems": [
-                            {
-                                "jgnFactId": "#vf.23:p0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( <$I, 'no_cnonce'> )",
-                                "jgnFactTag": "KUFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I,'no_cnonce')"
                                     }
                                 ]
                             }

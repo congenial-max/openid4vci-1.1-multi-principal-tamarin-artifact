@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -102,22 +102,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~cid ) @ #vk.1
-1: !KU( ~cidn ) @ #vk.16
-2: !KU( ~cn ) @ #vk.17
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-2
-1
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~cid ) @ #vk.1
-1: !KU( ~cidn ) @ #vk.16
-2: !KU( ~cn ) @ #vk.17
-3: !KU( ~code ) @ #vk.19
-4: !KU( ~st.1 ) @ #vk.22
+1: !KU( ~cidn ) @ #vk.4
+2: !KU( ~cn ) @ #vk.5
+3: !KU( ~code ) @ #vk.7
+4: !KU( ~st.1 ) @ #vk.10
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -130,8 +118,20 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~cid ) @ #vk.1
-1: !KU( ~code ) @ #vk.16
-2: !KU( ~st.1 ) @ #vk.19
+1: !KU( ~cidn ) @ #vk.4
+2: !KU( ~cn ) @ #vk.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~cid ) @ #vk.1
+1: !KU( ~code ) @ #vk.4
+2: !KU( ~st.1 ) @ #vk.7
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -163,10 +163,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~cidn ) @ #vk.16
-1: !KU( ~cn ) @ #vk.17
-2: !KU( ~code ) @ #vk.19
-3: !KU( ~st.1 ) @ #vk.22
+0: !KU( ~cidn ) @ #vk.4
+1: !KU( ~cn ) @ #vk.5
+2: !KU( ~code ) @ #vk.7
+3: !KU( ~st.1 ) @ #vk.10
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 1
@@ -177,8 +177,8 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~cidn ) @ #vk.16
-1: !KU( ~cn ) @ #vk.17
+0: !KU( ~cidn ) @ #vk.4
+1: !KU( ~cn ) @ #vk.5
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 1
@@ -205,8 +205,8 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~code ) @ #vk.16
-1: !KU( ~st.1 ) @ #vk.19
+0: !KU( ~code ) @ #vk.4
+1: !KU( ~st.1 ) @ #vk.7
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -230,20 +230,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
-1
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~code ) @ #vk.1
-1: !KU( ~st.1 ) @ #vk.5
-2: !KU( ~p.2 ) @ #vk.12
-3: !KU( h(~cv.1) ) @ #vk.18
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-2
-3
 1
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

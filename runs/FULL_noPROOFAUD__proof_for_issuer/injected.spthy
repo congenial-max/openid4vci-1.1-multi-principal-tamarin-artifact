@@ -264,7 +264,10 @@
                                observation (FRONT_CHANNEL_REQ)
 
   LEMMAS.
-    Helpers H1-H17 (reuse, numbered sequentially in file order).
+    Helpers H1-H19 (incl. H10b, H15b; 21 unique reuse lemmas across 33
+      blocks, numbered sequentially in file order; 5 unique inductive
+      helpers [use_induction]: H8 helper_redirect, H10 helper_code_leak,
+      H10b helper_rt_leak, H12 helper_token_leak, H18 helper_cred_origin).
     Properties: P1 holder_binding, P1' holder_binding_cross, P2
       proof_subject, P3 auth_issuance, P4 token_for_issuer, P5
       proof_for_issuer, P6 wallet_receives_own, P7 issuance_agreement,
@@ -351,11 +354,13 @@ deprio:
 tactic: multi_main
 presort: s
 prio:
-    regex "∃|∥"
+    regex "∃|∥" & not regex "WalletCredConn|WalletRequests"
 prio:
     regex "!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
 prio:
     regex "!KU\( ~(ka|li|w|bsk|dsk|wik|aik|absk)( |\.)"
+prio:
+    regex "!KU\( ~(cid|cid2)( |\.)"
 prio:
     regex "!KU\( sign\(<'access_token'"
 prio:
@@ -371,11 +376,13 @@ prio:
 prio:
     regex "!KU\( ~txc( |\.)"
 deprio:
+    regex "WalletCredConn|WalletRequests"
+deprio:
     regex "!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio:
     regex "!KU\( sign\(<'openid4vci_proof'|!KU\( sign\(<'key_attestation'"
 deprio:
-    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+    regex "!KU\( (h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 
 tactic: multi_proof
 presort: s
@@ -392,6 +399,8 @@ prio:
 prio:
     regex "AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
 prio:
+    regex "!KU\( ~(cid|cid2)( |\.)"
+prio:
     regex "!KU\( sign\(<'access_token'"
 prio:
     regex "!KU\( sign\(<'dpop'"
@@ -402,7 +411,7 @@ prio:
 deprio:
     regex "!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio:
-    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+    regex "!KU\( (h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 
 tactic: multi_witness
 presort: s
@@ -417,7 +426,7 @@ prio:
 prio:
     regex "!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
 prio:
-    regex "!KU\( ~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)( |\.)"
+    regex "!KU\( ~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|cid2|jti|txid|rt)( |\.)"
 prio:
     regex "!KU\( sign\("
 deprio:
@@ -456,6 +465,8 @@ prio:
 prio:
     regex "!KU\( ~(ka|li|w|bsk|dsk|wik|aik|absk)( |\.)"
 prio:
+    regex "!KU\( ~(cid|cid2)( |\.)"
+prio:
     regex "!KU\( sign\(<'access_token'"
 prio:
     regex "!KU\( sign\(<'dpop'"
@@ -464,7 +475,7 @@ prio:
 deprio:
     regex "U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio:
-    regex "!KU\( (h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+    regex "!KU\( (h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|sign\(<'wallet)"
 
 /* ------------------------------------------------------------------ *
  *  Restrictions                                                      *
@@ -685,7 +696,7 @@ rule AdvAS_AuthzRedirected_Read:
       <'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg, $I>>),
     !CompromisedAS($A) ]
 --[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
-  [ Out(<~cid, $U, pwd>) ]
+  [ Out(<~cid, $U, pwd, chal, st, $cfg, $I>) ]
 
 rule AdvAS_Redirect:
   [ In(<~cid, $A2, chal2, ~st2, $cfg2, $I2>) ]
@@ -707,7 +718,7 @@ rule AdvAS_AuthzRedirected_Read:
       <'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI', chal, st, $cfg>>),
     !CompromisedAS($A) ]
 --[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
-  [ Out(<~cid, $U, pwd>) ]
+  [ Out(<~cid, $U, pwd, chal, st, $cfg>) ]
 
 rule AdvAS_Redirect:
   [ In(<~cid, $A2, chal2, ~st2, $cfg2>) ]
@@ -722,14 +733,14 @@ rule AdvAS_AuthzIState_Read:
       <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>>),
     !CompromisedAS($A) ]
 --[ AdvReadsAuthz($A, $U), AdvReadsAuthzIState($A, $U) ]->
-  [ Out(<~cid, $U, pwd, chal, ~st, $cfg, $I>) ]
+  [ Out(<~cid, $U, pwd, chal, ~st, $cfg, $I, ist>) ]
 
 rule AdvAS_AuthzRedirected_Read:
   [ ReqTLS($A, <~cid, 'h'>, <'authorize_istate_redirected', $U, pwd,
       <'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', chal, ~st, $cfg, $I, ist>>),
     !CompromisedAS($A) ]
 --[ AdvReadsAuthz($A, $U), AdvReadsAuthzRedirected($A, $U) ]->
-  [ Out(<~cid, $U, pwd>) ]
+  [ Out(<~cid, $U, pwd, chal, ~st, $cfg, $I, ist>) ]
 
 rule AdvAS_Redirect:
   [ In(<~cid, $A2, chal2, ~st2, $cfg2, $I2, ist2>) ]
@@ -795,7 +806,7 @@ rule AdvAS_TokenRT_Read:
   [ RTReqTLS($A, <~cid, 'h'>, <'token_rt', 'authorization_code', code, ~cv, wa, pop, dp>),
     !CompromisedAS($A) ]
 --[ AdvReadsToken($A), AdvReadsTokenRT($A) ]->
-  [ Out(<~cid, code, ~cv>) ]
+  [ Out(<~cid, code, ~cv, wa, pop, dp>) ]
 
 rule AdvAS_Refresh_Read:
   let wa  = <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>
@@ -804,7 +815,7 @@ rule AdvAS_Refresh_Read:
   [ RefReqTLS($A, <~cid, 'h'>, <'token', 'refresh_token', ~rt, wa, pop, dp>),
     !CompromisedAS($A) ]
 --[ AdvReadsToken($A), AdvReadsRefresh($A) ]->
-  [ Out(<~cid, ~rt>) ]
+  [ Out(<~cid, ~rt, wa, pop, dp>) ]
 
 /* Explicit adversary reply rule covering wait pattern W_Refresh. */
 rule AdvAS_TokenRT_Reply:
@@ -813,33 +824,22 @@ rule AdvAS_TokenRT_Reply:
   [ RTRespTLS(<~cid, 'h'>, <'token_response_rt', 'adv_at', ~rt>) ]
 
 #endif
-#ifdef not EXEC & not TENANT_SCOPED & not ISSUER_STATE
-rule AdvAS_Token_Reply:
-  let atp = <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti> in
-  [ In(<~cid, $A2, $aud, $U2, $cfg2, dpk, jti, k>) ]
---[ AdvTokenResponds() ]->
-  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
-
-#endif
-#ifdef not EXEC & TENANT_SCOPED & not ISSUER_STATE
-rule AdvAS_Token_Reply:
-  let atp = <'access_token', $A2, $aud, <$nsU, $U2>, <$nsC, $cfg2>, h(dpk), jti> in
-  [ In(<~cid, $A2, $aud, $nsU, $U2, $nsC, $cfg2, dpk, jti, k>) ]
---[ AdvTokenResponds() ]->
-  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
-
-#endif
-#ifdef not EXEC & ISSUER_STATE & not TENANT_SCOPED
-rule AdvAS_Token_Reply:
-  let atp = <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti, h(ist)> in
-  [ In(<~cid, $A2, $aud, $U2, $cfg2, dpk, jti, ist, k>) ]
---[ AdvTokenResponds() ]->
-  [ RespTLS(<~cid, 'h'>, <'token_response', <atp, sign(atp, k)>>) ]
-
-#endif
 #ifdef not EXEC
+rule AdvAS_Token_Reply:
+  [ In(<~cid, at>) ]
+--[ AdvTokenResponds() ]->
+  [ RespTLS(<~cid, 'h'>, <'token_response', at>) ]
 
-/* Compromised Credential Issuer: Nonce, Credential and Deferred Endpoints. */
+/* Compromised Credential Issuer: Credential Endpoint. */
+rule AdvISS_Cred_Read:
+  [ ReqTLS($I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof>),
+    !CompromisedIssuer($I) ]
+--[ AdvReadsCredReq($I) ]->
+  [ Out(<~cid, at, cfgreq, dp, proof>) ]
+
+#endif
+#ifdef not EXEC & NONCE_EP
+/* Compromised Credential Issuer: Nonce Endpoint. */
 rule AdvISS_Nonce_Read:
   [ ReqTLS($I, <~cid, 'h'>, <'nonce_request'>), !CompromisedIssuer($I) ]
 --[ AdvReadsNonceReq($I) ]->
@@ -849,12 +849,6 @@ rule AdvISS_Nonce_Reply:
   [ In(<~cid, ~cn>) ]
 --[ AdvServesNonce(~cn) ]->
   [ RespTLS(<~cid, 'h'>, <'nonce_response', ~cn>) ]
-
-rule AdvISS_Cred_Read:
-  [ ReqTLS($I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof>),
-    !CompromisedIssuer($I) ]
---[ AdvReadsCredReq($I) ]->
-  [ Out(<~cid, at, cfgreq, dp, proof>) ]
 
 #endif
 #ifdef not EXEC & not DEFERRED
@@ -881,7 +875,7 @@ rule AdvISS_Defer_Read:
   [ DefReqTLS($I, <~cid, 'h'>, <'deferred_request', <atp, atsig>, ~txid, <dp, dpsig>>),
     !CompromisedIssuer($I) ]
 --[ AdvReadsDeferReq($I) ]->
-  [ Out(<~cid, ~txid>) ]
+  [ Out(<~cid, <atp, atsig>, ~txid, <dp, dpsig>>) ]
 
 rule AdvISS_Defer_Cred_Reply:
   [ In(<~cid, cred>) ]
@@ -1189,6 +1183,8 @@ rule AS_Authorize_NoIss:
   [ AS_Code($A, ~code, chal, $U, $cfg, $I),
     RespTLS(<~c, 'h'>, <'authz_response_noiss', ~code, ~st>) ]
 
+#endif
+#ifdef AC & AS_NO_ISS & NONCE_EP
 rule W_Callback_NoIss:
   let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
       dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
@@ -1202,7 +1198,7 @@ rule W_Callback_NoIss:
     W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
 
 #endif
-#ifdef AC & not AS_NO_ISS & not REFRESH
+#ifdef AC & not AS_NO_ISS & not REFRESH & NONCE_EP
 /* 3.4 steps 4-5 / 7.1: Authorization Response reaches Wallet's redirect URI;
    Wallet matches state, checks iss (EqIss), sends Token Request to $A,
    generates binding key and queries $I's Nonce Endpoint (8). */
@@ -1219,31 +1215,25 @@ rule W_Callback:
     W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
 
 #endif
+#ifdef AC & not AS_NO_ISS & not REFRESH & not NONCE_EP
+/* 3.4 steps 4-5 / 7.1 without Nonce Endpoint: Wallet omits nonce_request. */
+rule W_Callback:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'authorization_code', code, ~cv,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_authz($U, $I, $A, $cfg, ~cv, ~st, ~dsk),
+    U_ua($U, ~cidu, $Acur, $A), RespTLS(<~cidu, 'h'>, <'authz_response', code, iss, ~st>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid) ]
+--[ WalletTokenReq($U, $I, $A, code), EqIss(iss, $A), Conn(~cid, $A) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq),
+    W_tok($U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk) ]
+
+#endif
 #ifdef AC & not REFRESH & not TENANT_SCOPED & not ISSUER_STATE
 /* 7.1 / 7.2: Token Endpoint, authorization_code grant. */
 rule AS_Token_AC:
   let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
-  [ AS_Code($A, code, chal, $U, $cfg, $I),
-    ReqTLS($A, <~c, tag>,
-      <'token', 'authorization_code', code, cv,
-       <<'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, wasig>,
-       <<'wallet_att_pop', 'CLIENT_ID', popaud>, popsig>,
-       <<'dpop', dpk, $A, 'token', 'no_ath'>, dpsig>>),
-    !LtkAS($A, ka), !PkWP(pkWP), Fr(~jti) ]
---[ CodeRedeemed($A, code),
-    TokenIssued($A, <atp, sign(atp, ka)>, $I, $U, $cfg, h(dpk)),
-    TokenIssuedOn($A, <atp, sign(atp, ka)>, tag),
-    EqPkce(chal, h(cv)),
-    EqClientAtt(verify(wasig, <'wallet_attestation', 'WP', 'CLIENT_ID', wpk>, pkWP), true),
-    EqClientAtt(verify(popsig, <'wallet_att_pop', 'CLIENT_ID', popaud>, wpk), true),
-    EqClientAtt(popaud, $A),
-    EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
-  [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
-
-#endif
-#ifdef AC & not REFRESH & TENANT_SCOPED & not ISSUER_STATE
-rule AS_Token_AC:
-  let atp = <'access_token', $A, $I, <$I, $U>, <$I, $cfg>, h(dpk), ~jti> in
   [ AS_Code($A, code, chal, $U, $cfg, $I),
     ReqTLS($A, <~c, tag>,
       <'token', 'authorization_code', code, cv,
@@ -1283,9 +1273,9 @@ rule AS_Token_AC:
   [ RespTLS(<~c, tag>, <'token_response', <atp, sign(atp, ka)>>) ]
 
 #endif
-#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE & NONCE_EP
 /* 7 / 15.5 / RFC 6749 s6 / RFC 9449 s5: Authorization Code Token Request yielding a
-   Refresh Token, followed by Refresh Token redemption. */
+   Refresh Token, followed by Refresh Token redemption (Wallet side). */
 rule W_Callback_RT:
   let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
       dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
@@ -1298,6 +1288,19 @@ rule W_Callback_RT:
   [ RTReqTLS($A, <~cid, 'h'>, treq), ReqTLS($I, <~cidn, 'h'>, <'nonce_request'>),
     TLS_RT($A, ~cid), W_rt_wait($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
 
+rule W_Refresh:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      rreq = <'token', 'refresh_token', ~rt, wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ W_rt_wait($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+    RTRespTLS(<~cid, 'h'>, <'token_response_rt', at_old, ~rt>),
+    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid2) ]
+--[ WalletRefreshReq($U, $I, $A, ~rt), Conn(~cid2, $A) ]->
+  [ RefReqTLS($A, <~cid2, 'h'>, rreq), W_tok($U, ~cid2, ~cidn, $I, $A, $cfg, ~dsk) ]
+
+#endif
+#ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
+/* 7 / 15.5 / RFC 6749 s6 / RFC 9449 s5: Refresh Token issuance and redemption (AS side). */
 rule AS_Token_AC_RT:
   let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
   [ AS_Code($A, code, chal, $U, $cfg, $I),
@@ -1319,16 +1322,6 @@ rule AS_Token_AC_RT:
     EqDpop(verify(dpsig, <'dpop', dpk, $A, 'token', 'no_ath'>, dpk), true) ]->
   [ !AS_RT($A, ~rt, $U, $cfg, $I, h(dpk)),
     RTRespTLS(<~c, tag>, <'token_response_rt', <atp, sign(atp, ka)>, ~rt>) ]
-
-rule W_Refresh:
-  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
-      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
-      rreq = <'token', 'refresh_token', ~rt, wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
-  [ W_rt_wait($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
-    RTRespTLS(<~cid, 'h'>, <'token_response_rt', at_old, ~rt>),
-    !Wallet($U, ~wik), !WalletAtt($U, wa), Fr(~cid2) ]
---[ WalletRefreshReq($U, $I, $A, ~rt), Conn(~cid2, $A) ]->
-  [ RefReqTLS($A, <~cid2, 'h'>, rreq), W_tok($U, ~cid2, ~cidn, $I, $A, $cfg, ~dsk) ]
 
 rule AS_Refresh:
   let atp = <'access_token', $A, $I, $U, $cfg, h(dpk), ~jti> in
@@ -1370,6 +1363,8 @@ rule ISS_Portal:
     SMS($U, ~txc, 'portal', $I, $A), SMS_Tap($U, ~txc, $I),
     Out(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>) ]
 
+#endif
+#ifdef PAC & TXCODE & NONCE_EP
 /* 7.1: Wallet scans public offer, checks !Meta($I, $A), collects
    Transaction Code from second channel (EqTxIssuer / EqTxEndpoint),
    and sends Token Request carrying $I (locations, checked under PAC_LOC),
@@ -1391,6 +1386,25 @@ rule W_Start_PAC:
     !DSK($U, ~dsk), W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk) ]
 
 #endif
+#ifdef PAC & TXCODE & not NONCE_EP
+/* 7.1 without Nonce Endpoint: Wallet omits nonce_request. */
+rule W_Start_PAC:
+  let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
+      dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
+      treq = <'token', 'pre-authorized_code', ~pac, ~txc, $I,
+              wa, <popp, sign(popp, ~wik)>, <dp, sign(dp, ~dsk)>> in
+  [ !Wallet($U, ~wik), !WalletAtt($U, wa), !Meta($I, $A),
+    In(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>),
+    SMS($U, ~txc, src, $Isms, $Asms),
+    Fr(~dsk), Fr(~cid) ]
+--[ WalletStart($U, $I, $A, $cfg), WalletPacTokenReq($U, $I, $A, ~pac),
+    DpopKeyGen($U, ~dsk), TxCodeEntered($U, ~txc),
+    EqTxIssuer($Isms, $I), EqTxEndpoint($Asms, $A),
+    Conn(~cid, $A) ]->
+  [ ReqTLS($A, <~cid, 'h'>, treq),
+    !DSK($U, ~dsk), W_tok($U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk) ]
+
+#endif
 #ifdef PAC & not TXCODE
 /* 4.1.1 default: Credential Offer without a tx_code object (no SMS). */
 rule ISS_Portal:
@@ -1399,6 +1413,8 @@ rule ISS_Portal:
   [ PreAuthz($A, ~pac, $U, $cfg, $I, 'no_txcode'),
     Out(<'offer', $I, $cfg, 'pre-authorized_code', ~pac, $A>) ]
 
+#endif
+#ifdef PAC & not TXCODE & NONCE_EP
 rule W_Start_PAC:
   let popp = <'wallet_att_pop', 'CLIENT_ID', $A>
       dp   = <'dpop', pk(~dsk), $A, 'token', 'no_ath'>
@@ -1520,7 +1536,7 @@ rule W_CredReq:
   let pp   = <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>
       dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
       creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <pp, sign(pp, ~bsk)>> in
-  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
+  [ W_tok($U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk),
     RespTLS(<~cid, 'h'>, <'token_response', at>), Fr(~cid3), Fr(~bsk) ]
 --[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
     WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
@@ -1640,19 +1656,6 @@ rule W_CredReq_Att:
     WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
     WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
   [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
-#endif
-#ifdef ATT_PROOF & not ATT_PROOF_AUD & not NONCE_EP
-rule W_CredReq_Att:
-  let kap  = <'key_attestation', 'WP', pk(~bsk), 'no_cnonce', 'no_aud'>
-      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
-      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
-  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
-    RespTLS(<~cid, 'h'>, <'token_response', at>),
-    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
---[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
-    WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
-    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
-  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
 
 #endif
 #ifdef ATT_PROOF & ATT_PROOF_AUD & NONCE_EP
@@ -1665,19 +1668,6 @@ rule W_CredReq_Att:
     !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
 --[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
     WalletRequests($U, $I, $cfg, pk(~bsk), cn), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
-    WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
-  [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
-#endif
-#ifdef ATT_PROOF & ATT_PROOF_AUD & not NONCE_EP
-rule W_CredReq_Att:
-  let kap  = <'key_attestation', 'WP', pk(~bsk), 'no_cnonce', $I>
-      dp   = <'dpop', pk(~dsk), $I, 'credential', h(at)>
-      creq = <'credential_request', at, $cfg, <dp, sign(dp, ~dsk)>, <kap, sign(kap, w)>> in
-  [ W_tok($U, ~cid, ~cidn, $I, $A, $cfg, ~dsk),
-    RespTLS(<~cid, 'h'>, <'token_response', at>),
-    !LtkWP(w), Fr(~cid3), Fr(~bsk) ]
---[ WalletHasAT($U, $I, $A, at), BindingKeyGen($U, pk(~bsk)), BindingKeyIs($U, ~bsk),
-    WalletRequests($U, $I, $cfg, pk(~bsk), 'no_cnonce'), WalletCredConn($U, $I, pk(~bsk), <~cid3, 'h'>),
     WalletSendsToken($U, $I, at), Conn(~cid3, $I) ]->
   [ ReqTLS($I, <~cid3, 'h'>, creq), !BSK($U, ~bsk), W_cred($U, ~cid3, $I, $cfg, ~dsk, ~bsk, at) ]
 
@@ -1796,7 +1786,7 @@ rule W_CredResp:
  *  LEMMAS                                                            *
  * ================================================================== */
 
-/* ---------------- helpers H1-H17 (reuse; sequential order) --------- */
+/* ---------------- helpers H1-H19 (incl. H10b, H15b; 21 reuse) ------ */
 
 /* H1  Wallet Provider signing key never leaks. */
 lemma helper_wp_key_secret [reuse]:
@@ -1936,16 +1926,6 @@ lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
        | (Ex #fc. FrontChannelLeak(A, code) @ #fc & #fc < #j)"
 
 #endif
-#ifdef AC & not ISS_CHECK & FRONT_CHANNEL
-lemma helper_code_leak [reuse, use_induction, heuristic={multi_origin}]:
-  "All A code U cfg I #i #j. CodeIssued(A, code, U, cfg, I) @ #i & K(code) @ #j
-     ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
-       | (Ex #t. CodeIssuedOn(A, code, 'a') @ #t & #t < #j)
-       | (Ex #fc. FrontChannelLeak(A, code) @ #fc & #fc < #j)
-       | (Ex U2 I2 A2 #t #w #r. CodeIssuedOn(A, code, 'h') @ #t & WalletTokenReq(U2, I2, A2, code) @ #w
-            & CompromiseAS(A2) @ #r & #r < #j & #t < #w & #w < #j)"
-
-#endif
 
 #ifdef AC & REFRESH & not TENANT_SCOPED & not ISSUER_STATE
 /* H10b Refresh tokens: leak sources (inductive to close AdvAS_TokenRT_Reply). */
@@ -1967,9 +1947,9 @@ lemma helper_txc_leak [reuse, heuristic={multi_origin}]:
 #endif
 /* H12 Access tokens: an uncompromised server's token leaks only if issued
    on an adversary connection or presented by a Wallet to a compromised
-   Credential Issuer. */
+   Credential Issuer (inductive to close opaque AdvAS_Token_Reply). */
 #ifdef not TENANT_SCOPED & not ISSUER_STATE
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   "All A ka aud U cfg jkt jti #i #j.
       ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti>, ka)) @ #j
      ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
@@ -1984,7 +1964,7 @@ lemma helper_token_leak [reuse, heuristic={multi_origin}]:
 
 #endif
 #ifdef TENANT_SCOPED & not ISSUER_STATE
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   "All A ka aud nsU U nsC cfg jkt jti #i #j.
       ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, <nsU, U>, <nsC, cfg>, jkt, jti>, ka)) @ #j
      ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
@@ -1999,7 +1979,7 @@ lemma helper_token_leak [reuse, heuristic={multi_origin}]:
 
 #endif
 #ifdef ISSUER_STATE & not TENANT_SCOPED
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   "All A ka aud U cfg jkt jti isth #i #j.
       ASKeyGen(A, ka) @ #i & K(sign(<'access_token', A, aud, U, cfg, jkt, jti, isth>, ka)) @ #j
      ==> (Ex #r. CompromiseAS(A) @ #r & #r < #j)
@@ -2049,6 +2029,19 @@ lemma helper_dpop_cred_origin [reuse, heuristic={multi_origin}]:
     & K(sign(<'dpop', pk(dsk), I, 'credential', ath>, dsk)) @ #j
      ==> (Ex #c. CompromiseWallet(U) @ #c & #c < #j)
        | (Ex #c. CompromiseIssuer(I) @ #c & #c < #j)"
+
+#ifdef DEFERRED
+/* H15b DPoP deferred-endpoint proof secrecy: an uncompromised Wallet's
+   deferred DPoP proof for Issuer I leaks only if U's Wallet or Issuer I is
+   compromised. */
+lemma helper_dpop_defer_origin [reuse, heuristic={multi_origin}]:
+  "All U dsk I ath #g #j.
+      DpopKeyGen(U, dsk) @ #g
+    & K(sign(<'dpop', pk(dsk), I, 'deferred', ath>, dsk)) @ #j
+     ==> (Ex #c. CompromiseWallet(U) @ #c & #c < #j)
+       | (Ex #c. CompromiseIssuer(I) @ #c & #c < #j)"
+
+#endif
 
 /* H16 PKCE code_verifier secrecy under front-channel capabilities.
    Under PAR (not FRONT_CHANNEL_REQ), both code_verifier and code_challenge
@@ -2255,63 +2248,66 @@ solve( (∃ cfg #r.
                               h(pk(x)), jti>,
                              ~ka)
                    ) @ #vk.20 )
-              case Adv_TLS_Response_case_4
-              solve( !KU( ~txc ) @ #vk.55 )
-                case Adv_Tenant_PreAuth
-                solve( !KU( ~pac ) @ #vk.56 )
-                  case Adv_Tenant_PreAuth
+              case Adv_TLS_Response_case_3
+              solve( !KU( ~code ) @ #vk.55 )
+                case Adv_TLS_Response
+                solve( !KU( ~p ) @ #vk.81 )
+                  case Adv_OwnPwd
                   solve( !KU( sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)
-                         ) @ #vk.52 )
+                         ) @ #vk.57 )
                     case AdvISS_Cred_Read_case_10
                     solve( !KU( sign(<'dpop', pk(x), $I.1, 'credential', 
                                       h(<
-                                         <'access_token', $A.1, $I.1, $U.1, $cfg.1, h(pk(x)), ~jti.1
-                                         >, 
-                                         sign(<'access_token', $A.1, $I.1, $U.1, $cfg.1, h(pk(x)), 
+                                         <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(x)), 
+                                          ~jti.1>, 
+                                         sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(x)), 
                                                ~jti.1>,
                                               ~ka.1)
                                         >)
                                      >,
                                      x)
-                           ) @ #vk.46 )
+                           ) @ #vk.53 )
                       case c_sign
                       solve( !KU( sign(<'dpop', pk(x), $A.1, 'token', 'no_ath'>, x)
-                             ) @ #vk.75 )
+                             ) @ #vk.83 )
                         case c_sign
                         solve( !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.1)
                                          >,
                                          ~w)
-                               ) @ #vk.72 )
+                               ) @ #vk.80 )
                           case Adv_Instance
                           solve( !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A.1>, ~aik)
-                                 ) @ #vk.74 )
+                                 ) @ #vk.82 )
                             case c_sign
-                            solve( !KU( ~aik ) @ #vk.78 )
+                            solve( !KU( ~aik ) @ #vk.90 )
                               case Adv_Instance
-                              solve( !KU( ~jti.1 ) @ #vk.50 )
+                              solve( !KU( ~jti.1 ) @ #vk.58 )
                                 case Adv_TLS_Response
-                                solve( !KU( ~cn ) @ #vk.62 )
+                                solve( !KU( ~cn ) @ #vk.70 )
                                   case Adv_TLS_Response
-                                  solve( !KU( ~cidn ) @ #vk.78 )
+                                  solve( !KU( ~cidn ) @ #vk.90 )
                                     case AdvISS_Nonce_Read
                                     solve( !KU( h(<
-                                                   <'access_token', $A.1, $I.1, $U.1, $cfg.1, 
+                                                   <'access_token', $A.1, $I.1, 'ADV', $cfg.1, 
                                                     h(pk(x)), ~jti.1>, 
-                                                   sign(<'access_token', $A.1, $I.1, $U.1, $cfg.1, 
+                                                   sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, 
                                                          h(pk(x)), ~jti.1>,
                                                         ~ka.1)
                                                   >)
-                                           ) @ #vk.60 )
+                                           ) @ #vk.68 )
                                       case c_h
-                                      solve( !KU( pk(x) ) @ #vk.59 )
+                                      solve( !KU( pk(x) ) @ #vk.67 )
                                         case c_pk
-                                        solve( !KU( h(pk(x)) ) @ #vk.60 )
+                                        solve( !KU( h(cv) ) @ #vk.89 )
                                           case c_h
-                                          solve( !KU( pk(~bsk) ) @ #vk.64 )
-                                            case AdvISS_Cred_Read
-                                            solve( !KU( pk(~aik) ) @ #vk.76 )
-                                              case Adv_Instance
-                                              SOLVED // trace found
+                                          solve( !KU( h(pk(x)) ) @ #vk.69 )
+                                            case c_h
+                                            solve( !KU( pk(~bsk) ) @ #vk.73 )
+                                              case AdvISS_Cred_Read
+                                              solve( !KU( pk(~aik) ) @ #vk.85 )
+                                                case Adv_Instance
+                                                SOLVED // trace found
+                                              qed
                                             qed
                                           qed
                                         qed
@@ -2335,7 +2331,6 @@ solve( (∃ cfg #r.
     qed
   qed
 qed
-
 
 /* P6  Wallet-side reception: a Credential accepted by U's Wallet is
    about U.  Same SMSInject scoping as P2. */

@@ -1,4 +1,4 @@
-digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_wallet_receives_own-case_1-case_1-case_1-Issuer_Setup-Issuer_Setup-AS_Setup-Serves_Setup-ISS_Credential_case_20-case_1-case_1-W_CredReq-W_CredReq-Adv_FrontChannel_Steal-Adv_FrontChannel_Steal" {
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_wallet_receives_own-case_1-case_1-case_1-Issuer_Setup-Issuer_Setup-AS_Setup-Serves_Setup-ISS_Nonce_Gen-W_CredReq_case_20-W_CredReq-Adv_FrontChannel_Steal-ISS_Credential-Adv_FrontChannel_Steal" {
 nodesep="0.3";
 ranksep="0.3";
 node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];

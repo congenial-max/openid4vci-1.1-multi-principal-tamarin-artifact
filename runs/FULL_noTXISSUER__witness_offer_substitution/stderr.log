@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -126,7 +126,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 14: !PkAS( $A, pk(x.4) ) ▶₃ #i
 15: !Serves( $A, $I.1 ) ▶₄ #i
 16: !LtkWP( w ) ▶₁ #wc
-17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'pre-authorized_code', pac.1, txc.2, loc.1, wa, pop, dp>) ▶₀ #r
+17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'authorization_code', code, cv, wa, pop, dp>) ▶₀ #r
 18: !CompromisedAS( $A.1 ) ▶₁ #r
 19: TokenIssuedOn( $A, tok, 'a' ) @ #d
 20: !KU( ~pac ) @ #vk.10
@@ -174,7 +174,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 14: !PkAS( $A, pk(x.4) ) ▶₃ #i
 15: !Serves( $A, $I.1 ) ▶₄ #i
 16: !LtkWP( w ) ▶₁ #wc
-17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'authorization_code', code, cv, wa, pop, dp>) ▶₀ #r
+17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'pre-authorized_code', pac.1, txc.2, loc.1, wa, pop, dp>) ▶₀ #r
 18: !CompromisedAS( $A.1 ) ▶₁ #r
 19: TokenIssuedOn( $A, tok, 'a' ) @ #d
 20: !KU( ~pac ) @ #vk.10
@@ -223,6 +223,52 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 15: !Serves( $A, $I.1 ) ▶₄ #i
 16: !LtkWP( w ) ▶₁ #wc
 17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'authorization_code', code, cv, wa, pop, dp>) ▶₀ #r
+18: !CompromisedAS( $A.1 ) ▶₁ #r
+19: !KU( ~pac ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+7
+8
+11
+17
+0
+1
+2
+3
+4
+5
+9
+10
+12
+13
+14
+15
+16
+18
+19
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Portal( $U.1, $I.1 ) ▶₀ #p
+1: !Serves( $A, $I.1 ) ▶₁ #p
+2: !LtkI( $I.1, li.1 ) ▶₂ #p
+3: !Wallet( $U.1, ~wik ) ▶₀ #s
+4: !WalletAtt( $U.1, wa.1 ) ▶₁ #s
+5: !Meta( $I.2, $A.1 ) ▶₂ #s
+6: SMS( $U.1, ~txc.1, src, $Isms, $Asms ) ▶₄ #s
+7: PreAuthz( $A, ~pac, $U, $cfg, $I, txc ) ▶₀ #d
+8: ReqTLS( $A, <~c, 'a'>,        <'token', 'pre-authorized_code', ~pac, txc, loc,          <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>,           sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>, x.1)>,          <<'wallet_att_pop', 'CLIENT_ID', $A>,           sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x)>,          <'dpop', pk(x.2), $A, 'token', 'no_ath'>,          sign(<'dpop', pk(x.2), $A, 'token', 'no_ath'>, x.2)>) ▶₁ #d
+9: !LtkAS( $A, ka ) ▶₂ #d
+10: !PkWP( pk(x.1) ) ▶₃ #d
+11: ReqTLS( $I.1, cid,        <'credential_request',          <<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,           sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,               x.4)         >,          $cfg.1,          <          <'dpop', pk(x.3), $I.1, 'credential',            h(<<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,               sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                   x.4)             >)          >,           sign(<'dpop', pk(x.3), $I.1, 'credential',                 h(<<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                    sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                        x.4)                  >)               >,               x.3)         >,          <'openid4vci_proof', pk(x.5), $I.1, cn>,          sign(<'openid4vci_proof', pk(x.5), $I.1, cn>, x.5)>) ▶₀ #i
+12: !CNonce( $I.1, cn ) ▶₁ #i
+13: !LtkI( $I.1, li ) ▶₂ #i
+14: !PkAS( $A, pk(x.4) ) ▶₃ #i
+15: !Serves( $A, $I.1 ) ▶₄ #i
+16: !LtkWP( w ) ▶₁ #wc
+17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'pre-authorized_code', pac.1, txc.2, loc.1, wa, pop, dp>) ▶₀ #r
 18: !CompromisedAS( $A.1 ) ▶₁ #r
 19: !KU( ~pac ) @ #vk.10
 
@@ -367,52 +413,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 16
 17
 18
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !Portal( $U.1, $I.1 ) ▶₀ #p
-1: !Serves( $A, $I.1 ) ▶₁ #p
-2: !LtkI( $I.1, li.1 ) ▶₂ #p
-3: !Wallet( $U.1, ~wik ) ▶₀ #s
-4: !WalletAtt( $U.1, wa.1 ) ▶₁ #s
-5: !Meta( $I.2, $A.1 ) ▶₂ #s
-6: SMS( $U.1, ~txc.1, src, $Isms, $Asms ) ▶₄ #s
-7: PreAuthz( $A, ~pac, $U, $cfg, $I, txc ) ▶₀ #d
-8: ReqTLS( $A, <~c, 'a'>,        <'token', 'pre-authorized_code', ~pac, txc, loc,          <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>,           sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x)>, x.1)>,          <<'wallet_att_pop', 'CLIENT_ID', $A>,           sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x)>,          <'dpop', pk(x.2), $A, 'token', 'no_ath'>,          sign(<'dpop', pk(x.2), $A, 'token', 'no_ath'>, x.2)>) ▶₁ #d
-9: !LtkAS( $A, ka ) ▶₂ #d
-10: !PkWP( pk(x.1) ) ▶₃ #d
-11: ReqTLS( $I.1, cid,        <'credential_request',          <<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,           sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,               x.4)         >,          $cfg.1,          <          <'dpop', pk(x.3), $I.1, 'credential',            h(<<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,               sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                   x.4)             >)          >,           sign(<'dpop', pk(x.3), $I.1, 'credential',                 h(<<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                    sign(<'access_token', $A, $I.1, $U.1, $cfg.1, h(pk(x.3)), jti.1>,                        x.4)                  >)               >,               x.3)         >,          <'openid4vci_proof', pk(x.5), $I.1, cn>,          sign(<'openid4vci_proof', pk(x.5), $I.1, cn>, x.5)>) ▶₀ #i
-12: !CNonce( $I.1, cn ) ▶₁ #i
-13: !LtkI( $I.1, li ) ▶₂ #i
-14: !PkAS( $A, pk(x.4) ) ▶₃ #i
-15: !Serves( $A, $I.1 ) ▶₄ #i
-16: !LtkWP( w ) ▶₁ #wc
-17: ReqTLS( $A.1, <~cid.1, 'h'>,        <'token', 'pre-authorized_code', pac.1, txc.2, loc.1, wa, pop, dp>) ▶₀ #r
-18: !CompromisedAS( $A.1 ) ▶₁ #r
-19: !KU( ~pac ) @ #vk.10
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-6
-7
-8
-11
-17
-0
-1
-2
-3
-4
-5
-9
-10
-12
-13
-14
-15
-16
-18
-19
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 

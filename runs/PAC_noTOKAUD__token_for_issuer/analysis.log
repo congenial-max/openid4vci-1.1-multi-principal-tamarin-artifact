@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/PAC_noTOKAUD__token_for_issuer/injected.spthy
+analyzed: injected.spthy
 
   output:          result.spthy
-  processing time: 33.72s
+  processing time: 30.83s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -27,7 +27,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
   holder_binding_cross (all-traces): analysis incomplete (1 steps)
   proof_subject (all-traces): analysis incomplete (1 steps)
   auth_issuance (all-traces): analysis incomplete (1 steps)
-  token_for_issuer (all-traces): falsified - found trace (149 steps)
+  token_for_issuer (all-traces): falsified - found trace (141 steps)
   proof_for_issuer (all-traces): analysis incomplete (1 steps)
   wallet_receives_own (all-traces): analysis incomplete (1 steps)
   issuance_agreement (all-traces): analysis incomplete (1 steps)
@@ -51,24 +51,24 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/PAC_noTOKAUD__token_for_issuer/injected.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=PROOF_AUD -D=NONCE_EP --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
-	User time (seconds): 45.47
-	System time (seconds): 1.44
-	Percent of CPU this job got: 138%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.98
+	Command being timed: "timeout 420 tamarin-prover injected.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=PROOF_AUD -D=NONCE_EP --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
+	User time (seconds): 42.38
+	System time (seconds): 1.32
+	Percent of CPU this job got: 140%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:31.04
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1829868
+	Maximum resident set size (kbytes): 1585788
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 462926
-	Voluntary context switches: 88434
-	Involuntary context switches: 37242
+	Minor (reclaiming a frame) page faults: 402497
+	Voluntary context switches: 68590
+	Involuntary context switches: 1318
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 3360
+	File system outputs: 3352
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -67,11 +67,13 @@ deprio: {id}
 tactic: multi_main
 presort: s
 prio: {id}
-  regex"∃|∥"
+  regex"∃|∥" & not regex"WalletCredConn|WalletRequests"
 prio: {id}
   regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
 prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
@@ -87,11 +89,13 @@ prio: {id}
 prio: {id}
   regex"!KU\(~txc(|\.)"
 deprio: {id}
+  regex"WalletCredConn|WalletRequests"
+deprio: {id}
   regex"!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
   regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_proof
 presort: s
 prio: {id}
@@ -107,6 +111,8 @@ prio: {id}
 prio: {id}
   regex"AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -117,7 +123,7 @@ prio: {id}
 deprio: {id}
   regex"!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_witness
 presort: s
 prio: {id}
@@ -131,7 +137,7 @@ prio: {id}
 prio: {id}
   regex"!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
 prio: {id}
-  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)(|\.)"
+  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|cid2|jti|txid|rt)(|\.)"
 prio: {id}
   regex"!KU\(sign\("
 deprio: {id}
@@ -165,6 +171,8 @@ prio: {id}
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -173,7 +181,7 @@ prio: {id}
 deprio: {id}
   regex"U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|sign\(<'wallet)"
 
 restriction Equality:
   "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
@@ -362,7 +370,7 @@ rule (modulo E) AdvAS_AuthzIState_Read:
    !CompromisedAS( $A )
    ]
   --[ AdvReadsAuthz( $A, $U ), AdvReadsAuthzIState( $A, $U ) ]->
-   [ Out( <~cid, $U, pwd, chal, ~st, $cfg, $I> ) ]
+   [ Out( <~cid, $U, pwd, chal, ~st, $cfg, $I, ist> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -375,7 +383,7 @@ rule (modulo E) AdvAS_AuthzRedirected_Read:
    !CompromisedAS( $A )
    ]
   --[ AdvReadsAuthz( $A, $U ), AdvReadsAuthzRedirected( $A, $U ) ]->
-   [ Out( <~cid, $U, pwd> ) ]
+   [ Out( <~cid, $U, pwd, chal, ~st, $cfg, $I, ist> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -412,15 +420,19 @@ rule (modulo E) AdvAS_TokenAC_Read:
   /* has exactly the trivial AC variant */
 
 rule (modulo E) AdvAS_Token_Reply:
-   [ In( <~cid, $A2, $aud, $U2, $cfg2, dpk, jti, ist, k> ) ]
+   [ In( <~cid, at> ) ]
   --[ AdvTokenResponds( ) ]->
+   [ RespTLS( <~cid, 'h'>, <'token_response', at> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Cred_Read:
    [
-   RespTLS( <~cid, 'h'>,
-            <'token_response', 
-             <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti, h(ist)>, 
-             sign(<'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti, h(ist)>, k)>
-   )
+   ReqTLS( $I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof> ),
+   !CompromisedIssuer( $I )
    ]
+  --[ AdvReadsCredReq( $I ) ]->
+   [ Out( <~cid, at, cfgreq, dp, proof> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -435,16 +447,6 @@ rule (modulo E) AdvISS_Nonce_Reply:
    [ In( <~cid, ~cn> ) ]
   --[ AdvServesNonce( ~cn ) ]->
    [ RespTLS( <~cid, 'h'>, <'nonce_response', ~cn> ) ]
-
-  /* has exactly the trivial AC variant */
-
-rule (modulo E) AdvISS_Cred_Read:
-   [
-   ReqTLS( $I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof> ),
-   !CompromisedIssuer( $I )
-   ]
-  --[ AdvReadsCredReq( $I ) ]->
-   [ Out( <~cid, at, cfgreq, dp, proof> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -1377,7 +1379,7 @@ guarded formula characterizing all counter-examples:
 */
 by sorry
 
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   all-traces
   "∀ A ka aud U cfg jkt jti isth #i #j.
     ((ASKeyGen( A, ka ) @ #i) ∧

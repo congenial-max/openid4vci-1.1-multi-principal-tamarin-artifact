@@ -2,36 +2,36 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy
+analyzed: ../../oid4vci_multi.spthy
 
   output:          result.spthy
-  processing time: 686.03s
+  processing time: 472.30s
   
   helper_wp_key_secret (all-traces): verified (2 steps)
   helper_iss_key_secret (all-traces): verified (3 steps)
   helper_as_key_secret (all-traces): verified (3 steps)
   helper_wallet_keys_secret (all-traces): verified (48 steps)
-  helper_token_origin (all-traces): verified (45 steps)
+  helper_token_origin (all-traces): verified (25 steps)
   helper_proof_origin (all-traces): verified (84 steps)
   helper_conn_leak (all-traces): verified (47 steps)
   helper_redirect (all-traces): verified (9 steps)
   helper_pwd_leak (all-traces): verified (6 steps)
   helper_code_leak (all-traces): verified (17 steps)
   helper_txc_leak (all-traces): verified (6 steps)
-  helper_token_leak (all-traces): verified (49 steps)
+  helper_token_leak (all-traces): verified (32 steps)
   helper_bsk_unique (all-traces): verified (2 steps)
   helper_proof_leak (all-traces): verified (55 steps)
   helper_dpop_cred_origin (all-traces): verified (34 steps)
   helper_issue_uses_wallet_conn (all-traces): verified (84 steps)
   helper_cred_origin (all-traces): verified (9 steps)
   helper_wallet_receives_origin (all-traces): verified (159 steps)
-  holder_binding (all-traces): verified (273 steps)
-  holder_binding_cross (all-traces): verified (230 steps)
+  holder_binding (all-traces): verified (159 steps)
+  holder_binding_cross (all-traces): verified (128 steps)
   proof_subject (all-traces): analysis incomplete (1 steps)
-  auth_issuance (all-traces): verified (143 steps)
-  token_for_issuer (all-traces): verified (195 steps)
+  auth_issuance (all-traces): verified (61 steps)
+  token_for_issuer (all-traces): verified (137 steps)
   proof_for_issuer (all-traces): analysis incomplete (1 steps)
-  wallet_receives_own (all-traces): verified (147 steps)
+  wallet_receives_own (all-traces): verified (155 steps)
   issuance_agreement (all-traces): analysis incomplete (1 steps)
   one_issuance_per_key (all-traces): analysis incomplete (1 steps)
   witness_mixup (exists-trace): falsified - no trace found (22 steps)
@@ -61,24 +61,24 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
 
 ==============================================================================
 
-	Command being timed: "timeout 1800 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=PAC -D=TXCODE -D=TXCODE_ISSUER -D=PAC_CLIENT_ATT -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_redirect --prove=helper_pwd_leak --prove=helper_code_leak --prove=helper_txc_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=holder_binding --prove=holder_binding_cross --prove=auth_issuance --prove=token_for_issuer --prove=wallet_receives_own --prove=witness_mixup --prove=witness_cotenant_replay --prove=witness_cross_tenant_self --prove=witness_tenant_mint --prove=witness_cross_tenant_self_pac --prove=witness_offer_substitution --prove=witness_offer_cotenant --prove=witness_proof_replay --prove=sanity_code_single_use --prove=sanity_pac_single_use --prove=sanity_wallet_uses_serving_as --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N3 -M20G -RTS"
-	User time (seconds): 1403.11
-	System time (seconds): 18.99
-	Percent of CPU this job got: 206%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:27.10
+	Command being timed: "timeout 1800 tamarin-prover ../../oid4vci_multi.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=PAC -D=TXCODE -D=TXCODE_ISSUER -D=PAC_CLIENT_ATT -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_redirect --prove=helper_pwd_leak --prove=helper_code_leak --prove=helper_txc_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=holder_binding --prove=holder_binding_cross --prove=auth_issuance --prove=token_for_issuer --prove=wallet_receives_own --prove=witness_mixup --prove=witness_cotenant_replay --prove=witness_cross_tenant_self --prove=witness_tenant_mint --prove=witness_cross_tenant_self_pac --prove=witness_offer_substitution --prove=witness_offer_cotenant --prove=witness_proof_replay --prove=sanity_code_single_use --prove=sanity_pac_single_use --prove=sanity_wallet_uses_serving_as --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N3 -M20G -RTS"
+	User time (seconds): 925.95
+	System time (seconds): 14.26
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:53.28
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 10533560
+	Maximum resident set size (kbytes): 9327244
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 2643383
-	Voluntary context switches: 1865163
-	Involuntary context switches: 107830
+	Minor (reclaiming a frame) page faults: 2341809
+	Voluntary context switches: 1403833
+	Involuntary context switches: 81169
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 632
+	File system outputs: 544
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -5,10 +5,10 @@
   "quant": "exists-trace",
   "outcome": "verified (12 steps)",
   "steps": 12,
-  "wall_s": 159.83,
-  "rss_kb": 5100460,
+  "wall_s": 85.91,
+  "rss_kb": 5011252,
   "trace": "yes",
-  "method": "auto_seqdfs",
+  "method": "auto_single",
   "flags": [
     "AC",
     "PKCE",

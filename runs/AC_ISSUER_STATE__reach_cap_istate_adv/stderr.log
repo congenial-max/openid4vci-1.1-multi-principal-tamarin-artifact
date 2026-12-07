@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -74,7 +74,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !LtkAS( $As, ka.1 ) ▶₀ #r.1
 1: !KU( ~cidu ) @ #vk.24
 2: !KU( ~st.1 ) @ #vk.28
-3: U_ua( $U, ~cidu, $A.1, $As ) ▶₀ #vr.8
+3: U_ua( $U, ~cidu, $A.1, $As ) ▶₀ #vr.9
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 3

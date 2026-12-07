@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -768,48 +768,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~p ) @ #vk.46
-1: !KU( sign(<'dpop', pk(x.3), $I.1, 'credential',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,                   ~ka)             >)          >,          x.3)) @ #vk.87
-2: !KU( sign(<'openid4vci_proof', pk(x), $I.1, ~cn>, x) ) @ #vk.90
-3: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w)) @ #vk.98
-4: !KU( sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,          ~ka)) @ #vk.107
-5: !KU( sign(<'dpop', pk(x.1), $I.1, 'deferred',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>, ~ka)>)          >,          x.1)) @ #vk.112
-6: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,             ~ka)       >)) @ #vk.86
-7: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>, ~ka)>)) @ #vk.111
-8: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.100
-9: !KU( sign(<'dpop', pk(x.3), $A, 'token', 'no_ath'>, x.3)) @ #vk.102
-10: !KU( h(cv) ) @ #vk.56
-11: !KU( pk(x.3) ) @ #vk.83
-12: !KU( pk(x) ) @ #vk.89
-13: !KU( pk(x.2) ) @ #vk.97
-14: !KU( h(pk(x.1)) ) @ #vk.105
-15: !KU( pk(x.1) ) @ #vk.108
-16: !KU( ~jti.1 ) @ #vk.81
-17: !KU( h(pk(x.3)) ) @ #vk.80
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-16
-1
-2
-3
-4
-5
-8
-9
-0
-6
-7
-10
-11
-12
-13
-14
-15
-17
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~p ) @ #vk.46
 1: !KU( ~ka.1 ) @ #vk.117
 2: !KU( sign(<'dpop', pk(x.4), $I.1, 'credential',            h(<<'access_token', $A.1, aud, 'ADV', $cfg, h(pk(x.4)), jti.2>,               sign(<'access_token', $A.1, aud, 'ADV', $cfg, h(pk(x.4)), jti.2>,                   ~ka.1)             >)          >,          x.4)) @ #vk.89
 3: !KU( sign(<'openid4vci_proof', pk(x), $I.1, ~cn>, x) ) @ #vk.92
@@ -849,6 +807,48 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 16
 17
 18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.46
+1: !KU( sign(<'dpop', pk(x.3), $I.1, 'credential',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,                   ~ka)             >)          >,          x.3)) @ #vk.87
+2: !KU( sign(<'openid4vci_proof', pk(x), $I.1, ~cn>, x) ) @ #vk.90
+3: !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, ~w)) @ #vk.98
+4: !KU( sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,          ~ka)) @ #vk.107
+5: !KU( sign(<'dpop', pk(x.1), $I.1, 'deferred',            h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,               sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>, ~ka)>)          >,          x.1)) @ #vk.112
+6: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.3)), ~jti.1>,             ~ka)       >)) @ #vk.86
+7: !KU( h(<<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>,         sign(<'access_token', $A, $I, 'ADV', $cfg, h(pk(x.1)), jti>, ~ka)>)) @ #vk.111
+8: !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2) ) @ #vk.100
+9: !KU( sign(<'dpop', pk(x.3), $A, 'token', 'no_ath'>, x.3)) @ #vk.102
+10: !KU( h(cv) ) @ #vk.56
+11: !KU( pk(x.3) ) @ #vk.83
+12: !KU( pk(x) ) @ #vk.89
+13: !KU( pk(x.2) ) @ #vk.97
+14: !KU( h(pk(x.1)) ) @ #vk.105
+15: !KU( pk(x.1) ) @ #vk.108
+16: !KU( ~jti.1 ) @ #vk.81
+17: !KU( h(pk(x.3)) ) @ #vk.80
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+16
+1
+2
+3
+4
+5
+8
+9
+0
+6
+7
+10
+11
+12
+13
+14
+15
+17
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1339,6 +1339,18 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( pk(x) ) @ #vk.90
+1: !KU( h(pk(x.1)) ) @ #vk.86
+2: !KU( pk(~aik) ) @ #vk.97
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~wik ) @ #vk.103
 1: !KU( pk(x) ) @ #vk.90
 2: !KU( h(pk(~wik)) ) @ #vk.86
@@ -1349,18 +1361,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1
 2
 3
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( pk(x) ) @ #vk.90
-1: !KU( h(pk(x.1)) ) @ #vk.86
-2: !KU( pk(~aik) ) @ #vk.97
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 

@@ -6,7 +6,7 @@
   "outcome": "verified (2 steps)",
   "steps": 2,
   "wall_s": 8.08,
-  "rss_kb": 66700,
+  "rss_kb": 66432,
   "trace": "yes",
   "method": "auto_single",
   "flags": [

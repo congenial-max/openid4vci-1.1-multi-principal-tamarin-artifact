@@ -2,9 +2,9 @@
   "status": "ok",
   "profile": "AC_DEFERRED_noDEFAUD",
   "batch_tag": "main",
-  "wall_s": 1190.24,
-  "rss_kb": 28528392,
-  "n_lemmas": 32,
+  "wall_s": 2438.16,
+  "rss_kb": 30562944,
+  "n_lemmas": 33,
   "results": {
     "helper_wp_key_secret": {
       "quant": "all-traces",
@@ -28,8 +28,8 @@
     },
     "helper_token_origin": {
       "quant": "all-traces",
-      "outcome": "verified (29 steps)",
-      "steps": 29
+      "outcome": "verified (37 steps)",
+      "steps": 37
     },
     "helper_proof_origin": {
       "quant": "all-traces",
@@ -58,8 +58,8 @@
     },
     "helper_token_leak": {
       "quant": "all-traces",
-      "outcome": "verified (35 steps)",
-      "steps": 35
+      "outcome": "verified (46 steps)",
+      "steps": 46
     },
     "helper_bsk_unique": {
       "quant": "all-traces",
@@ -75,6 +75,11 @@
       "quant": "all-traces",
       "outcome": "verified (20 steps)",
       "steps": 20
+    },
+    "helper_dpop_defer_origin": {
+      "quant": "all-traces",
+      "outcome": "verified (36 steps)",
+      "steps": 36
     },
     "helper_issue_uses_wallet_conn": {
       "quant": "all-traces",
@@ -93,23 +98,23 @@
     },
     "holder_binding": {
       "quant": "all-traces",
-      "outcome": "verified (429 steps)",
-      "steps": 429
+      "outcome": "verified (433 steps)",
+      "steps": 433
     },
     "holder_binding_cross": {
       "quant": "all-traces",
-      "outcome": "verified (260 steps)",
-      "steps": 260
+      "outcome": "verified (276 steps)",
+      "steps": 276
     },
     "proof_subject": {
       "quant": "all-traces",
-      "outcome": "verified (36 steps)",
-      "steps": 36
+      "outcome": "verified (74 steps)",
+      "steps": 74
     },
     "auth_issuance": {
       "quant": "all-traces",
-      "outcome": "verified (435 steps)",
-      "steps": 435
+      "outcome": "verified (631 steps)",
+      "steps": 631
     },
     "proof_for_issuer": {
       "quant": "all-traces",
@@ -118,8 +123,8 @@
     },
     "wallet_receives_own": {
       "quant": "all-traces",
-      "outcome": "verified (342 steps)",
-      "steps": 342
+      "outcome": "verified (364 steps)",
+      "steps": 364
     },
     "issuance_agreement": {
       "quant": "all-traces",
@@ -128,8 +133,8 @@
     },
     "one_issuance_per_key": {
       "quant": "all-traces",
-      "outcome": "verified (1046 steps)",
-      "steps": 1046
+      "outcome": "verified (1034 steps)",
+      "steps": 1034
     },
     "witness_mixup": {
       "quant": "exists-trace",
@@ -143,8 +148,8 @@
     },
     "witness_cross_tenant_self": {
       "quant": "exists-trace",
-      "outcome": "falsified - no trace found (28 steps)",
-      "steps": 28
+      "outcome": "falsified - no trace found (26 steps)",
+      "steps": 26
     },
     "witness_proof_replay": {
       "quant": "exists-trace",

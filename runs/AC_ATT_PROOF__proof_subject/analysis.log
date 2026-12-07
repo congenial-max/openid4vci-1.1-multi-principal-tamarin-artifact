@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ATT_PROOF__proof_subject/injected.spthy
+analyzed: injected.spthy
 
   output:          result.spthy
-  processing time: 85.98s
+  processing time: 77.49s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -25,7 +25,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
   helper_wallet_receives_origin (all-traces): analysis incomplete (1 steps)
   holder_binding (all-traces): analysis incomplete (1 steps)
   holder_binding_cross (all-traces): analysis incomplete (1 steps)
-  proof_subject (all-traces): falsified - found trace (218 steps)
+  proof_subject (all-traces): falsified - found trace (200 steps)
   auth_issuance (all-traces): analysis incomplete (1 steps)
   token_for_issuer (all-traces): analysis incomplete (1 steps)
   proof_for_issuer (all-traces): analysis incomplete (1 steps)
@@ -52,21 +52,21 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ATT_PROOF__proof_subject/injected.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP -D=ATT_PROOF --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
-	User time (seconds): 120.93
-	System time (seconds): 3.65
-	Percent of CPU this job got: 143%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:26.54
+	Command being timed: "timeout 420 tamarin-prover injected.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP -D=ATT_PROOF --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
+	User time (seconds): 109.35
+	System time (seconds): 3.20
+	Percent of CPU this job got: 144%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17.97
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 5006204
+	Maximum resident set size (kbytes): 4240852
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1258309
-	Voluntary context switches: 188492
-	Involuntary context switches: 1774
+	Minor (reclaiming a frame) page faults: 1066041
+	Voluntary context switches: 168093
+	Involuntary context switches: 1597
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 6504

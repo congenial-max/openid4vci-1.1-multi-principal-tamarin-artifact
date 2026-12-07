@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -56,7 +56,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6: !LtkI( $I.1, li ) ▶₂ #i
 7: !PkAS( $A, pk(x) ) ▶₃ #i
 8: !Serves( $A, $I.1 ) ▶₄ #i
-9: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
+9: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
 10: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 11: !Serves( $A, $I ) ▶₂ #a
 12: !LtkAS( $A, ka ) ▶₃ #a
@@ -94,7 +94,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6: !LtkI( $I.1, li ) ▶₂ #i
 7: !PkAS( $A, pk(x) ) ▶₃ #i
 8: !Serves( $A, $I.1 ) ▶₄ #i
-9: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
+9: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
 10: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 11: !Serves( $A, $I ) ▶₂ #a
 12: !LtkAS( $A, ka ) ▶₃ #a
@@ -646,28 +646,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~p ) @ #vk.41
-1: !KU( ~ka ) @ #vk.92
-2: splitEqs(0)
-3: splitEqs(1)
-4: !KU( sign(<'openid4vci_proof', pk(x), $I.1, ~cn>, x) ) @ #vk.90
-5: !KU( h(cv) ) @ #vk.50
-6: !KU( pk(x) ) @ #vk.89
-7: !KU( pk(~aik) ) @ #vk.64
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-1
-4
-0
-2
-3
-5
-6
-7
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~p ) @ #vk.41
 1: splitEqs(0)
 2: splitEqs(1)
 3: splitEqs(3)
@@ -689,6 +667,28 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6
 8
 9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~p ) @ #vk.41
+1: !KU( ~ka ) @ #vk.92
+2: splitEqs(0)
+3: splitEqs(1)
+4: !KU( sign(<'openid4vci_proof', pk(x), $I.1, ~cn>, x) ) @ #vk.90
+5: !KU( h(cv) ) @ #vk.50
+6: !KU( pk(x) ) @ #vk.89
+7: !KU( pk(~aik) ) @ #vk.64
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+4
+0
+2
+3
+5
+6
+7
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -766,22 +766,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: splitEqs(1)
-1: !KU( h(cv) ) @ #vk.56
-2: !KU( pk(x) ) @ #vk.90
-3: !KU( pk(~aik) ) @ #vk.68
-4: !KU( h(dpk) ) @ #vk.80
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
-3
-4
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: splitEqs(1)
 1: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.75
 2: !KU( h(cv) ) @ #vk.56
 3: !KU( pk(x.1) ) @ #vk.90
@@ -797,6 +781,22 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4
 5
 6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: splitEqs(1)
+1: !KU( h(cv) ) @ #vk.56
+2: !KU( pk(x) ) @ #vk.90
+3: !KU( pk(~aik) ) @ #vk.68
+4: !KU( h(dpk) ) @ #vk.80
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -929,5 +929,13 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
 1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( h(dpk) ) @ #vk.82
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

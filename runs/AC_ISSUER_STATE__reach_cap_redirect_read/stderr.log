@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -177,6 +177,32 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7: !KU( ~st2.1 ) @ #vk.33
 8: !KU( ~cidu.3 ) @ #vk.40
 9: !KU( ~st2.2 ) @ #vk.46
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+6
+8
+3
+5
+7
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.14
+5: !KU( ~st2 ) @ #vk.20
+6: !KU( ~cidu.2 ) @ #vk.27
+7: !KU( ~st2.1 ) @ #vk.33
+8: !KU( ~cidu.3 ) @ #vk.40
+9: !KU( ~st2.2 ) @ #vk.46
 10: !KU( ~cidu.4 ) @ #vk.53
 11: !KU( ~st2.3 ) @ #vk.59
 12: U_ua( $U, ~cidu.4, $A.5, $As ) ▶₀ #vr.12
@@ -195,32 +221,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7
 9
 11
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !CompromisedAS( $A ) ▶₁ #r
-1: !LtkAS( $As, ka ) ▶₀ #r.1
-2: !KU( ~cidu ) @ #vk.1
-3: !KU( ~st ) @ #vk.7
-4: !KU( ~cidu.1 ) @ #vk.14
-5: !KU( ~st2 ) @ #vk.20
-6: !KU( ~cidu.2 ) @ #vk.27
-7: !KU( ~st2.1 ) @ #vk.33
-8: !KU( ~cidu.3 ) @ #vk.40
-9: !KU( ~st2.2 ) @ #vk.46
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
-4
-6
-8
-3
-5
-7
-9
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -407,16 +407,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~st ) @ #vk.8
-1: !KU( ~st2 ) @ #vk.20
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~cidu ) @ #vk.1
 1: !KU( ~st ) @ #vk.7
 
@@ -452,7 +442,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !LtkAS( $As.1, ka.3 ) ▶₀ #r.2
 1: !KU( ~cidu.1 ) @ #vk.23
 2: !KU( ~st.2 ) @ #vk.29
-3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.17
+3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.18
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 3

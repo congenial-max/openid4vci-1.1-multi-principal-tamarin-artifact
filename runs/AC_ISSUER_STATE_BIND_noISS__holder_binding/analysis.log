@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ISSUER_STATE_BIND_noISS__holder_binding/injected.spthy
+analyzed: injected.spthy
 
   output:          result.spthy
-  processing time: 102.65s
+  processing time: 91.17s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -24,7 +24,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
   helper_issue_uses_wallet_conn (all-traces): analysis incomplete (1 steps)
   helper_cred_origin (all-traces): analysis incomplete (1 steps)
   helper_wallet_receives_origin (all-traces): analysis incomplete (1 steps)
-  holder_binding (all-traces): falsified - found trace (341 steps)
+  holder_binding (all-traces): falsified - found trace (299 steps)
   holder_binding_cross (all-traces): analysis incomplete (1 steps)
   proof_subject (all-traces): analysis incomplete (1 steps)
   auth_issuance (all-traces): analysis incomplete (1 steps)
@@ -56,24 +56,24 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ISSUER_STATE_BIND_noISS__holder_binding/injected.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=ISSUER_STATE -D=ISSUER_STATE_BIND --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
-	User time (seconds): 144.82
-	System time (seconds): 4.14
+	Command being timed: "timeout 420 tamarin-prover injected.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=ISSUER_STATE -D=ISSUER_STATE_BIND --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
+	User time (seconds): 129.12
+	System time (seconds): 3.58
 	Percent of CPU this job got: 144%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:43.25
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.74
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 5979016
+	Maximum resident set size (kbytes): 4924672
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1499462
-	Voluntary context switches: 217410
-	Involuntary context switches: 2200
+	Minor (reclaiming a frame) page faults: 1237574
+	Voluntary context switches: 195210
+	Involuntary context switches: 1299
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 4728
+	File system outputs: 4712
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

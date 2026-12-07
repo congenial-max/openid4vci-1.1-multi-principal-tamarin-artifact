@@ -67,11 +67,13 @@ deprio: {id}
 tactic: multi_main
 presort: s
 prio: {id}
-  regex"∃|∥"
+  regex"∃|∥" & not regex"WalletCredConn|WalletRequests"
 prio: {id}
   regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
 prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
@@ -87,11 +89,13 @@ prio: {id}
 prio: {id}
   regex"!KU\(~txc(|\.)"
 deprio: {id}
+  regex"WalletCredConn|WalletRequests"
+deprio: {id}
   regex"!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
   regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_proof
 presort: s
 prio: {id}
@@ -107,6 +111,8 @@ prio: {id}
 prio: {id}
   regex"AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -117,7 +123,7 @@ prio: {id}
 deprio: {id}
   regex"!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_witness
 presort: s
 prio: {id}
@@ -131,7 +137,7 @@ prio: {id}
 prio: {id}
   regex"!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
 prio: {id}
-  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)(|\.)"
+  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|cid2|jti|txid|rt)(|\.)"
 prio: {id}
   regex"!KU\(sign\("
 deprio: {id}
@@ -165,6 +171,8 @@ prio: {id}
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -173,7 +181,7 @@ prio: {id}
 deprio: {id}
   regex"U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|sign\(<'wallet)"
 
 restriction Equality:
   "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
@@ -375,7 +383,7 @@ rule (modulo E) AdvAS_AuthzRedirected_Read:
    !CompromisedAS( $A )
    ]
   --[ AdvReadsAuthz( $A, $U ), AdvReadsAuthzRedirected( $A, $U ) ]->
-   [ Out( <~cid, $U, pwd> ) ]
+   [ Out( <~cid, $U, pwd, chal, st, $cfg, $I> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -412,28 +420,9 @@ rule (modulo E) AdvAS_TokenAC_Read:
   /* has exactly the trivial AC variant */
 
 rule (modulo E) AdvAS_Token_Reply:
-   [ In( <~cid, $A2, $aud, $U2, $cfg2, dpk, jti, k> ) ]
+   [ In( <~cid, at> ) ]
   --[ AdvTokenResponds( ) ]->
-   [
-   RespTLS( <~cid, 'h'>,
-            <'token_response', <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, 
-             sign(<'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, k)>
-   )
-   ]
-
-  /* has exactly the trivial AC variant */
-
-rule (modulo E) AdvISS_Nonce_Read:
-   [ ReqTLS( $I, <~cid, 'h'>, 'nonce_request' ), !CompromisedIssuer( $I ) ]
-  --[ AdvReadsNonceReq( $I ) ]->
-   [ Out( ~cid ) ]
-
-  /* has exactly the trivial AC variant */
-
-rule (modulo E) AdvISS_Nonce_Reply:
-   [ In( <~cid, ~cn> ) ]
-  --[ AdvServesNonce( ~cn ) ]->
-   [ RespTLS( <~cid, 'h'>, <'nonce_response', ~cn> ) ]
+   [ RespTLS( <~cid, 'h'>, <'token_response', at> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -588,11 +577,10 @@ rule (modulo E) W_Callback:
    W_authz( $U, $I, $A, $cfg, ~cv, ~st, ~dsk ),
    U_ua( $U, ~cidu, $Acur, $A ),
    RespTLS( <~cidu, 'h'>, <'authz_response', code, iss, ~st> ),
-   !Wallet( $U, ~wik ), !WalletAtt( $U, wa ), Fr( ~cid ), Fr( ~cidn )
+   !Wallet( $U, ~wik ), !WalletAtt( $U, wa ), Fr( ~cid )
    ]
   --[
-  WalletTokenReq( $U, $I, $A, code ), EqIss( iss, $A ), Conn( ~cid, $A ),
-  Conn( ~cidn, $I )
+  WalletTokenReq( $U, $I, $A, code ), EqIss( iss, $A ), Conn( ~cid, $A )
   ]->
    [
    ReqTLS( $A, <~cid, 'h'>,
@@ -602,8 +590,7 @@ rule (modulo E) W_Callback:
             <'dpop', pk(~dsk), $A, 'token', 'no_ath'>, 
             sign(<'dpop', pk(~dsk), $A, 'token', 'no_ath'>, ~dsk)>
    ),
-   ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' ),
-   W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )
+   W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )
    ]
 
   /* has exactly the trivial AC variant */
@@ -816,7 +803,7 @@ rule (modulo E) No_Nonce_Any:
 
 rule (modulo E) W_CredReq:
    [
-   W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ),
+   W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ),
    RespTLS( <~cid, 'h'>, <'token_response', at> ), Fr( ~cid3 ), Fr( ~bsk )
    ]
   --[
@@ -1329,36 +1316,18 @@ simplify
 solve( !KU( sign(<'access_token', $A, aud, U, cfg, jkt, jti>, ~ka)
        ) @ #vk )
   case AdvISS_Cred_Read_case_1
-  solve( !KU( ~ka ) @ #vk.15 )
-    case Compromise_AS
-    by contradiction /* from formulas */
-  qed
+  by contradiction /* from formulas */
 next
   case AdvISS_Cred_Read_case_2
-  solve( !KU( ~ka ) @ #vk.15 )
-    case Compromise_AS
-    by contradiction /* from formulas */
-  qed
+  by contradiction /* from formulas */
 next
   case AdvISS_Cred_Read_case_3
-  solve( !KU( ~ka ) @ #vk.15 )
-    case Compromise_AS
-    by contradiction /* from formulas */
-  qed
+  by contradiction /* from formulas */
 next
   case AdvISS_Cred_Read_case_4
   by contradiction /* from formulas */
 next
   case AdvISS_Cred_Read_case_5
-  by contradiction /* from formulas */
-next
-  case AdvISS_Cred_Read_case_6
-  by contradiction /* from formulas */
-next
-  case AdvISS_Cred_Read_case_7
-  by contradiction /* from formulas */
-next
-  case AdvISS_Cred_Read_case_8
   by contradiction /* from formulas */
 next
   case Adv_TLS_Response_case_1
@@ -1523,7 +1492,7 @@ solve( Conn( c, S ) @ #i )
     by contradiction /* from formulas */
   qed
 next
-  case W_Callback_case_1
+  case W_Callback
   solve( !KU( ~cid ) @ #vk )
     case AdvAS_TokenAC_Read_case_1
     by contradiction /* from formulas */
@@ -1532,18 +1501,6 @@ next
     by contradiction /* from formulas */
   next
     case AdvAS_TokenAC_Read_case_3
-    by contradiction /* from formulas */
-  qed
-next
-  case W_Callback_case_2
-  solve( !KU( ~cidn ) @ #vk )
-    case AdvISS_Nonce_Read_case_1
-    by contradiction /* from formulas */
-  next
-    case AdvISS_Nonce_Read_case_2
-    by contradiction /* from formulas */
-  next
-    case AdvISS_Nonce_Read_case_3
     by contradiction /* from formulas */
   qed
 next
@@ -1722,7 +1679,7 @@ next
   qed
 qed
 
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   all-traces
   "∀ A ka aud U cfg jkt jti #i #j.
     ((ASKeyGen( A, ka ) @ #i) ∧
@@ -1778,79 +1735,102 @@ guarded formula characterizing all counter-examples:
    ⇒
     ((¬(#r < #j)) ∨ (¬(#t < #w)) ∨ (¬(#w < #j))))"
 */
-simplify
-solve( (∃ #t.
-         (TokenIssued( $A,
-                       <<'access_token', $A, aud, U, cfg, jkt, jti>, 
-                        sign(<'access_token', $A, aud, U, cfg, jkt, jti>, ~ka)>,
-                       aud, U, cfg, jkt
-          ) @ #t)
-        ∧
-         #t < #j)  ∥
-       (∃ #r. (CompromiseAS( $A ) @ #r) ∧ #r < #j) )
-  case case_1
-  solve( !LtkAS( $A, ~ka ) ▶₂ #t )
-    case AS_Setup
-    solve( !PkWP( pk(x.2) ) ▶₃ #t )
-      case WP_Setup
-      solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)
-             ) @ #vk )
-        case AdvISS_Cred_Read_case_1
-        solve( !KU( ~ka ) @ #vk.15 )
-          case Compromise_AS
-          by contradiction /* from formulas */
-        qed
-      next
-        case AdvISS_Cred_Read_case_2
-        solve( !KU( ~ka ) @ #vk.15 )
-          case Compromise_AS
-          by contradiction /* from formulas */
-        qed
-      next
-        case AdvISS_Cred_Read_case_3
-        solve( !LtkAS( $A.1, ka.2 ) ▶₀ #r )
-          case AS_Setup
-          solve( !KU( ~ka ) @ #vk.15 )
-            case Compromise_AS
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (∃ #t.
+           (TokenIssued( $A,
+                         <<'access_token', $A, aud, U, cfg, jkt, jti>, 
+                          sign(<'access_token', $A, aud, U, cfg, jkt, jti>, ~ka)>,
+                         aud, U, cfg, jkt
+            ) @ #t)
+          ∧
+           #t < #j)  ∥
+         (∃ #r. (CompromiseAS( $A ) @ #r) ∧ #r < #j) )
+    case case_1
+    solve( (last(#j))  ∥
+           (∃ #r. (CompromiseAS( $A ) @ #r) ∧ (¬(last(#r))) ∧ (#r < #j))  ∥
+           (∃ #t.
+             (TokenIssuedOn( $A,
+                             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, 
+                              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>,
+                             'a'
+              ) @ #t)
+            ∧
+             (¬(last(#t))) ∧ (#t < #j))  ∥
+           (∃ U2 I2 #t #w #r.
+             (TokenIssuedOn( $A,
+                             <<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, 
+                              sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>,
+                             'h'
+              ) @ #t) ∧
+             (WalletSendsToken( U2, I2,
+                                <<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, 
+                                 sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>
+              ) @ #w) ∧
+             (CompromiseIssuer( I2 ) @ #r)
+            ∧
+             (¬(last(#r))) ∧
+             (¬(last(#w))) ∧
+             (¬(last(#t))) ∧
+             (#r < #j) ∧
+             (#t < #w) ∧
+             (#w < #j)) )
+      case case_1
+      solve( !LtkAS( $A, ~ka ) ▶₂ #t )
+        case AS_Setup
+        solve( !PkWP( pk(x.2) ) ▶₃ #t )
+          case WP_Setup
+          solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)
+                 ) @ #vk )
+            case AdvISS_Cred_Read_case_1
             by contradiction /* from formulas */
+          next
+            case AdvISS_Cred_Read_case_2
+            by contradiction /* from formulas */
+          next
+            case AdvISS_Cred_Read_case_3
+            by contradiction /* from formulas */
+          next
+            case AdvISS_Cred_Read_case_4
+            by contradiction /* from formulas */
+          next
+            case AdvISS_Cred_Read_case_5
+            by contradiction /* from formulas */
+          next
+            case Adv_TLS_Response_case_1
+            by contradiction /* from formulas */
+          next
+            case Adv_TLS_Response_case_2
+            by contradiction /* from formulas */
+          next
+            case Adv_TLS_Response_case_3
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~ka ) @ #vk.2 )
+              case Compromise_AS
+              by contradiction /* from formulas */
+            qed
           qed
         qed
-      next
-        case AdvISS_Cred_Read_case_4
-        by contradiction /* from formulas */
-      next
-        case AdvISS_Cred_Read_case_5
-        by contradiction /* from formulas */
-      next
-        case AdvISS_Cred_Read_case_6
-        by contradiction /* from formulas */
-      next
-        case AdvISS_Cred_Read_case_7
-        by contradiction /* from formulas */
-      next
-        case AdvISS_Cred_Read_case_8
-        by contradiction /* from formulas */
-      next
-        case Adv_TLS_Response_case_1
-        by contradiction /* from formulas */
-      next
-        case Adv_TLS_Response_case_2
-        by contradiction /* from formulas */
-      next
-        case Adv_TLS_Response_case_3
-        by contradiction /* from formulas */
-      next
-        case c_sign
-        solve( !KU( ~ka ) @ #vk.2 )
-          case Compromise_AS
-          by contradiction /* from formulas */
-        qed
       qed
+    next
+      case case_2
+      by contradiction /* from formulas */
+    next
+      case case_3
+      by contradiction /* from formulas */
+    next
+      case case_4
+      by contradiction /* from formulas */
     qed
+  next
+    case case_2
+    by contradiction /* from formulas */
   qed
-next
-  case case_2
-  by contradiction /* from formulas */
 qed
 
 lemma helper_bsk_unique [reuse]:
@@ -2200,12 +2180,12 @@ solve( !PkI( $I, pk(x) ) ▶₂ #w )
                      sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li)>
            ) ▶₁ #w )
       case AdvISS_Cred_Reply
-      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.32 )
+      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.20 )
         case Adv_TLS_Response
         by contradiction /* from formulas */
       next
         case c_sign
-        solve( !KU( ~li ) @ #vk.33 )
+        solve( !KU( ~li ) @ #vk.21 )
           case Compromise_Issuer
           by contradiction /* from formulas */
         qed
@@ -2221,12 +2201,12 @@ solve( !PkI( $I, pk(x) ) ▶₂ #w )
                      sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li)>
            ) ▶₁ #w )
       case AdvISS_Cred_Reply
-      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.27 )
+      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.15 )
         case Adv_TLS_Response
         by contradiction /* from formulas */
       next
         case c_sign
-        solve( !KU( ~li ) @ #vk.28 )
+        solve( !KU( ~li ) @ #vk.16 )
           case Compromise_Issuer
           by contradiction /* from formulas */
         qed
@@ -2242,12 +2222,12 @@ solve( !PkI( $I, pk(x) ) ▶₂ #w )
                      sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li)>
            ) ▶₁ #w )
       case AdvISS_Cred_Reply
-      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.38 )
+      solve( !KU( sign(<'credential', $I, $cfg, V, pk(~bsk)>, ~li) ) @ #vk.26 )
         case Adv_TLS_Response
         by contradiction /* from formulas */
       next
         case c_sign
-        solve( !KU( ~li ) @ #vk.39 )
+        solve( !KU( ~li ) @ #vk.27 )
           case Compromise_Issuer
           by contradiction /* from formulas */
         qed
@@ -2425,39 +2405,18 @@ solve( !LtkI( $I, li ) ▶₂ #i )
           solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)
                  ) @ #vk.20 )
             case AdvISS_Cred_Read_case_1
-            solve( !KU( ~ka ) @ #vk.48 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
+            by contradiction /* from formulas */
           next
             case AdvISS_Cred_Read_case_2
-            solve( !KU( ~ka ) @ #vk.48 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
+            by contradiction /* from formulas */
           next
             case AdvISS_Cred_Read_case_3
-            solve( !LtkAS( $A.1, ka.2 ) ▶₀ #r )
-              case AS_Setup
-              solve( !KU( ~ka ) @ #vk.48 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
+            by contradiction /* from formulas */
           next
             case AdvISS_Cred_Read_case_4
             by contradiction /* from formulas */
           next
             case AdvISS_Cred_Read_case_5
-            by contradiction /* from formulas */
-          next
-            case AdvISS_Cred_Read_case_6
-            by contradiction /* from formulas */
-          next
-            case AdvISS_Cred_Read_case_7
-            by contradiction /* from formulas */
-          next
-            case AdvISS_Cred_Read_case_8
             by contradiction /* from formulas */
           next
             case Adv_TLS_Response_case_1
@@ -2591,49 +2550,8 @@ solve( !LtkI( $I, li ) ▶₂ #i )
           by contradiction /* from formulas */
         next
           case W_CredReq_case_2
-          solve( (∃ #w.
-                   (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-                 (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( (∃ cfg #r.
-                     (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                    ∧
-                     #r < #i)  ∥
-                   (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-              case case_1
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            next
-              case case_2
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_2
-            solve( (∃ cfg #r.
-                     (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                    ∧
-                     #r < #i)  ∥
-                   (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-              case case_1
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            next
-              case case_2
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_3
+          solve( !KU( ~cid ) @ #vk.1 )
+            case AdvAS_TokenAC_Read
             by contradiction /* from formulas */
           qed
         next
@@ -2733,15 +2651,6 @@ solve( !LtkI( $I, li ) ▶₂ #i )
             case AdvISS_Cred_Read_case_5
             by contradiction /* from formulas */
           next
-            case AdvISS_Cred_Read_case_6
-            by contradiction /* from formulas */
-          next
-            case AdvISS_Cred_Read_case_7
-            by contradiction /* from formulas */
-          next
-            case AdvISS_Cred_Read_case_8
-            by contradiction /* from formulas */
-          next
             case Adv_TLS_Response_case_1
             solve( !KU( sign(<'dpop', pk(x), $I, 'credential', 
                               h(<<'access_token', $A, $I, $U, $cfg, h(pk(x)), ~jti>, 
@@ -2838,49 +2747,8 @@ solve( !LtkI( $I, li ) ▶₂ #i )
           by contradiction /* from formulas */
         next
           case W_CredReq_case_2
-          solve( (∃ #w.
-                   (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-                 (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( (∃ cfg #r.
-                     (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                    ∧
-                     #r < #i)  ∥
-                   (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-              case case_1
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            next
-              case case_2
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_2
-            solve( (∃ cfg #r.
-                     (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                    ∧
-                     #r < #i)  ∥
-                   (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-              case case_1
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            next
-              case case_2
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_3
+          solve( !KU( ~cid ) @ #vk.1 )
+            case AdvAS_TokenAC_Read
             by contradiction /* from formulas */
           qed
         next
@@ -2985,39 +2853,18 @@ solve( !LtkI( $I, li ) ▶₂ #i )
         solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)
                ) @ #vk.20 )
           case AdvISS_Cred_Read_case_1
-          solve( !KU( ~ka ) @ #vk.48 )
-            case Compromise_AS
-            by contradiction /* from formulas */
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_2
-          solve( !KU( ~ka ) @ #vk.48 )
-            case Compromise_AS
-            by contradiction /* from formulas */
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_3
-          solve( !LtkAS( $A.1, ka.2 ) ▶₀ #r )
-            case AS_Setup
-            solve( !KU( ~ka ) @ #vk.48 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_4
           by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_5
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_6
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_7
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_8
           by contradiction /* from formulas */
         next
           case Adv_TLS_Response_case_1
@@ -3040,49 +2887,8 @@ solve( !LtkI( $I, li ) ▶₂ #i )
         by contradiction /* from formulas */
       next
         case W_CredReq_case_2
-        solve( (∃ #w.
-                 (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-               (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-               (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-          case case_1
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
-        next
-          case case_2
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
-        next
-          case case_3
+        solve( !KU( ~cid ) @ #vk.1 )
+          case AdvAS_TokenAC_Read
           by contradiction /* from formulas */
         qed
       next
@@ -3159,39 +2965,18 @@ solve( !LtkI( $I, li ) ▶₂ #i )
         solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(x)), jti>, ~ka)
                ) @ #vk.20 )
           case AdvISS_Cred_Read_case_1
-          solve( !KU( ~ka ) @ #vk.48 )
-            case Compromise_AS
-            by contradiction /* from formulas */
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_2
-          solve( !KU( ~ka ) @ #vk.48 )
-            case Compromise_AS
-            by contradiction /* from formulas */
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_3
-          solve( !LtkAS( $A.1, ka.2 ) ▶₀ #r )
-            case AS_Setup
-            solve( !KU( ~ka ) @ #vk.48 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
+          by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_4
           by contradiction /* from formulas */
         next
           case AdvISS_Cred_Read_case_5
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_6
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_7
-          by contradiction /* from formulas */
-        next
-          case AdvISS_Cred_Read_case_8
           by contradiction /* from formulas */
         next
           case Adv_TLS_Response_case_1
@@ -3211,156 +2996,75 @@ solve( !LtkI( $I, li ) ▶₂ #i )
         qed
       next
         case W_CredReq_case_1
-        solve( (∃ #w.
-                 (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-               (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-               (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-          case case_1
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
+        solve( !KU( ~cid ) @ #vk.1 )
+          case AdvAS_TokenAC_Read
+          solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(~dsk)), jti>,
+                           ~ka)
+                 ) @ #vk.21 )
+            case Adv_TLS_Response_case_1
+            by contradiction /* from formulas */
           next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
+            case Adv_TLS_Response_case_2
+            by contradiction /* from formulas */
+          next
+            case Adv_TLS_Response_case_3
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~ka ) @ #vk.22 )
               case Compromise_AS
               by contradiction /* from formulas */
             qed
           qed
-        next
-          case case_2
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
-        next
-          case case_3
-          by contradiction /* from formulas */
         qed
       next
         case W_CredReq_case_2
-        solve( (∃ #w.
-                 (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-               (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-               (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-          case case_1
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
+        solve( !KU( ~cid ) @ #vk.1 )
+          case AdvAS_TokenAC_Read
+          solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(~dsk)), jti>,
+                           ~ka)
+                 ) @ #vk.16 )
+            case Adv_TLS_Response_case_1
+            by contradiction /* from formulas */
           next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
+            case Adv_TLS_Response_case_2
+            by contradiction /* from formulas */
+          next
+            case Adv_TLS_Response_case_3
+            by contradiction /* from formulas */
+          next
+            case c_sign
+            solve( !KU( ~ka ) @ #vk.17 )
               case Compromise_AS
               by contradiction /* from formulas */
             qed
           qed
-        next
-          case case_2
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          next
-            case case_2
-            solve( !KU( ~ka ) @ #vk.14 )
-              case Compromise_AS
-              by contradiction /* from formulas */
-            qed
-          qed
-        next
-          case case_3
-          by contradiction /* from formulas */
         qed
       next
         case W_CredReq_case_3
-        solve( (∃ #w.
-                 (WalletCredConn( $U.1, $I, pk(~bsk), <~cid3, 'h'> ) @ #w) ∧ #w < #i)  ∥
-               (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i)  ∥
-               (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
-          case case_1
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !LtkAS( $A.1, ka.1 ) ▶₀ #r )
-              case AS_Setup
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_2
-            solve( !LtkAS( $A.1, ka.1 ) ▶₀ #r )
-              case AS_Setup
-              solve( !KU( ~ka ) @ #vk.14 )
+        solve( !LtkAS( $A.1, ka.2 ) ▶₀ #r )
+          case AS_Setup
+          solve( !KU( ~cid ) @ #vk.1 )
+            case AdvAS_TokenAC_Read
+            solve( !KU( sign(<'access_token', $A, $I, $U, $cfg, h(pk(~dsk)), jti>,
+                             ~ka)
+                   ) @ #vk.27 )
+              case Adv_TLS_Response_case_1
+              by contradiction /* from formulas */
+            next
+              case Adv_TLS_Response_case_2
+              by contradiction /* from formulas */
+            next
+              case Adv_TLS_Response_case_3
+              by contradiction /* from formulas */
+            next
+              case c_sign
+              solve( !KU( ~ka ) @ #vk.28 )
                 case Compromise_AS
                 by contradiction /* from formulas */
               qed
             qed
           qed
-        next
-          case case_2
-          solve( (∃ cfg #r.
-                   (WalletRequests( $U.1, $I, cfg, pk(~bsk), 'no_cnonce' ) @ #r)
-                  ∧
-                   #r < #i)  ∥
-                 (∃ #r. (CompromiseWallet( $U.1 ) @ #r) ∧ #r < #i) )
-            case case_1
-            solve( !LtkAS( $A.1, ka.1 ) ▶₀ #r )
-              case AS_Setup
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          next
-            case case_2
-            solve( !LtkAS( $A.1, ka.1 ) ▶₀ #r )
-              case AS_Setup
-              solve( !KU( ~ka ) @ #vk.14 )
-                case Compromise_AS
-                by contradiction /* from formulas */
-              qed
-            qed
-          qed
-        next
-          case case_3
-          by contradiction /* from formulas */
         qed
       next
         case W_CredReq_case_4
@@ -3456,13 +3160,13 @@ solve( (∃ #g #i.
                   solve( !KU( sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)
                          ) @ #vk.48 )
                     case AdvISS_Cred_Read_case_1
-                    solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at ) ▶₀ #w )
+                    solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at.1 ) ▶₀ #w )
                       case W_CredReq
                       by contradiction /* from formulas */
                     qed
                   next
                     case AdvISS_Cred_Read_case_2
-                    solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at ) ▶₀ #w )
+                    solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at.1 ) ▶₀ #w )
                       case W_CredReq
                       by contradiction /* from formulas */
                     qed
@@ -3470,7 +3174,7 @@ solve( (∃ #g #i.
                     case AdvISS_Cred_Read_case_3
                     solve( !LtkAS( $A, ka.3 ) ▶₀ #r )
                       case AS_Setup
-                      solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at ) ▶₀ #w )
+                      solve( W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.1, ~bsk, at.1 ) ▶₀ #w )
                         case W_CredReq
                         by contradiction /* from formulas */
                       qed
@@ -3571,9 +3275,37 @@ solve( (∃ #g #i.
                          (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #i)  ∥
                          (∃ #r. (CompromiseIssuer( $I ) @ #r) ∧ #r < #i) )
                     case case_1
-                    solve( !KU( ~ka ) @ #vk.16 )
-                      case Compromise_AS
-                      by contradiction /* from formulas */
+                    solve( W_cred( $U, ~cid3, $I, $cfg, ~dsk.1, ~bsk, at ) ▶₀ #w )
+                      case W_CredReq
+                      solve( ReqTLS( $I, <~cid3, 'h'>,
+                                     <'credential_request', 
+                                      <<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>, 
+                                       sign(<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>, ~ka.1)>, 
+                                      $cfg, 
+                                      <
+                                       <'dpop', pk(x), $I, 'credential', 
+                                        h(<<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>, 
+                                           sign(<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>,
+                                                ~ka.1)
+                                          >)
+                                       >, 
+                                       sign(<'dpop', pk(x), $I, 'credential', 
+                                             h(<<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>, 
+                                                sign(<'access_token', $A.2, $I, $U.1, $cfg, h(pk(x)), jti.1>,
+                                                     ~ka.1)
+                                               >)
+                                            >,
+                                            x)
+                                      >, 
+                                      <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, 
+                                      sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>
+                             ) ▶₀ #i )
+                        case W_CredReq
+                        solve( !KU( ~cid ) @ #vk.8 )
+                          case AdvAS_TokenAC_Read
+                          by contradiction /* from formulas */
+                        qed
+                      qed
                     qed
                   next
                     case case_2
@@ -3986,7 +3718,7 @@ solve( (∃ cfg #r.
   case case_1
   solve( AS_Code( $A.1, code.1, h(cv.2), $U, $cfg, $I ) ▶₀ #tu )
     case AS_Authorize_case_1
-    solve( W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g )
+    solve( W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g )
       case W_Callback_case_2
       solve( AS_Code( $A.1, code, h(cv), 'ADV', $cfg.1, $I.1 ) ▶₀ #q )
         case AS_Authorize_Adv

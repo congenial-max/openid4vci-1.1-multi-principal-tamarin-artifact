@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ATT_PROOF__issuance_agreement/injected.spthy
+analyzed: injected.spthy
 
   output:          result.spthy
-  processing time: 85.65s
+  processing time: 78.84s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -30,7 +30,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
   token_for_issuer (all-traces): analysis incomplete (1 steps)
   proof_for_issuer (all-traces): analysis incomplete (1 steps)
   wallet_receives_own (all-traces): analysis incomplete (1 steps)
-  issuance_agreement (all-traces): falsified - found trace (218 steps)
+  issuance_agreement (all-traces): falsified - found trace (200 steps)
   one_issuance_per_key (all-traces): analysis incomplete (1 steps)
   witness_mixup (exists-trace): analysis incomplete (1 steps)
   witness_cotenant_replay (exists-trace): analysis incomplete (1 steps)
@@ -52,21 +52,21 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/AC_ATT_PROOF__issuance_agreement/injected.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP -D=ATT_PROOF --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
-	User time (seconds): 120.31
-	System time (seconds): 3.70
+	Command being timed: "timeout 420 tamarin-prover injected.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=NONCE_EP -D=ATT_PROOF --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
+	User time (seconds): 110.73
+	System time (seconds): 3.18
 	Percent of CPU this job got: 143%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:26.25
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.32
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 4988644
+	Maximum resident set size (kbytes): 4159144
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1255745
-	Voluntary context switches: 186647
-	Involuntary context switches: 1732
+	Minor (reclaiming a frame) page faults: 1044548
+	Voluntary context switches: 173903
+	Involuntary context switches: 1526
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 6504

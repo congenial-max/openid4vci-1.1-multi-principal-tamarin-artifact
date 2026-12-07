@@ -2,8 +2,8 @@
   "status": "ok",
   "profile": "AC_noPROOFAUD_noNONCE",
   "batch_tag": "main",
-  "wall_s": 123.36,
-  "rss_kb": 3492652,
+  "wall_s": 98.18,
+  "rss_kb": 3068944,
   "n_lemmas": 28,
   "results": {
     "helper_wp_key_secret": {
@@ -28,8 +28,8 @@
     },
     "helper_token_origin": {
       "quant": "all-traces",
-      "outcome": "verified (18 steps)",
-      "steps": 18
+      "outcome": "verified (12 steps)",
+      "steps": 12
     },
     "helper_proof_origin": {
       "quant": "all-traces",
@@ -38,8 +38,8 @@
     },
     "helper_conn_leak": {
       "quant": "all-traces",
-      "outcome": "verified (23 steps)",
-      "steps": 23
+      "outcome": "verified (19 steps)",
+      "steps": 19
     },
     "helper_redirect": {
       "quant": "all-traces",
@@ -58,8 +58,8 @@
     },
     "helper_token_leak": {
       "quant": "all-traces",
-      "outcome": "verified (23 steps)",
-      "steps": 23
+      "outcome": "verified (21 steps)",
+      "steps": 21
     },
     "helper_bsk_unique": {
       "quant": "all-traces",
@@ -93,28 +93,28 @@
     },
     "holder_binding": {
       "quant": "all-traces",
-      "outcome": "verified (75 steps)",
-      "steps": 75
+      "outcome": "verified (58 steps)",
+      "steps": 58
     },
     "holder_binding_cross": {
       "quant": "all-traces",
-      "outcome": "verified (61 steps)",
-      "steps": 61
+      "outcome": "verified (48 steps)",
+      "steps": 48
     },
     "auth_issuance": {
       "quant": "all-traces",
-      "outcome": "verified (42 steps)",
-      "steps": 42
+      "outcome": "verified (25 steps)",
+      "steps": 25
     },
     "token_for_issuer": {
       "quant": "all-traces",
-      "outcome": "verified (68 steps)",
-      "steps": 68
+      "outcome": "verified (43 steps)",
+      "steps": 43
     },
     "wallet_receives_own": {
       "quant": "all-traces",
-      "outcome": "verified (61 steps)",
-      "steps": 61
+      "outcome": "verified (63 steps)",
+      "steps": 63
     },
     "witness_mixup": {
       "quant": "exists-trace",

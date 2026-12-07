@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -703,5 +703,35 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Wallet( $U, ~wik ) ▶₀ #s
+1: !WalletAtt( $U, wa ) ▶₁ #s
+2: !Meta( $I, $A.2 ) ▶₂ #s
+3: !PkI( $I, pk(~li) ) ▶₂ #w.1
+4: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+5: !CNonce( $I, ~cn ) ▶₁ #i
+6: !LtkI( $I, ~li ) ▶₂ #i
+7: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
+8: !Serves( $A.1, $I ) ▶₄ #i
+9: CompromiseWallet( $U ) @ #r
+10: !KU( ~pac ) @ #vk.13
+11: !KU( ~pac.1 ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+4
+0
+1
+2
+3
+5
+6
+7
+8
+10
+11
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

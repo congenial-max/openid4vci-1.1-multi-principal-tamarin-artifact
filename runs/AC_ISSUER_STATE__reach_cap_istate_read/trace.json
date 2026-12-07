@@ -222,7 +222,7 @@
                                 "jgnFactId": "#r:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "Out",
-                                "jgnFactShow": "Out( <~cid, $U, ~p, h(~cv), ~st, $cfg, $I> )",
+                                "jgnFactShow": "Out( <~cid, $U, ~p, h(~cv), ~st, $cfg, $I, ist> )",
                                 "jgnFactTag": "OutFact",
                                 "jgnFactTerms": [
                                     {
@@ -268,25 +268,34 @@
                                                                                         "jgnConst": "$cfg"
                                                                                     },
                                                                                     {
-                                                                                        "jgnConst": "$I"
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "$I"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "ist"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair($I,ist)"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair($cfg,$I)"
+                                                                                "jgnShow": "pair($cfg,pair($I,ist))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair(~st,pair($cfg,$I))"
+                                                                        "jgnShow": "pair(~st,pair($cfg,pair($I,ist)))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair(h(~cv),pair(~st,pair($cfg,$I)))"
+                                                                "jgnShow": "pair(h(~cv),pair(~st,pair($cfg,pair($I,ist))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair(h(~cv),pair(~st,pair($cfg,$I))))"
+                                                        "jgnShow": "pair(~p,pair(h(~cv),pair(~st,pair($cfg,pair($I,ist)))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv),pair(~st,pair($cfg,$I)))))"
+                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv),pair(~st,pair($cfg,pair($I,ist))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair(~cid,pair($U,pair(~p,pair(h(~cv),pair(~st,pair($cfg,$I))))))"
+                                        "jgnShow": "pair(~cid,pair($U,pair(~p,pair(h(~cv),pair(~st,pair($cfg,pair($I,ist)))))))"
                                     }
                                 ]
                             }

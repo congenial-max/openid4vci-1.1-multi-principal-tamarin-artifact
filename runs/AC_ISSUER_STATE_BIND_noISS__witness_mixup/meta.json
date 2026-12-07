@@ -5,8 +5,8 @@
   "quant": "exists-trace",
   "outcome": "verified (44 steps)",
   "steps": 44,
-  "wall_s": 122.72,
-  "rss_kb": 6188768,
+  "wall_s": 117.96,
+  "rss_kb": 5737416,
   "trace": "yes",
   "method": "auto_single",
   "flags": [

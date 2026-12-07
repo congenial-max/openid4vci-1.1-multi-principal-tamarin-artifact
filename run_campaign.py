@@ -15,7 +15,7 @@ Phases (all resumable — completed outputs are cached unless --force):
   --phase phase1_hvy  : All 4 AC_META_SCOPE_* + 5 REFRESH/DEFERRED adversarial profiles (batched)
   --phase phase2a     : Stage 2a automatic SEQDFS direct falsification (81 cells: 72 core + 9 S3)
   --phase phase2b     : Stage 2b interactive-guided + batch-kernel-checked falsification
-  --phase phase2c     : Export individual .dot/.json traces (POS witnesses, F sanity, exec_*, reach_cap_*)
+  --phase phase2c     : Export individual .dot/.json traces (POS witnesses, canonical exec_*, reach_cap_*)
   --phase manifest    : Rebuild manifest.txt across all 64 profiles (no Tamarin required if cached)
   --phase all         : Run all phases in sequence
 """
@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -104,8 +105,40 @@ def load_profiles_spec():
     return profiles, spec
 
 
+WF_FATAL_SUBSTRINGS = (
+    "WARNING:",
+    "[Open Chains]",
+    "Too many chain constraints",
+    "tamarin-prover:",
+    "Fatal error",
+    "parse error",
+    "Segmentation fault",
+    "Bus error",
+    "Aborted",
+    "Killed",
+    "Terminated",
+    "Heap exhausted",
+    "Out of memory",
+    "Stack overflow",
+    "Exception",
+    "Command terminated by signal",
+    "Command exited with non-zero status",
+)
+
+
 def _is_clean_wf_text(txt):
-    return "All wellformedness checks were successful." in txt and "WARNING:" not in txt
+    seps = list(re.finditer(r"(?m)^--- STDERR ---\r?$", txt))
+    if len(seps) != 1:
+        return False
+    out_part = txt[:seps[0].start()]
+    err_part = txt[seps[0].end():]
+    if "All wellformedness checks were successful." not in out_part:
+        return False
+    if out_part.count("summary of summaries:") != 1:
+        return False
+    if not err_part.strip() or "maude tool:" not in err_part:
+        return False
+    return not any(bad in txt for bad in WF_FATAL_SUBSTRINGS)
 
 
 def run_wellformedness_one(profile, flags, tamarin_bin, maude_bin, timeout_s=300, force=False):
@@ -117,11 +150,16 @@ def run_wellformedness_one(profile, flags, tamarin_bin, maude_bin, timeout_s=300
             txt = f.read()
         if _is_clean_wf_text(txt):
             return profile, True, True, 0.0
+    if force and os.path.exists(wf_log):
+        os.remove(wf_log)
 
     core_cmd = [
-        tamarin_bin, SPTHY,
-        f"--with-maude={maude_bin}",
+        falsify_v2.bare_tool_name(tamarin_bin, "tamarin-prover"),
+        os.path.relpath(SPTHY, REPO_DIR),
+        f"--with-maude={falsify_v2.bare_tool_name(maude_bin, 'maude')}",
         "--derivcheck-timeout=60",
+        "--open-chains=1000",
+        "--saturation=1000",
     ] + [f"-D={fl}" for fl in flags]
     rc, stdout, tam_err, _time_block, elapsed = run_tamarin_cmd(
         core_cmd, REPO_DIR, timeout_s, tamarin_bin, maude_bin,
@@ -132,7 +170,11 @@ def run_wellformedness_one(profile, flags, tamarin_bin, maude_bin, timeout_s=300
     combined = stdout + "\n--- STDERR ---\n" + tam_err
     with open(wf_log, "w", encoding="utf-8") as f:
         f.write(combined)
-    ok = (rc == 0 and "All wellformedness checks were successful." in stdout and "WARNING:" not in combined)
+    ok = (
+        rc == 0
+        and "All wellformedness checks were successful." in stdout
+        and _is_clean_wf_text(combined)
+    )
     return profile, ok, False, elapsed
 
 
@@ -181,13 +223,17 @@ def get_compiled_lemmas(profile, flags=None, tamarin_bin=None, maude_bin=None):
             raise RuntimeError(
                 f"Invalid/incomplete well-formedness log {wf_log}. Re-run `--phase wf --force`."
             )
+    m_sep = re.search(r"(?m)^--- STDERR ---\r?$", txt)
+    out_txt = txt[:m_sep.start()] if m_sep else txt
     lemmas = []
     in_sum = False
-    for line in txt.splitlines():
+    for line in out_txt.splitlines():
         if "summary of summaries:" in line:
             in_sum = True
             continue
         if in_sum:
+            if line.strip().startswith("====="):
+                break
             m = re.match(r"\s+([A-Za-z0-9_]+)\s+\((all-traces|exists-trace)\):", line)
             if m:
                 lemmas.append((m.group(1), m.group(2)))
@@ -231,7 +277,7 @@ def parse_tamarin_stdout(txt):
 
 
 def parse_time_stats(txt):
-    wall_s = 0.0
+    wall_s = None
     wm = re.search(r"Elapsed \(wall clock\) time.*?:\s*(?:(\d+):)?(\d+):([\d.]+)", txt)
     if wm:
         h = int(wm.group(1)) if wm.group(1) else 0
@@ -284,8 +330,9 @@ def run_single_lemma(
             os.remove(fp)
 
     core_cmd = [
-        tamarin_bin, SPTHY,
-        f"--with-maude={maude_bin}",
+        falsify_v2.bare_tool_name(tamarin_bin, "tamarin-prover"),
+        os.path.relpath(SPTHY, run_dir),
+        f"--with-maude={falsify_v2.bare_tool_name(maude_bin, 'maude')}",
         "--derivcheck-timeout=60",
         "--quiet",
     ] + [f"-D={fl}" for fl in flags] + [
@@ -303,21 +350,22 @@ def run_single_lemma(
     with open(os.path.join(run_dir, "analysis.log"), "w", encoding="utf-8") as f:
         f.write(stdout + ("\n" + time_block + "\n" if time_block else ""))
     with open(os.path.join(run_dir, "stderr.log"), "w", encoding="utf-8") as f:
-        f.write(tam_err)
-    for fn in ("trace.dot", "trace.json"):
-        fp = os.path.join(run_dir, fn)
-        if os.path.exists(fp) and os.path.getsize(fp) == 0:
-            os.remove(fp)
+        f.write(tam_err + ("\n" if tam_err and not tam_err.endswith("\n") else ""))
 
     parsed = parse_tamarin_stdout(stdout)
     wall_s, rss_kb = parse_time_stats(time_block)
-    if wall_s == 0.0:
+    if wall_s is None:
         wall_s = elapsed
     dot_path = os.path.join(run_dir, "trace.dot")
     json_path = os.path.join(run_dir, "trace.json")
     dot_ok = os.path.exists(dot_path) and os.path.getsize(dot_path) > 0
     json_ok = _trace_json_has_graph(json_path)
     trace_exp = "yes" if (dot_ok and json_ok) else "no"
+    if trace_exp != "yes":
+        # Remove empty/stub trace exports (e.g., 0-byte trace.dot or 20-byte `{"graphs": []}` trace.json)
+        for fp in (dot_path, json_path):
+            if os.path.exists(fp):
+                os.remove(fp)
     if rc == 0 and lemma in parsed:
         meta = {
             "status": "ok",
@@ -370,8 +418,9 @@ def run_batch_profile(
             os.remove(fp)
 
     core_cmd = [
-        tamarin_bin, SPTHY,
-        f"--with-maude={maude_bin}",
+        falsify_v2.bare_tool_name(tamarin_bin, "tamarin-prover"),
+        os.path.relpath(SPTHY, bdir),
+        f"--with-maude={falsify_v2.bare_tool_name(maude_bin, 'maude')}",
         "--derivcheck-timeout=60",
         "--quiet",
     ] + [f"-D={fl}" for fl in flags] + [
@@ -388,11 +437,11 @@ def run_batch_profile(
     with open(os.path.join(bdir, "analysis.log"), "w", encoding="utf-8") as f:
         f.write(stdout + ("\n" + time_block + "\n" if time_block else ""))
     with open(os.path.join(bdir, "stderr.log"), "w", encoding="utf-8") as f:
-        f.write(tam_err)
+        f.write(tam_err + ("\n" if tam_err and not tam_err.endswith("\n") else ""))
 
     parsed = parse_tamarin_stdout(stdout)
     wall_s, rss_kb = parse_time_stats(time_block)
-    if wall_s == 0.0:
+    if wall_s is None:
         wall_s = elapsed
 
     missing = [l for l in proves if l not in parsed]
@@ -425,12 +474,54 @@ def run_batch_profile(
     return profile, batch_tag, meta, False
 
 
+def get_compiled_reuse_lemmas(flags):
+    """Return the set of compiled `[reuse]` lemma names from oid4vci_multi.spthy for `flags`."""
+    flags_set = set(flags)
+    with open(SPTHY, encoding="utf-8") as f:
+        orig_text = f.read()
+    out = []
+    depth = 0
+    active = True
+    for lineno, ln in enumerate(orig_text.splitlines(keepends=True), 1):
+        s = ln.strip()
+        if re.match(r"^#ifdef(?:\s|$)", s):
+            depth += 1
+            if depth > 1:
+                raise ValueError(f"Nested #ifdef (depth={depth}) at line {lineno}")
+            active = falsify_v2.eval_ifdef_expr(s[len("#ifdef"):].strip(), flags_set)
+        elif re.match(r"^#endif(?:\s|$)", s):
+            if s != "#endif":
+                raise ValueError(f"Unexpected tokens after #endif at line {lineno}: {s!r}")
+            depth -= 1
+            if depth < 0:
+                raise ValueError(f"Unmatched #endif at line {lineno}")
+            active = True
+        elif re.match(r"^#(else|elif|ifndef)\b", s):
+            raise ValueError(f"Unsupported preprocessor directive at line {lineno}: {s!r}")
+        elif active:
+            out.append(ln)
+    if depth != 0:
+        raise ValueError(f"Unbalanced #ifdef/#endif (remaining depth={depth})")
+    pp_nc = falsify_v2.strip_comments("".join(out))
+    reuse = set()
+    for m in re.finditer(
+        r"^\s*lemma\s+([A-Za-z0-9_]+)\s*\[([^\]]*)\]\s*:\s*(?:exists-trace|all-traces)?\s*\"",
+        pp_nc,
+        re.M,
+    ):
+        if re.search(r"\breuse\b", m.group(2)):
+            reuse.add(m.group(1))
+    return reuse
+
+
 def get_phase1_lemmas_for_profile(profile, flags, failing_set, tamarin_bin=None, maude_bin=None):
     compiled = [l for l, _ in get_compiled_lemmas(profile, flags, tamarin_bin, maude_bin)]
-    helpers = [l for l in compiled if l.startswith("helper_")]
-    props_v = [l for l in compiled if l in CORE_PROPS and l not in failing_set]
-    wits = [l for l in compiled if l.startswith("witness_")]
-    sans = [l for l in compiled if l in SANITY_LEMMAS and l not in failing_set]
+    reuse_set = get_compiled_reuse_lemmas(flags)
+    helpers = [l for l in compiled if l in reuse_set or l.startswith("helper_")]
+    helper_set = set(helpers)
+    props_v = [l for l in compiled if l in CORE_PROPS and l not in failing_set and l not in helper_set]
+    wits = [l for l in compiled if l.startswith("witness_") and l not in helper_set]
+    sans = [l for l in compiled if l in SANITY_LEMMAS and l not in failing_set and l not in helper_set]
     return helpers, props_v, wits, sans
 
 
@@ -488,7 +579,7 @@ def run_phase1_group(
             tag = "CACHED" if cached else "RUN"
             if meta["status"] == "ok":
                 ok += 1
-                rss_gb = round(meta["rss_kb"] / 1048576, 2)
+                rss_gib = round(meta["rss_kb"] / 1048576, 2)
                 anomalies = []
                 for l, r in meta["results"].items():
                     if l in CORE_PROPS and "verified" not in r["outcome"]:
@@ -497,7 +588,7 @@ def run_phase1_group(
                 s3_out = meta["results"].get("sanity_wallet_uses_serving_as", {}).get("outcome", "")
                 s3_tag = " S3=F" if "falsified" in s3_out else (" S3=V" if "verified" in s3_out else "")
                 anom_s = f" !!ANOM={anomalies}" if anomalies else ""
-                print(f"  [{tag:6s}] {p:32s} OK ({meta['n_lemmas']:2d} lems, {meta['wall_s']:6.1f}s, {rss_gb:4.1f}GB) POS_W={len(pos_w)}{s3_tag}{anom_s}", flush=True)
+                print(f"  [{tag:6s}] {p:32s} OK ({meta['n_lemmas']:2d} lems, {meta['wall_s']:6.1f}s, {rss_gib:4.1f}GiB) POS_W={len(pos_w)}{s3_tag}{anom_s}", flush=True)
             else:
                 fails.append((p, bt, meta))
                 print(f"  [FAIL  ] {p:32s} rc={meta.get('rc')} ({meta['wall_s']}s) solved={meta.get('solved')}", flush=True)
@@ -544,9 +635,10 @@ def _run_guided_single_cell(idx, p, l, fl, tamarin_bin, maude_bin):
     rn = f"{p}__{l}"
     out_dir = os.path.join(REPO_DIR, "runs", rn)
     os.makedirs(out_dir, exist_ok=True)
-    stale_meta = os.path.join(out_dir, "meta.json")
-    if os.path.exists(stale_meta):
-        os.remove(stale_meta)
+    for fn in ("meta.json", "result.spthy", "trace.dot", "trace.json", "injected.spthy"):
+        fp = os.path.join(out_dir, fn)
+        if os.path.exists(fp):
+            os.remove(fp)
 
     port = _reserve_interactive_port()
     work_dir = tempfile.mkdtemp(prefix=f".iwork_{idx}_{os.getpid()}_", dir=REPO_DIR)
@@ -560,6 +652,7 @@ def _run_guided_single_cell(idx, p, l, fl, tamarin_bin, maude_bin):
         )
     finally:
         _release_interactive_port(port)
+        shutil.rmtree(work_dir, ignore_errors=True)
 
     if not proof:
         return rn, False, f"search_failed({msg}, {time.time()-ts:.1f}s)"
@@ -628,7 +721,7 @@ def run_phase2b(profiles, failing, target_set, tamarin_bin, maude_bin, force=Fal
 
 
 def run_phase2c(profiles, spec, target_set, tamarin_bin, maude_bin, force=False):
-    """Export individual .dot/.json traces for POS witnesses, F sanity, canonical exec_*, and canonical reach_cap_*."""
+    """Export individual .dot/.json traces for POS witnesses, canonical exec_*, and canonical reach_cap_*."""
     wanted = {(p, l) for p, l in get_canonical_reaches(spec) if p in target_set}
     missing_batches = []
     for p in sorted(profiles):
@@ -642,8 +735,6 @@ def run_phase2c(profiles, spec, target_set, tamarin_bin, maude_bin, force=False)
                 m = json.load(f)
             for l, r in m.get("results", {}).items():
                 if l.startswith("witness_") and "verified" in r["outcome"]:
-                    wanted.add((p, l))
-                elif l in SANITY_LEMMAS and "falsified" in r["outcome"]:
                     wanted.add((p, l))
         else:
             missing_batches.append(p)
@@ -750,21 +841,21 @@ def build_manifest(profiles, spec):
             target_lemmas = [l for l, _ in compiled if l in exec_set]
         else:
             canon_execs = set(get_canonical_exec_for_profile(p, spec))
+            reuse_set = get_compiled_reuse_lemmas(fl)
             target_lemmas = [
                 l for l, _ in compiled
-                if l.startswith("helper_") or l in CORE_PROPS or l.startswith("witness_")
+                if l in reuse_set or l.startswith("helper_") or l in CORE_PROPS or l.startswith("witness_")
                 or l in SANITY_LEMMAS or l in canon_execs or (p, l) in canon_reaches
             ]
 
         batch_data = {}
-        for bt in ("main", "trace"):
-            mp = os.path.join(REPO_DIR, "batches", f"{p}__{bt}", "meta.json")
-            if os.path.exists(mp):
-                with open(mp, encoding="utf-8") as f:
-                    m = json.load(f)
-                if m.get("status") == "ok":
-                    for l, r in m["results"].items():
-                        batch_data[l] = (f"batches/{p}__{bt}", r, m["wall_s"], m["rss_kb"], m["method"])
+        mp = os.path.join(REPO_DIR, "batches", f"{p}__main", "meta.json")
+        if os.path.exists(mp):
+            with open(mp, encoding="utf-8") as f:
+                m = json.load(f)
+            if m.get("status") == "ok":
+                for l, r in m["results"].items():
+                    batch_data[l] = (f"batches/{p}__main", r, m["wall_s"], m["rss_kb"], m["method"])
 
         for l in target_lemmas:
             rn = f"{p}__{l}"
@@ -792,7 +883,7 @@ def build_manifest(profiles, spec):
     model_sha = sha256_file(SPTHY)
     spec_sha = sha256_file(SPEC)
     lines = [
-        "# OpenID4VCI 1.1 Multi-Principal Tamarin Analysis (v2 Clean Campaign) — Run Manifest",
+        "# OpenID4VCI 1.1 Multi-Principal Tamarin Verification Campaign Manifest",
         f"# Model SHA-256: {model_sha}",
         f"# Spec  SHA-256: {spec_sha}",
         "#",

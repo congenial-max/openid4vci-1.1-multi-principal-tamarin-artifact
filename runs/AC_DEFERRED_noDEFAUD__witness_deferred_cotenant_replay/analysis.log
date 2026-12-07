@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy
+analyzed: ../../oid4vci_multi.spthy
 
   output:          result.spthy
-  processing time: 445.63s
+  processing time: 554.08s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -21,6 +21,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
   helper_bsk_unique (all-traces): analysis incomplete (1 steps)
   helper_proof_leak (all-traces): analysis incomplete (1 steps)
   helper_dpop_cred_origin (all-traces): analysis incomplete (1 steps)
+  helper_dpop_defer_origin (all-traces): analysis incomplete (1 steps)
   helper_issue_uses_wallet_conn (all-traces): analysis incomplete (1 steps)
   helper_cred_origin (all-traces): analysis incomplete (1 steps)
   helper_wallet_receives_origin (all-traces): analysis incomplete (1 steps)
@@ -55,21 +56,21 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
 
 ==============================================================================
 
-	Command being timed: "timeout 900 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=DEFERRED --prove=witness_deferred_cotenant_replay --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M28G -RTS"
-	User time (seconds): 618.98
-	System time (seconds): 14.90
-	Percent of CPU this job got: 141%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:27.22
+	Command being timed: "timeout 900 tamarin-prover ../../oid4vci_multi.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=PKCE -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=DEFERRED --prove=witness_deferred_cotenant_replay --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N3 -M30G -RTS"
+	User time (seconds): 932.94
+	System time (seconds): 26.85
+	Percent of CPU this job got: 172%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:16.29
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 19140536
+	Maximum resident set size (kbytes): 24339336
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 4793985
-	Voluntary context switches: 971757
-	Involuntary context switches: 22917
+	Minor (reclaiming a frame) page faults: 6096278
+	Voluntary context switches: 2041385
+	Involuntary context switches: 13462
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 6632

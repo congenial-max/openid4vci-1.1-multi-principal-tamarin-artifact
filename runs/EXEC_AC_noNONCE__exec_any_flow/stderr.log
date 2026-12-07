@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -43,7 +43,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 5: W_cred( $U, ~cid3, $I, $cfg, ~dsk.1, ~bsk, at ) ▶₀ #w
 6: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg, $U, pk(~bsk)>, x)>) ▶₁ #w
 7: !PkI( $I, pk(x) ) ▶₂ #w
-8: W_tok( $U, ~cid, ~cidn, $I.1, $A.1, $cfg.1, ~dsk.2 ) ▶₀ #g
+8: W_tok( $U, ~cid, 'no_nonce', $I.1, $A.1, $cfg.1, ~dsk.2 ) ▶₀ #g
 9: RespTLS( <~cid, 'h'>, <'token_response', at.1> ) ▶₁ #g
 10: ReqTLS( $I, cid.1,        <'credential_request',          <<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>,           sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>, x.2)>,          $cfg,          <          <'dpop', pk(x.1), $I, 'credential',            h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>,               sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>, x.2)>)          >,           sign(<'dpop', pk(x.1), $I, 'credential',                 h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>,                    sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x.1)), jti>, x.2)>)               >,               x.1)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
 11: !CNonce( $I, cn ) ▶₁ #i
@@ -78,7 +78,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 5: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 6: !PkI( $I, pk(x.2) ) ▶₂ #w
-7: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+7: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 8: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 9: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
 10: !CNonce( $I, cn ) ▶₁ #i
@@ -112,7 +112,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 5: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 6: !PkI( $I.1, pk(x.2) ) ▶₂ #w
-7: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+7: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 8: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 9: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn>, ~bsk)>) ▶₀ #i
 10: !CNonce( $I.1, cn ) ▶₁ #i
@@ -148,7 +148,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 5: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 6: !PkI( $I.1, pk(x.2) ) ▶₂ #w
-7: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+7: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 8: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 9: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn>, ~bsk)>) ▶₀ #i
 10: !CNonce( $I.1, cn ) ▶₁ #i
@@ -203,7 +203,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>,          sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I, 'no_cnonce' ) ▶₁ #i
@@ -371,7 +371,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, cn>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I, cn ) ▶₁ #i
@@ -405,7 +405,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I, cid.1,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>,          sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I, 'no_cnonce' ) ▶₁ #i
@@ -439,7 +439,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I.1, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I.1, cn ) ▶₁ #i
@@ -473,7 +473,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I, cid.1,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>,          $cfg.1,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, $U, $cfg.1, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>,          sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I, 'no_cnonce' ) ▶₁ #i
@@ -507,7 +507,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: W_cred( $U, ~cid3.1, $I.1, $cfg.1, ~dsk.2, ~bsk, at.1 ) ▶₀ #w
 4: RespTLS( <~cid3.1, 'h'>,         <'credential_response',           <'credential', $I.1, $cfg.1, $U, pk(~bsk)>,           sign(<'credential', $I.1, $cfg.1, $U, pk(~bsk)>, x.2)>) ▶₁ #w
 5: !PkI( $I.1, pk(x.2) ) ▶₂ #w
-6: W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk ) ▶₀ #g
+6: W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk ) ▶₀ #g
 7: RespTLS( <~cid, 'h'>, <'token_response', at> ) ▶₁ #g
 8: ReqTLS( $I.1, cid.1,        <'credential_request',          <<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)         >,          $cfg.1,          <          <'dpop', pk(x), $I.1, 'credential',            h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)             >)          >,           sign(<'dpop', pk(x), $I.1, 'credential',                 h(<<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I.1, $U, $cfg.1, h(pk(x)), jti>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I.1, cn>,          sign(<'openid4vci_proof', pk(~bsk), $I.1, cn>, ~bsk)>) ▶₀ #i
 9: !CNonce( $I.1, cn ) ▶₁ #i
@@ -601,31 +601,5 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !Wallet( $U, ~wik ) ▶₀ #s
-1: !Meta( $I, $A.2 ) ▶₁ #s
-2: !ASAcct( $U, $A.2, pwd ) ▶₂ #s
-3: !PkI( $I, pk(~li) ) ▶₂ #w.1
-4: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, $U, $cfg, h(pk(x)), jti.1>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>,          sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>) ▶₀ #i
-5: !CNonce( $I, 'no_cnonce' ) ▶₁ #i
-6: !LtkI( $I, ~li ) ▶₂ #i
-7: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
-8: !Serves( $A.1, $I ) ▶₄ #i
-9: CompromiseWallet( $U ) @ #r
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-9
-4
-0
-1
-2
-3
-5
-6
-7
-8
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

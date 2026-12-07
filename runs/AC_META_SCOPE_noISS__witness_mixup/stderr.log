@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -90,7 +90,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 18: !Serves( $A2, $I ) ▶₄ #i
 19: !LtkWP( w.1 ) ▶₁ #wc
 20: !LtkAS( $A, ka.1 ) ▶₀ #r
-21: ReqTLS( $A2, <~c, 'a'>,        <'authorize_scope', $U, pwd, 'authorize_scope', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg>) ▶₀ #a
+21: ReqTLS( $A2, <~c, 'h'>,        <kind, $U, pwd, 'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI',          chal, ~st, $cfg>) ▶₀ #a
 22: !ASAcct( $U, $A2, pwd ) ▶₁ #a
 23: !Scope( $A2, $cfg, $I ) ▶₂ #a
 24: !Serves( $A2, $I ) ▶₃ #a
@@ -152,7 +152,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 18: !Serves( $A2, $I ) ▶₄ #i
 19: !LtkWP( w.1 ) ▶₁ #wc
 20: !LtkAS( $A, ka.1 ) ▶₀ #r
-21: ReqTLS( $A2, <~c, 'h'>,        <kind, $U, pwd, 'authorize_scope', 'CLIENT_ID', 'REDIRECT_URI',          chal, ~st, $cfg>) ▶₀ #a
+21: ReqTLS( $A2, <~c, 'a'>,        <'authorize_scope', $U, pwd, 'authorize_scope', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg>) ▶₀ #a
 22: !ASAcct( $U, $A2, pwd ) ▶₁ #a
 23: !Scope( $A2, $cfg, $I ) ▶₂ #a
 24: !Serves( $A2, $I ) ▶₃ #a
@@ -1401,34 +1401,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>,               sign(<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)          >,          x)) @ #vk.76
-1: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.79
-2: !KU( h(<<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.75
-3: !KU( sign(<'dpop', pk(x), $A2, 'token', 'no_ath'>, x) ) @ #vk.63
-4: !KU( h(cv) ) @ #vk.36
-5: !KU( pk(x) ) @ #vk.60
-6: !KU( pk(x.1) ) @ #vk.78
-7: !KU( ~st ) @ #vk.38
-8: !KU( ~jti ) @ #vk.72
-9: !KU( pk(~aik) ) @ #vk.54
-10: !KU( h(pk(x)) ) @ #vk.71
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-8
-0
-1
-3
-2
-4
-5
-6
-9
-10
-7
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~ka ) @ #vk.82
 1: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A2, $I, $U, $cfg, h(pk(x)), jti>,               sign(<'access_token', $A2, $I, $U, $cfg, h(pk(x)), jti>, ~ka)>)          >,          x)) @ #vk.77
 2: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.80
@@ -1455,6 +1427,34 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 9
 11
 10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>,               sign(<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)          >,          x)) @ #vk.76
+1: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.79
+2: !KU( h(<<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A2, $I, $U, $cfg, h(pk(x)), ~jti>, ~ka)>)) @ #vk.75
+3: !KU( sign(<'dpop', pk(x), $A2, 'token', 'no_ath'>, x) ) @ #vk.63
+4: !KU( h(cv) ) @ #vk.36
+5: !KU( pk(x) ) @ #vk.60
+6: !KU( pk(x.1) ) @ #vk.78
+7: !KU( ~st ) @ #vk.38
+8: !KU( ~jti ) @ #vk.72
+9: !KU( pk(~aik) ) @ #vk.54
+10: !KU( h(pk(x)) ) @ #vk.71
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+0
+1
+3
+2
+4
+5
+6
+9
+10
+7
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 

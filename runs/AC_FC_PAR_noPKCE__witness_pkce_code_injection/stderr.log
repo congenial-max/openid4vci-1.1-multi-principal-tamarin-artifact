@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -308,7 +308,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 22: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg, 'ADV', pk(~bsk)>,           sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li)>) ▶₁ #wr
 23: !PkI( $I, pk(li) ) ▶₂ #wr
 24: !LtkWP( w.1 ) ▶₁ #wc
-25: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
+25: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
 26: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 27: !Serves( $A, $I ) ▶₂ #a
 28: !LtkAS( $A, ka ) ▶₃ #a
@@ -378,7 +378,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 22: RespTLS( <~cid3.1, 'h'>,         <'credential_response', <'credential', $I, $cfg, 'ADV', pk(~bsk)>,           sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li)>) ▶₁ #wr
 23: !PkI( $I, pk(li) ) ▶₂ #wr
 24: !LtkWP( w.1 ) ▶₁ #wc
-25: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
+25: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
 26: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 27: !Serves( $A, $I ) ▶₂ #a
 28: !LtkAS( $A, ka ) ▶₃ #a
@@ -746,7 +746,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: ReqTLS( $A, <~c.1, 'h'>,        <'token', 'authorization_code', ~code, cv.1,          <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>,           sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, x.3)>,          <<'wallet_att_pop', 'CLIENT_ID', $A>,           sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2)>,          <'dpop', pk(x.4), $A, 'token', 'no_ath'>,          sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)>) ▶₁ #t
 1: !LtkAS( $A, ka.1 ) ▶₂ #t
 2: !PkWP( pk(x.3) ) ▶₃ #t
-3: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)             >)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+3: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
 4: !CNonce( $I, ~cn ) ▶₁ #i
 5: !LtkI( $I, li ) ▶₂ #i
 6: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
@@ -780,7 +780,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: ReqTLS( $A, <~c.1, 'h'>,        <'token', 'authorization_code', ~code, cv.1,          <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>,           sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(x.2)>, x.3)>,          <<'wallet_att_pop', 'CLIENT_ID', $A>,           sign(<'wallet_att_pop', 'CLIENT_ID', $A>, x.2)>,          <'dpop', pk(x.4), $A, 'token', 'no_ath'>,          sign(<'dpop', pk(x.4), $A, 'token', 'no_ath'>, x.4)>) ▶₁ #t
 1: !LtkAS( $A, ka.1 ) ▶₂ #t
 2: !PkWP( pk(x.3) ) ▶₃ #t
-3: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)             >)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+3: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
 4: !CNonce( $I, ~cn ) ▶₁ #i
 5: !LtkI( $I, li ) ▶₂ #i
 6: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
@@ -791,8 +791,8 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 11: !KU( ~st.1 ) @ #vk.5
 12: !KU( ~p ) @ #vk.12
 13: !KU( ~cid ) @ #vk.25
-14: !KU( ~cidn ) @ #vk.40
-15: !KU( ~cn ) @ #vk.41
+14: !KU( ~cidn ) @ #vk.28
+15: !KU( ~cn ) @ #vk.29
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -873,7 +873,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !LtkAS( $A, ka.1 ) ▶₂ #t
 1: !PkWP( pk(~w) ) ▶₃ #t
-2: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)             >)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+2: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
 3: !CNonce( $I, ~cn ) ▶₁ #i
 4: !LtkI( $I, li ) ▶₂ #i
 5: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
@@ -884,8 +884,8 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 10: !KU( ~st.1 ) @ #vk.5
 11: !KU( ~p ) @ #vk.12
 12: !KU( ~cid ) @ #vk.25
-13: !KU( ~cidn ) @ #vk.40
-14: !KU( ~cn ) @ #vk.41
+13: !KU( ~cidn ) @ #vk.28
+14: !KU( ~cn ) @ #vk.29
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 2
@@ -911,17 +911,18 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1: !PkWP( pk(~w) ) ▶₃ #t
 2: !CNonce( $I, ~cn ) ▶₁ #i
 3: !LtkI( $I, li ) ▶₂ #i
-4: !PkAS( $A2, pk(k) ) ▶₃ #i
-5: !Serves( $A2, $I ) ▶₄ #i
+4: !PkAS( $A.1, pk(x) ) ▶₃ #i
+5: !Serves( $A.1, $I ) ▶₄ #i
 6: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, 'ADV', pk(~bsk)>,           sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li)>) ▶₁ #wr
 7: !PkI( $I, pk(li) ) ▶₂ #wr
 8: !KU( ~code ) @ #vk.1
 9: !KU( ~st.1 ) @ #vk.5
 10: !KU( ~p ) @ #vk.13
 11: !KU( ~cid ) @ #vk.28
-12: !KU( ~cidn ) @ #vk.37
-13: !KU( ~cn ) @ #vk.38
-14: !KU( pk(~dsk) ) @ #vk.32
+12: !KU( ~cidn ) @ #vk.31
+13: !KU( ~cn ) @ #vk.32
+14: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.40
+15: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 6
@@ -935,9 +936,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 8
 11
 13
+14
 10
 12
-14
+15
 9
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
@@ -947,19 +949,20 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1: !PkWP( pk(~w) ) ▶₃ #t
 2: !CNonce( $I, ~cn ) ▶₁ #i
 3: !LtkI( $I, li ) ▶₂ #i
-4: !PkAS( $A2, pk(k) ) ▶₃ #i
-5: !Serves( $A2, $I ) ▶₄ #i
+4: !PkAS( $A.1, pk(x) ) ▶₃ #i
+5: !Serves( $A.1, $I ) ▶₄ #i
 6: !PkI( $I, pk(li) ) ▶₂ #wr
 7: !KU( ~code ) @ #vk.1
 8: !KU( ~st.1 ) @ #vk.5
 9: !KU( ~p ) @ #vk.15
 10: !KU( ~cid ) @ #vk.32
-11: !KU( ~cidn ) @ #vk.40
-12: !KU( ~cn ) @ #vk.41
-13: !KU( ~cid3 ) @ #vk.43
-14: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.48
-15: !KU( pk(~dsk) ) @ #vk.35
-16: !KU( pk(~bsk) ) @ #vk.47
+11: !KU( ~cidn ) @ #vk.35
+12: !KU( ~cn ) @ #vk.36
+13: !KU( ~cid3 ) @ #vk.45
+14: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.43
+15: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.50
+16: !KU( h(pk(~dsk)) ) @ #vk.41
+17: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -973,11 +976,12 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 10
 12
 14
+15
 9
 11
 13
-15
 16
+17
 8
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
@@ -990,10 +994,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4: !KU( ~st.1 ) @ #vk.5
 5: !KU( ~p ) @ #vk.14
 6: !KU( ~cid ) @ #vk.29
-7: !KU( ~cidn ) @ #vk.37
-8: !KU( ~cn ) @ #vk.38
-9: !KU( ~ka.1 ) @ #vk.35
-10: !KU( pk(~dsk) ) @ #vk.32
+7: !KU( ~cidn ) @ #vk.32
+8: !KU( ~cn ) @ #vk.33
+9: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.40
+10: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1014,19 +1018,20 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !PkWP( pk(~w) ) ▶₃ #t
 1: !CNonce( $I, ~cn ) ▶₁ #i
 2: !LtkI( $I, li ) ▶₂ #i
-3: !PkAS( $A2, pk(k) ) ▶₃ #i
-4: !Serves( $A2, $I ) ▶₄ #i
+3: !PkAS( $A.1, pk(x) ) ▶₃ #i
+4: !Serves( $A.1, $I ) ▶₄ #i
 5: !PkI( $I, pk(li) ) ▶₂ #wr
 6: !KU( ~code ) @ #vk.1
 7: !KU( ~st.1 ) @ #vk.5
 8: !KU( ~p ) @ #vk.17
-9: !KU( ~cid ) @ #vk.33
-10: !KU( ~cidn ) @ #vk.41
-11: !KU( ~cn ) @ #vk.42
-12: !KU( ~cid3 ) @ #vk.44
-13: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.48
-14: !KU( pk(~dsk) ) @ #vk.36
-15: !KU( pk(~bsk) ) @ #vk.47
+9: !KU( ~cid ) @ #vk.34
+10: !KU( ~cidn ) @ #vk.37
+11: !KU( ~cn ) @ #vk.38
+12: !KU( ~cid3 ) @ #vk.46
+13: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.44
+14: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.50
+15: !KU( h(pk(~dsk)) ) @ #vk.42
+16: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1039,11 +1044,12 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 9
 11
 13
+14
 8
 10
 12
-14
 15
+16
 7
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
@@ -1051,7 +1057,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !LtkAS( $A, ka.1 ) ▶₂ #t
 1: !PkWP( pk(~w) ) ▶₃ #t
-2: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)             >)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti.1>, x.1)                  >)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+2: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,           sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)         >,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>,                    sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(x)), jti>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
 3: !CNonce( $I, ~cn ) ▶₁ #i
 4: !LtkI( $I, li ) ▶₂ #i
 5: !PkAS( $A.1, pk(x.1) ) ▶₃ #i
@@ -1085,15 +1091,16 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1: !PkWP( pk(~w) ) ▶₃ #t
 2: !CNonce( $I, ~cn ) ▶₁ #i
 3: !LtkI( $I, li ) ▶₂ #i
-4: !PkAS( $A2, pk(k) ) ▶₃ #i
-5: !Serves( $A2, $I ) ▶₄ #i
+4: !PkAS( $A.1, pk(x) ) ▶₃ #i
+5: !Serves( $A.1, $I ) ▶₄ #i
 6: RespTLS( <~cid3, 'h'>,         <'credential_response', <'credential', $I, $cfg, 'ADV', pk(~bsk)>,           sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li)>) ▶₁ #wr
 7: !PkI( $I, pk(li) ) ▶₂ #wr
 8: !KU( ~code ) @ #vk.1
 9: !KU( ~st.1 ) @ #vk.5
 10: !KU( ~p ) @ #vk.13
 11: !KU( ~cid ) @ #vk.28
-12: !KU( pk(~dsk) ) @ #vk.32
+12: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.37
+13: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 6
@@ -1106,45 +1113,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7
 8
 11
-10
 12
-9
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !LtkAS( $A, ka.1 ) ▶₂ #t
-1: !PkWP( pk(~w) ) ▶₃ #t
-2: !CNonce( $I, ~cn ) ▶₁ #i
-3: !LtkI( $I, li ) ▶₂ #i
-4: !PkAS( $A2, pk(k) ) ▶₃ #i
-5: !Serves( $A2, $I ) ▶₄ #i
-6: !PkI( $I, pk(li) ) ▶₂ #wr
-7: !KU( ~code ) @ #vk.1
-8: !KU( ~st.1 ) @ #vk.5
-9: !KU( ~p ) @ #vk.15
-10: !KU( ~cid ) @ #vk.32
-11: !KU( ~cid3 ) @ #vk.40
-12: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.45
-13: !KU( pk(~dsk) ) @ #vk.35
-14: !KU( pk(~bsk) ) @ #vk.44
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
-3
-4
-5
-6
-7
 10
-12
-9
-11
 13
-14
-8
+9
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1156,8 +1128,8 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4: !KU( ~st.1 ) @ #vk.5
 5: !KU( ~p ) @ #vk.14
 6: !KU( ~cid ) @ #vk.29
-7: !KU( ~ka.1 ) @ #vk.35
-8: !KU( pk(~dsk) ) @ #vk.32
+7: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.37
+8: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1169,6 +1141,44 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 5
 8
 4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !LtkAS( $A, ka.1 ) ▶₂ #t
+1: !PkWP( pk(~w) ) ▶₃ #t
+2: !CNonce( $I, ~cn ) ▶₁ #i
+3: !LtkI( $I, li ) ▶₂ #i
+4: !PkAS( $A.1, pk(x) ) ▶₃ #i
+5: !Serves( $A.1, $I ) ▶₄ #i
+6: !PkI( $I, pk(li) ) ▶₂ #wr
+7: !KU( ~code ) @ #vk.1
+8: !KU( ~st.1 ) @ #vk.5
+9: !KU( ~p ) @ #vk.15
+10: !KU( ~cid ) @ #vk.32
+11: !KU( ~cid3 ) @ #vk.42
+12: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.40
+13: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.47
+14: !KU( h(pk(~dsk)) ) @ #vk.38
+15: !KU( pk(~bsk) ) @ #vk.46
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+7
+10
+12
+13
+9
+11
+14
+15
+8
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1201,24 +1211,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !PkI( $I, pk(~li) ) ▶₂ #wr
-1: !KU( ~code ) @ #vk.1
-2: !KU( ~st.1 ) @ #vk.5
-3: !KU( ~p ) @ #vk.12
-4: !KU( ~cidn ) @ #vk.25
-5: !KU( ~cn ) @ #vk.26
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-5
-3
-4
-2
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !CNonce( $I, ~cn ) ▶₁ #i
 1: !LtkI( $I, li ) ▶₂ #i
 2: !PkAS( $A, pk(~ka) ) ▶₃ #i
@@ -1247,6 +1239,24 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 10
 12
 6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkI( $I, pk(~li) ) ▶₂ #wr
+1: !KU( ~code ) @ #vk.1
+2: !KU( ~st.1 ) @ #vk.5
+3: !KU( ~p ) @ #vk.12
+4: !KU( ~cidn ) @ #vk.25
+5: !KU( ~cn ) @ #vk.26
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+5
+3
+4
+2
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1321,20 +1331,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !PkI( $I, pk(~li) ) ▶₂ #wr
-1: !KU( ~code ) @ #vk.1
-2: !KU( ~st.1 ) @ #vk.5
-3: !KU( ~p ) @ #vk.12
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-3
-2
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !CNonce( $I, ~cn ) ▶₁ #i
 1: !LtkI( $I, li ) ▶₂ #i
 2: !PkAS( $A, pk(~ka) ) ▶₃ #i
@@ -1359,6 +1355,20 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 8
 10
 6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkI( $I, pk(~li) ) ▶₂ #wr
+1: !KU( ~code ) @ #vk.1
+2: !KU( ~st.1 ) @ #vk.5
+3: !KU( ~p ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+2
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -1403,19 +1413,20 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !CNonce( $I, ~cn ) ▶₁ #i
 1: !LtkI( $I, li ) ▶₂ #i
-2: !PkAS( $A2, pk(k) ) ▶₃ #i
-3: !Serves( $A2, $I ) ▶₄ #i
+2: !PkAS( $A.1, pk(x) ) ▶₃ #i
+3: !Serves( $A.1, $I ) ▶₄ #i
 4: !PkI( $I, pk(li) ) ▶₂ #wr
 5: !KU( ~code ) @ #vk.1
 6: !KU( ~st.1 ) @ #vk.5
 7: !KU( ~p ) @ #vk.19
-8: !KU( ~cid ) @ #vk.34
-9: !KU( ~cidn ) @ #vk.42
-10: !KU( ~cn ) @ #vk.43
-11: !KU( ~cid3 ) @ #vk.45
-12: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.48
-13: !KU( pk(~dsk) ) @ #vk.37
-14: !KU( pk(~bsk) ) @ #vk.47
+8: !KU( ~cid ) @ #vk.36
+9: !KU( ~cidn ) @ #vk.38
+10: !KU( ~cn ) @ #vk.39
+11: !KU( ~cid3 ) @ #vk.47
+12: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.45
+13: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.50
+14: !KU( h(pk(~dsk)) ) @ #vk.43
+15: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1427,30 +1438,32 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 8
 10
 12
+13
 7
 9
 11
-13
 14
+15
 6
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !LtkI( $I, li ) ▶₂ #i
-1: !PkAS( $A2, pk(k) ) ▶₃ #i
-2: !Serves( $A2, $I ) ▶₄ #i
+1: !PkAS( $A.1, pk(x) ) ▶₃ #i
+2: !Serves( $A.1, $I ) ▶₄ #i
 3: !PkI( $I, pk(li) ) ▶₂ #wr
 4: !KU( ~code ) @ #vk.1
 5: !KU( ~st.1 ) @ #vk.5
-6: !KU( ~p ) @ #vk.20
-7: !KU( ~cid ) @ #vk.35
-8: !KU( ~cidn ) @ #vk.43
-9: !KU( ~cn ) @ #vk.44
-10: !KU( ~cid3 ) @ #vk.45
-11: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.48
-12: !KU( pk(~dsk) ) @ #vk.38
-13: !KU( pk(~bsk) ) @ #vk.47
+6: !KU( ~p ) @ #vk.21
+7: !KU( ~cid ) @ #vk.37
+8: !KU( ~cidn ) @ #vk.39
+9: !KU( ~cn ) @ #vk.40
+10: !KU( ~cid3 ) @ #vk.47
+11: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.46
+12: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.50
+13: !KU( h(pk(~dsk)) ) @ #vk.44
+14: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1461,29 +1474,31 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7
 9
 11
+12
 6
 8
 10
-12
 13
+14
 5
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !PkAS( $A2, pk(k) ) ▶₃ #i
-1: !Serves( $A2, $I ) ▶₄ #i
+0: !PkAS( $A.1, pk(x) ) ▶₃ #i
+1: !Serves( $A.1, $I ) ▶₄ #i
 2: !PkI( $I, pk(~li) ) ▶₂ #wr
 3: !KU( ~code ) @ #vk.1
 4: !KU( ~st.1 ) @ #vk.5
-5: !KU( ~p ) @ #vk.21
-6: !KU( ~cid ) @ #vk.35
-7: !KU( ~cidn ) @ #vk.43
-8: !KU( ~cn ) @ #vk.44
-9: !KU( ~cid3 ) @ #vk.45
-10: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.48
-11: !KU( pk(~dsk) ) @ #vk.38
-12: !KU( pk(~bsk) ) @ #vk.47
+5: !KU( ~p ) @ #vk.23
+6: !KU( ~cid ) @ #vk.37
+7: !KU( ~cidn ) @ #vk.39
+8: !KU( ~cn ) @ #vk.40
+9: !KU( ~cid3 ) @ #vk.47
+10: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.46
+11: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.50
+12: !KU( h(pk(~dsk)) ) @ #vk.44
+13: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1493,29 +1508,30 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6
 8
 10
+11
 5
 7
 9
-11
 12
+13
 4
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !Serves( $A2, $I ) ▶₄ #i
+0: !Serves( $A.1, $I ) ▶₄ #i
 1: !PkI( $I, pk(~li) ) ▶₂ #wr
 2: !KU( ~code ) @ #vk.1
 3: !KU( ~st.1 ) @ #vk.5
-4: !KU( ~p ) @ #vk.22
-5: !KU( ~cid ) @ #vk.35
-6: !KU( ~cidn ) @ #vk.43
-7: !KU( ~cn ) @ #vk.44
-8: !KU( ~cid3 ) @ #vk.45
-9: !KU( ~ka.1 ) @ #vk.41
-10: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.48
-11: !KU( pk(~dsk) ) @ #vk.38
-12: !KU( pk(~bsk) ) @ #vk.47
+4: !KU( ~p ) @ #vk.24
+5: !KU( ~cid ) @ #vk.37
+6: !KU( ~cidn ) @ #vk.39
+7: !KU( ~cn ) @ #vk.40
+8: !KU( ~cid3 ) @ #vk.47
+9: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.46
+10: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.50
+11: !KU( h(pk(~dsk)) ) @ #vk.44
+12: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1538,15 +1554,15 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !PkI( $I, pk(~li) ) ▶₂ #wr
 1: !KU( ~code ) @ #vk.1
 2: !KU( ~st.1 ) @ #vk.5
-3: !KU( ~p ) @ #vk.22
-4: !KU( ~cid ) @ #vk.35
-5: !KU( ~cidn ) @ #vk.43
-6: !KU( ~cn ) @ #vk.44
-7: !KU( ~cid3 ) @ #vk.45
-8: !KU( ~ka.1 ) @ #vk.41
-9: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.48
-10: !KU( pk(~dsk) ) @ #vk.38
-11: !KU( pk(~bsk) ) @ #vk.47
+3: !KU( ~p ) @ #vk.24
+4: !KU( ~cid ) @ #vk.37
+5: !KU( ~cidn ) @ #vk.39
+6: !KU( ~cn ) @ #vk.40
+7: !KU( ~cid3 ) @ #vk.47
+8: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.46
+9: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.50
+10: !KU( h(pk(~dsk)) ) @ #vk.44
+11: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1567,15 +1583,15 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~code ) @ #vk.1
 1: !KU( ~st.1 ) @ #vk.5
-2: !KU( ~p ) @ #vk.22
-3: !KU( ~cid ) @ #vk.35
-4: !KU( ~cidn ) @ #vk.43
-5: !KU( ~cn ) @ #vk.44
-6: !KU( ~cid3 ) @ #vk.45
-7: !KU( ~ka.1 ) @ #vk.41
-8: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.48
-9: !KU( pk(~dsk) ) @ #vk.38
-10: !KU( pk(~bsk) ) @ #vk.47
+2: !KU( ~p ) @ #vk.24
+3: !KU( ~cid ) @ #vk.37
+4: !KU( ~cidn ) @ #vk.39
+5: !KU( ~cn ) @ #vk.40
+6: !KU( ~cid3 ) @ #vk.47
+7: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.46
+8: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.50
+9: !KU( h(pk(~dsk)) ) @ #vk.44
+10: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1594,15 +1610,15 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~st.1 ) @ #vk.5
-1: !KU( ~p ) @ #vk.22
-2: !KU( ~cid ) @ #vk.35
-3: !KU( ~cidn ) @ #vk.43
-4: !KU( ~cn ) @ #vk.44
-5: !KU( ~cid3 ) @ #vk.45
-6: !KU( ~ka.1 ) @ #vk.41
-7: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.48
-8: !KU( pk(~dsk) ) @ #vk.38
-9: !KU( pk(~bsk) ) @ #vk.47
+1: !KU( ~p ) @ #vk.24
+2: !KU( ~cid ) @ #vk.37
+3: !KU( ~cidn ) @ #vk.39
+4: !KU( ~cn ) @ #vk.40
+5: !KU( ~cid3 ) @ #vk.47
+6: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.46
+7: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.50
+8: !KU( h(pk(~dsk)) ) @ #vk.44
+9: !KU( pk(~bsk) ) @ #vk.49
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 2
@@ -1624,11 +1640,11 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 2: !KU( ~code ) @ #vk.1
 3: !KU( ~st.1 ) @ #vk.5
 4: !KU( ~p ) @ #vk.15
-5: !KU( ~cid ) @ #vk.29
-6: !KU( ~cidn ) @ #vk.37
-7: !KU( ~cn ) @ #vk.38
-8: !KU( ~ka.1 ) @ #vk.35
-9: !KU( pk(~dsk) ) @ #vk.32
+5: !KU( ~cid ) @ #vk.30
+6: !KU( ~cidn ) @ #vk.33
+7: !KU( ~cn ) @ #vk.34
+8: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.40
+9: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1649,11 +1665,11 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1: !KU( ~code ) @ #vk.1
 2: !KU( ~st.1 ) @ #vk.5
 3: !KU( ~p ) @ #vk.16
-4: !KU( ~cid ) @ #vk.29
-5: !KU( ~cidn ) @ #vk.37
-6: !KU( ~cn ) @ #vk.38
-7: !KU( ~ka.1 ) @ #vk.35
-8: !KU( pk(~dsk) ) @ #vk.32
+4: !KU( ~cid ) @ #vk.31
+5: !KU( ~cidn ) @ #vk.33
+6: !KU( ~cn ) @ #vk.34
+7: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.40
+8: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1671,12 +1687,12 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~code ) @ #vk.1
 1: !KU( ~st.1 ) @ #vk.5
-2: !KU( ~p ) @ #vk.16
-3: !KU( ~cid ) @ #vk.29
-4: !KU( ~cidn ) @ #vk.37
-5: !KU( ~cn ) @ #vk.38
-6: !KU( ~ka.1 ) @ #vk.35
-7: !KU( pk(~dsk) ) @ #vk.32
+2: !KU( ~p ) @ #vk.17
+3: !KU( ~cid ) @ #vk.31
+4: !KU( ~cidn ) @ #vk.33
+5: !KU( ~cn ) @ #vk.34
+6: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.40
+7: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1692,12 +1708,12 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~st.1 ) @ #vk.5
-1: !KU( ~p ) @ #vk.16
-2: !KU( ~cid ) @ #vk.29
-3: !KU( ~cidn ) @ #vk.37
-4: !KU( ~cn ) @ #vk.38
-5: !KU( ~ka.1 ) @ #vk.35
-6: !KU( pk(~dsk) ) @ #vk.32
+1: !KU( ~p ) @ #vk.18
+2: !KU( ~cid ) @ #vk.31
+3: !KU( ~cidn ) @ #vk.33
+4: !KU( ~cn ) @ #vk.34
+5: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.40
+6: !KU( h(pk(~dsk)) ) @ #vk.38
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 2
@@ -1714,17 +1730,18 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !PkWP( pk(~w) ) ▶₃ #t
 1: !CNonce( $I, ~cn ) ▶₁ #i
 2: !LtkI( $I, li ) ▶₂ #i
-3: !PkAS( $A2, pk(k) ) ▶₃ #i
-4: !Serves( $A2, $I ) ▶₄ #i
+3: !PkAS( $A.1, pk(x) ) ▶₃ #i
+4: !Serves( $A.1, $I ) ▶₄ #i
 5: !PkI( $I, pk(li) ) ▶₂ #wr
 6: !KU( ~code ) @ #vk.1
 7: !KU( ~st.1 ) @ #vk.5
 8: !KU( ~p ) @ #vk.17
-9: !KU( ~cid ) @ #vk.33
-10: !KU( ~cid3 ) @ #vk.41
-11: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.45
-12: !KU( pk(~dsk) ) @ #vk.36
-13: !KU( pk(~bsk) ) @ #vk.44
+9: !KU( ~cid ) @ #vk.34
+10: !KU( ~cid3 ) @ #vk.43
+11: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.41
+12: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.47
+13: !KU( h(pk(~dsk)) ) @ #vk.39
+14: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1736,10 +1753,11 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6
 9
 11
+12
 8
 10
-12
 13
+14
 7
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
@@ -1747,17 +1765,18 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !CNonce( $I, ~cn ) ▶₁ #i
 1: !LtkI( $I, li ) ▶₂ #i
-2: !PkAS( $A2, pk(k) ) ▶₃ #i
-3: !Serves( $A2, $I ) ▶₄ #i
+2: !PkAS( $A.1, pk(x) ) ▶₃ #i
+3: !Serves( $A.1, $I ) ▶₄ #i
 4: !PkI( $I, pk(li) ) ▶₂ #wr
 5: !KU( ~code ) @ #vk.1
 6: !KU( ~st.1 ) @ #vk.5
 7: !KU( ~p ) @ #vk.19
-8: !KU( ~cid ) @ #vk.34
-9: !KU( ~cid3 ) @ #vk.42
-10: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.45
-11: !KU( pk(~dsk) ) @ #vk.37
-12: !KU( pk(~bsk) ) @ #vk.44
+8: !KU( ~cid ) @ #vk.36
+9: !KU( ~cid3 ) @ #vk.44
+10: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.42
+11: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.47
+12: !KU( h(pk(~dsk)) ) @ #vk.40
+13: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1768,27 +1787,29 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 5
 8
 10
+11
 7
 9
-11
 12
+13
 6
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !LtkI( $I, li ) ▶₂ #i
-1: !PkAS( $A2, pk(k) ) ▶₃ #i
-2: !Serves( $A2, $I ) ▶₄ #i
+1: !PkAS( $A.1, pk(x) ) ▶₃ #i
+2: !Serves( $A.1, $I ) ▶₄ #i
 3: !PkI( $I, pk(li) ) ▶₂ #wr
 4: !KU( ~code ) @ #vk.1
 5: !KU( ~st.1 ) @ #vk.5
-6: !KU( ~p ) @ #vk.20
-7: !KU( ~cid ) @ #vk.35
-8: !KU( ~cid3 ) @ #vk.42
-9: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.45
-10: !KU( pk(~dsk) ) @ #vk.38
-11: !KU( pk(~bsk) ) @ #vk.44
+6: !KU( ~p ) @ #vk.21
+7: !KU( ~cid ) @ #vk.37
+8: !KU( ~cid3 ) @ #vk.44
+9: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.43
+10: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, li) ) @ #vk.47
+11: !KU( h(pk(~dsk)) ) @ #vk.41
+12: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1798,26 +1819,28 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 4
 7
 9
+10
 6
 8
-10
 11
+12
 5
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !PkAS( $A2, pk(k) ) ▶₃ #i
-1: !Serves( $A2, $I ) ▶₄ #i
+0: !PkAS( $A.1, pk(x) ) ▶₃ #i
+1: !Serves( $A.1, $I ) ▶₄ #i
 2: !PkI( $I, pk(~li) ) ▶₂ #wr
 3: !KU( ~code ) @ #vk.1
 4: !KU( ~st.1 ) @ #vk.5
-5: !KU( ~p ) @ #vk.21
-6: !KU( ~cid ) @ #vk.35
-7: !KU( ~cid3 ) @ #vk.42
-8: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.45
-9: !KU( pk(~dsk) ) @ #vk.38
-10: !KU( pk(~bsk) ) @ #vk.44
+5: !KU( ~p ) @ #vk.23
+6: !KU( ~cid ) @ #vk.37
+7: !KU( ~cid3 ) @ #vk.44
+8: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          x)) @ #vk.43
+9: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.47
+10: !KU( h(pk(~dsk)) ) @ #vk.41
+11: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1826,26 +1849,27 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3
 6
 8
+9
 5
 7
-9
 10
+11
 4
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !Serves( $A2, $I ) ▶₄ #i
+0: !Serves( $A.1, $I ) ▶₄ #i
 1: !PkI( $I, pk(~li) ) ▶₂ #wr
 2: !KU( ~code ) @ #vk.1
 3: !KU( ~st.1 ) @ #vk.5
-4: !KU( ~p ) @ #vk.22
-5: !KU( ~cid ) @ #vk.35
-6: !KU( ~cid3 ) @ #vk.42
-7: !KU( ~ka.1 ) @ #vk.41
-8: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.45
-9: !KU( pk(~dsk) ) @ #vk.38
-10: !KU( pk(~bsk) ) @ #vk.44
+4: !KU( ~p ) @ #vk.24
+5: !KU( ~cid ) @ #vk.37
+6: !KU( ~cid3 ) @ #vk.44
+7: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.43
+8: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.47
+9: !KU( h(pk(~dsk)) ) @ #vk.41
+10: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1866,13 +1890,13 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !PkI( $I, pk(~li) ) ▶₂ #wr
 1: !KU( ~code ) @ #vk.1
 2: !KU( ~st.1 ) @ #vk.5
-3: !KU( ~p ) @ #vk.22
-4: !KU( ~cid ) @ #vk.35
-5: !KU( ~cid3 ) @ #vk.42
-6: !KU( ~ka.1 ) @ #vk.41
-7: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.45
-8: !KU( pk(~dsk) ) @ #vk.38
-9: !KU( pk(~bsk) ) @ #vk.44
+3: !KU( ~p ) @ #vk.24
+4: !KU( ~cid ) @ #vk.37
+5: !KU( ~cid3 ) @ #vk.44
+6: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.43
+7: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.47
+8: !KU( h(pk(~dsk)) ) @ #vk.41
+9: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1891,13 +1915,13 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~code ) @ #vk.1
 1: !KU( ~st.1 ) @ #vk.5
-2: !KU( ~p ) @ #vk.22
-3: !KU( ~cid ) @ #vk.35
-4: !KU( ~cid3 ) @ #vk.42
-5: !KU( ~ka.1 ) @ #vk.41
-6: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.45
-7: !KU( pk(~dsk) ) @ #vk.38
-8: !KU( pk(~bsk) ) @ #vk.44
+2: !KU( ~p ) @ #vk.24
+3: !KU( ~cid ) @ #vk.37
+4: !KU( ~cid3 ) @ #vk.44
+5: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.43
+6: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.47
+7: !KU( h(pk(~dsk)) ) @ #vk.41
+8: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1914,13 +1938,13 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~st.1 ) @ #vk.5
-1: !KU( ~p ) @ #vk.22
-2: !KU( ~cid ) @ #vk.35
-3: !KU( ~cid3 ) @ #vk.42
-4: !KU( ~ka.1 ) @ #vk.41
-5: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.45
-6: !KU( pk(~dsk) ) @ #vk.38
-7: !KU( pk(~bsk) ) @ #vk.44
+1: !KU( ~p ) @ #vk.24
+2: !KU( ~cid ) @ #vk.37
+3: !KU( ~cid3 ) @ #vk.44
+4: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.43
+5: !KU( sign(<'credential', $I, $cfg, 'ADV', pk(~bsk)>, ~li)) @ #vk.47
+6: !KU( h(pk(~dsk)) ) @ #vk.41
+7: !KU( pk(~bsk) ) @ #vk.46
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 2
@@ -1940,9 +1964,9 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 2: !KU( ~code ) @ #vk.1
 3: !KU( ~st.1 ) @ #vk.5
 4: !KU( ~p ) @ #vk.15
-5: !KU( ~cid ) @ #vk.29
-6: !KU( ~ka.1 ) @ #vk.35
-7: !KU( pk(~dsk) ) @ #vk.32
+5: !KU( ~cid ) @ #vk.30
+6: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.37
+7: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1961,9 +1985,9 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 1: !KU( ~code ) @ #vk.1
 2: !KU( ~st.1 ) @ #vk.5
 3: !KU( ~p ) @ #vk.16
-4: !KU( ~cid ) @ #vk.29
-5: !KU( ~ka.1 ) @ #vk.35
-6: !KU( pk(~dsk) ) @ #vk.32
+4: !KU( ~cid ) @ #vk.31
+5: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.37
+6: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1979,10 +2003,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~code ) @ #vk.1
 1: !KU( ~st.1 ) @ #vk.5
-2: !KU( ~p ) @ #vk.16
-3: !KU( ~cid ) @ #vk.29
-4: !KU( ~ka.1 ) @ #vk.35
-5: !KU( pk(~dsk) ) @ #vk.32
+2: !KU( ~p ) @ #vk.17
+3: !KU( ~cid ) @ #vk.31
+4: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.37
+5: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 0
@@ -1996,10 +2020,10 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~st.1 ) @ #vk.5
-1: !KU( ~p ) @ #vk.16
-2: !KU( ~cid ) @ #vk.29
-3: !KU( ~ka.1 ) @ #vk.35
-4: !KU( pk(~dsk) ) @ #vk.32
+1: !KU( ~p ) @ #vk.18
+2: !KU( ~cid ) @ #vk.31
+3: !KU( sign(<'access_token', $A.1, $I, 'ADV', $cfg, h(pk(~dsk)), jti          >,          ~ka.1)) @ #vk.37
+4: !KU( h(pk(~dsk)) ) @ #vk.35
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 2

@@ -2,8 +2,8 @@
   "status": "ok",
   "profile": "AC_META_SCOPE_noISS",
   "batch_tag": "main",
-  "wall_s": 794.04,
-  "rss_kb": 16723100,
+  "wall_s": 567.38,
+  "rss_kb": 15096512,
   "n_lemmas": 31,
   "results": {
     "helper_wp_key_secret": {
@@ -28,8 +28,8 @@
     },
     "helper_token_origin": {
       "quant": "all-traces",
-      "outcome": "verified (72 steps)",
-      "steps": 72
+      "outcome": "verified (40 steps)",
+      "steps": 40
     },
     "helper_proof_origin": {
       "quant": "all-traces",
@@ -58,8 +58,8 @@
     },
     "helper_token_leak": {
       "quant": "all-traces",
-      "outcome": "verified (80 steps)",
-      "steps": 80
+      "outcome": "verified (49 steps)",
+      "steps": 49
     },
     "helper_bsk_unique": {
       "quant": "all-traces",
@@ -93,8 +93,8 @@
     },
     "holder_binding_cross": {
       "quant": "all-traces",
-      "outcome": "verified (190 steps)",
-      "steps": 190
+      "outcome": "verified (154 steps)",
+      "steps": 154
     },
     "proof_subject": {
       "quant": "all-traces",
@@ -103,13 +103,13 @@
     },
     "auth_issuance": {
       "quant": "all-traces",
-      "outcome": "verified (150 steps)",
-      "steps": 150
+      "outcome": "verified (94 steps)",
+      "steps": 94
     },
     "token_for_issuer": {
       "quant": "all-traces",
-      "outcome": "verified (224 steps)",
-      "steps": 224
+      "outcome": "verified (150 steps)",
+      "steps": 150
     },
     "proof_for_issuer": {
       "quant": "all-traces",
@@ -118,8 +118,8 @@
     },
     "wallet_receives_own": {
       "quant": "all-traces",
-      "outcome": "verified (79 steps)",
-      "steps": 79
+      "outcome": "verified (83 steps)",
+      "steps": 83
     },
     "issuance_agreement": {
       "quant": "all-traces",

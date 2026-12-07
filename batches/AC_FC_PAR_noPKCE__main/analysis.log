@@ -2,22 +2,22 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy
+analyzed: ../../oid4vci_multi.spthy
 
   output:          result.spthy
-  processing time: 700.43s
+  processing time: 582.90s
   
   helper_wp_key_secret (all-traces): verified (2 steps)
   helper_iss_key_secret (all-traces): verified (3 steps)
   helper_as_key_secret (all-traces): verified (3 steps)
   helper_wallet_keys_secret (all-traces): verified (39 steps)
-  helper_token_origin (all-traces): verified (39 steps)
+  helper_token_origin (all-traces): verified (23 steps)
   helper_proof_origin (all-traces): verified (78 steps)
   helper_conn_leak (all-traces): verified (41 steps)
   helper_redirect (all-traces): verified (9 steps)
   helper_pwd_leak (all-traces): verified (6 steps)
   helper_code_leak (all-traces): verified (20 steps)
-  helper_token_leak (all-traces): verified (45 steps)
+  helper_token_leak (all-traces): verified (32 steps)
   helper_bsk_unique (all-traces): verified (2 steps)
   helper_proof_leak (all-traces): verified (51 steps)
   helper_dpop_cred_origin (all-traces): verified (28 steps)
@@ -28,8 +28,8 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
   holder_binding (all-traces): analysis incomplete (1 steps)
   holder_binding_cross (all-traces): analysis incomplete (1 steps)
   proof_subject (all-traces): analysis incomplete (1 steps)
-  auth_issuance (all-traces): verified (113 steps)
-  token_for_issuer (all-traces): verified (165 steps)
+  auth_issuance (all-traces): verified (55 steps)
+  token_for_issuer (all-traces): verified (101 steps)
   proof_for_issuer (all-traces): verified (9 steps)
   wallet_receives_own (all-traces): analysis incomplete (1 steps)
   issuance_agreement (all-traces): verified (34 steps)
@@ -55,24 +55,24 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
 
 ==============================================================================
 
-	Command being timed: "timeout 1800 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=AC -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=FRONT_CHANNEL --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_redirect --prove=helper_pwd_leak --prove=helper_code_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_cv_leak --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=auth_issuance --prove=token_for_issuer --prove=proof_for_issuer --prove=issuance_agreement --prove=one_issuance_per_key --prove=witness_mixup --prove=witness_cotenant_replay --prove=witness_cross_tenant_self --prove=witness_proof_replay --prove=witness_pkce_theft --prove=witness_pkce_redirect_theft --prove=witness_pkce_code_injection --prove=sanity_code_single_use --prove=sanity_wallet_uses_serving_as --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N3 -M20G -RTS"
-	User time (seconds): 1436.06
-	System time (seconds): 19.45
-	Percent of CPU this job got: 207%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:41.68
+	Command being timed: "timeout 1800 tamarin-prover ../../oid4vci_multi.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=AC -D=CLIENT_ATT -D=ISS_CHECK -D=DPOP -D=DPOP_HTU -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=FRONT_CHANNEL --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_redirect --prove=helper_pwd_leak --prove=helper_code_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_cv_leak --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=auth_issuance --prove=token_for_issuer --prove=proof_for_issuer --prove=issuance_agreement --prove=one_issuance_per_key --prove=witness_mixup --prove=witness_cotenant_replay --prove=witness_cross_tenant_self --prove=witness_proof_replay --prove=witness_pkce_theft --prove=witness_pkce_redirect_theft --prove=witness_pkce_code_injection --prove=sanity_code_single_use --prove=sanity_wallet_uses_serving_as --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N3 -M20G -RTS"
+	User time (seconds): 1160.08
+	System time (seconds): 17.18
+	Percent of CPU this job got: 201%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:44.16
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 10946912
+	Maximum resident set size (kbytes): 10126928
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 2743971
-	Voluntary context switches: 1871912
-	Involuntary context switches: 148910
+	Minor (reclaiming a frame) page faults: 2538658
+	Voluntary context switches: 1632652
+	Involuntary context switches: 174272
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 576
+	File system outputs: 544
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy
+analyzed: ../../oid4vci_multi.spthy
 
   output:          result.spthy
-  processing time: 43.33s
+  processing time: 44.94s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -51,21 +51,21 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=PROOF_AUD -D=NONCE_EP --prove=witness_tenant_mint --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M18G -RTS"
-	User time (seconds): 64.39
-	System time (seconds): 1.60
-	Percent of CPU this job got: 151%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:43.54
+	Command being timed: "timeout 420 tamarin-prover ../../oid4vci_multi.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=DPOP -D=DPOP_HTU -D=PROOF_AUD -D=NONCE_EP --prove=witness_tenant_mint --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M18G -RTS"
+	User time (seconds): 65.76
+	System time (seconds): 1.83
+	Percent of CPU this job got: 149%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:45.15
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 2005600
+	Maximum resident set size (kbytes): 1656736
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 509018
-	Voluntary context switches: 85575
-	Involuntary context switches: 9525
+	Minor (reclaiming a frame) page faults: 422245
+	Voluntary context switches: 82501
+	Involuntary context switches: 7498
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 3504

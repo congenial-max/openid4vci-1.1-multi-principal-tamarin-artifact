@@ -1592,7 +1592,7 @@
                 },
                 {
                     "jgeRelation": "ProtoFact",
-                    "jgeSource": "#vr.25:c2",
+                    "jgeSource": "#vr.25:c1",
                     "jgeTarget": "#g:p0"
                 },
                 {
@@ -3383,7 +3383,7 @@
                                 "jgnFactId": "#g:p0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -3393,7 +3393,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -19572,21 +19572,6 @@
                                         "jgnConst": "$A"
                                     }
                                 ]
-                            },
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Conn",
-                                "jgnFactShow": "Conn( ~cidn, $I )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
-                                    },
-                                    {
-                                        "jgnConst": "$I"
-                                    }
-                                ]
                             }
                         ],
                         "jgnConcs": [
@@ -19914,35 +19899,8 @@
                             {
                                 "jgnFactId": "#vr.25:c1",
                                 "jgnFactMult": "",
-                                "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$I"
-                                    },
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "~cidn"
-                                            },
-                                            {
-                                                "jgnConst": "'h'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair(~cidn,'h')"
-                                    },
-                                    {
-                                        "jgnConst": "'nonce_request'"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.25:c2",
-                                "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -19952,7 +19910,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -20195,18 +20153,6 @@
                                 "jgnFactTerms": [
                                     {
                                         "jgnConst": "~cid"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.25:p6",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Fr",
-                                "jgnFactShow": "Fr( ~cidn )",
-                                "jgnFactTag": "FreshFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
                                     }
                                 ]
                             }

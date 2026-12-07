@@ -1,5 +1,5 @@
 # OpenID4VCI 1.1 Multi-Principal Tamarin Analysis — Toolchain & Provenance
-# Campaign Generated: 2026-12-04T05:27:05Z
+# Campaign Generated: 2026-12-07T17:31:30Z
 
 Host OS        : Linux-7.0.0-42-generic-x86_64-with-glibc2.39
 CPU Cores      : 16
@@ -31,6 +31,6 @@ Maude Version  : 3.4 (linux64)
 Maude SHA-256  : 959ef22549240519ab2843b5dfcfbafd0a0c9ec77226866e76a0b13ecc52b39d
 
 Model File     : oid4vci_multi.spthy
-Model SHA-256  : 6c8af815fe1e3be216cce7f0af012cfba0ac27cf0d86cdc1b4af89dc9e84dd64
+Model SHA-256  : b658964c81875ce66584ef45a8a878fafb407de6aba120db1b2e3f208d325f79
 Spec File      : openid-4-verifiable-credential-issuance-1_1_commit-9115217.md
 Spec SHA-256   : a15a5ca03ae753c0b9b82767f940d31e4b399ae44820390426b203ec0200449e

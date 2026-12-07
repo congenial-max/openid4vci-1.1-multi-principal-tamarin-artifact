@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -691,30 +691,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)             >)          >,          x)) @ #vk.72
-1: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.75
-2: !KU( h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)       >)) @ #vk.71
-3: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.58
-4: !KU( pk(x) ) @ #vk.55
-5: !KU( pk(x.1) ) @ #vk.74
-6: !KU( ~jti ) @ #vk.68
-7: !KU( pk(~aik) ) @ #vk.50
-8: !KU( h(pk(x)) ) @ #vk.67
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-6
-0
-1
-3
-2
-4
-5
-7
-8
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
 0: !KU( ~ka ) @ #vk.78
 1: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), jti>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), jti>, ~ka)>)          >,          x)) @ #vk.73
 2: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.76
@@ -737,6 +713,30 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7
 8
 9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>,               sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)             >)          >,          x)) @ #vk.72
+1: !KU( sign(<'openid4vci_proof', pk(x.1), $I, ~cn>, x.1) ) @ #vk.75
+2: !KU( h(<<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>,         sign(<'access_token', $A, $I.1, 'ADV', $cfg, h(pk(x)), ~jti>, ~ka)       >)) @ #vk.71
+3: !KU( sign(<'dpop', pk(x), $A, 'token', 'no_ath'>, x) ) @ #vk.58
+4: !KU( pk(x) ) @ #vk.55
+5: !KU( pk(x.1) ) @ #vk.74
+6: !KU( ~jti ) @ #vk.68
+7: !KU( pk(~aik) ) @ #vk.50
+8: !KU( h(pk(x)) ) @ #vk.67
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+3
+2
+4
+5
+7
+8
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 

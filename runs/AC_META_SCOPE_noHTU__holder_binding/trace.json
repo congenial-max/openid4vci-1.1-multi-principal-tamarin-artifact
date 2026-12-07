@@ -1427,7 +1427,7 @@
                     "jgeTarget": "#vk.7"
                 }
             ],
-            "jgLabel": "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_holder_binding-Issuer_Setup-AS_Setup-Serves_Setup-WP_Setup-ISS_Nonce_Gen-Adv_TLS_Request-AdvISS_Cred_Read_case_29-c_sign-AdvISS_Cred_Read-AdvISS_Cred_Read-Adv_TLS_Response-fresh-AdvISS_Nonce_Read-c_pk-c_h-AdvISS_Cred_Read-AdvISS_Cred_Read_case_33",
+            "jgLabel": "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_holder_binding-Issuer_Setup-AS_Setup-Serves_Setup-WP_Setup-ISS_Nonce_Gen-Adv_TLS_Request-AdvISS_Cred_Read_case_13-c_sign-AdvISS_Cred_Read-AdvISS_Cred_Read-Adv_TLS_Response-fresh-AdvISS_Nonce_Read-c_pk-c_h-AdvISS_Cred_Read-AdvISS_Cred_Read_case_17",
             "jgNodes": [
                 {
                     "jgnId": "#i",

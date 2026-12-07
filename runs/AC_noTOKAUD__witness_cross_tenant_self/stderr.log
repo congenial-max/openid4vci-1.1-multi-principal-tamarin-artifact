@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -52,7 +52,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6: !LtkI( $I.1, li ) ▶₂ #i
 7: !PkAS( $A, pk(x.1) ) ▶₃ #i
 8: !Serves( $A, $I.1 ) ▶₄ #i
-9: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
+9: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
 10: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 11: !Serves( $A, $I ) ▶₂ #a
 12: !LtkAS( $A, ka ) ▶₃ #a
@@ -86,7 +86,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 6: !LtkI( $I.1, li ) ▶₂ #i
 7: !PkAS( $A, pk(x.1) ) ▶₃ #i
 8: !Serves( $A, $I.1 ) ▶₄ #i
-9: ReqTLS( $A, <~c, 'a'>,        <'authorize', 'ADV', pwd, 'authorize', 'CLIENT_ID',          'REDIRECT_URI', chal, st, $cfg, $I>) ▶₀ #a
+9: ReqTLS( $A, <~c, 'h'>,        <kind, 'ADV', pwd, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', chal,          ~st, $cfg, $I>) ▶₀ #a
 10: !ASAcct( 'ADV', $A, pwd ) ▶₁ #a
 11: !Serves( $A, $I ) ▶₂ #a
 12: !LtkAS( $A, ka ) ▶₃ #a

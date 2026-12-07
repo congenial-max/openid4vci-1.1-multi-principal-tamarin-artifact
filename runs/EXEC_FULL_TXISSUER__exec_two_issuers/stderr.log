@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -32847,5 +32847,95 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 16
 17
 18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∃ cfg #r.   (WalletRequests( $U, $I.1, cfg, pk(~bsk.1), ~cn.1 ) @ #r)  ∧   #r < #vr.23)  ∥ (∃ #r. (CompromiseWallet( $U ) @ #r) ∧ #r < #vr.23)
+1: !PkI( $I, pk(~li) ) ▶₂ #a
+2: !PkI( $I.1, pk(~li.1) ) ▶₂ #b
+3: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,           sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,               sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,                    sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+4: !CNonce( $I, ~cn ) ▶₁ #i
+5: !LtkI( $I, ~li ) ▶₂ #i
+6: !PkAS( $A.2, pk(x.1) ) ▶₃ #i
+7: !Serves( $A.2, $I ) ▶₄ #i
+8: ReqTLS( $I.1, <~cid3.1, 'h'>,        <'credential_request',          <<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,           sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,               x.3)         >,          $cfg.1,          <          <'dpop', pk(x.2), $I.1, 'credential',            h(<<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,               sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                   x.3)             >)          >,           sign(<'dpop', pk(x.2), $I.1, 'credential',                 h(<<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                    sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                        x.3)                  >)               >,               x.2)         >,          <'openid4vci_proof', pk(~bsk.1), $I.1, ~cn.1>,          sign(<'openid4vci_proof', pk(~bsk.1), $I.1, ~cn.1>, ~bsk.1)>) ▶₀ #i.1
+9: !CNonce( $I.1, ~cn.1 ) ▶₁ #i.1
+10: !LtkI( $I.1, ~li.1 ) ▶₂ #i.1
+11: !PkAS( $A.5, pk(x.3) ) ▶₃ #i.1
+12: !Serves( $A.5, $I.1 ) ▶₄ #i.1
+13: !Wallet( $U, ~wik ) ▶₀ #s1
+14: !Meta( $I, $A.3 ) ▶₁ #s1
+15: !ASAcct( $U, $A.3, pwd ) ▶₂ #s1
+16: !Wallet( $U, ~wik.1 ) ▶₀ #s2
+17: !Meta( $I.1, $A.4 ) ▶₁ #s2
+18: !ASAcct( $U, $A.4, pwd.1 ) ▶₂ #s2
+19: CompromiseIssuer( $I.1 ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+19
+3
+8
+1
+2
+4
+5
+6
+7
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !PkI( $I, pk(~li) ) ▶₂ #a
+1: !PkI( $I.1, pk(~li.1) ) ▶₂ #b
+2: ReqTLS( $I, <~cid3, 'h'>,        <'credential_request',          <<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,           sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>,          $cfg,          <          <'dpop', pk(x), $I, 'credential',            h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,               sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>)          >,           sign(<'dpop', pk(x), $I, 'credential',                 h(<<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>,                    sign(<'access_token', $A.2, $I, $U, $cfg, h(pk(x)), jti.2>, x.1)>)               >,               x)         >,          <'openid4vci_proof', pk(~bsk), $I, ~cn>,          sign(<'openid4vci_proof', pk(~bsk), $I, ~cn>, ~bsk)>) ▶₀ #i
+3: !CNonce( $I, ~cn ) ▶₁ #i
+4: !LtkI( $I, ~li ) ▶₂ #i
+5: !PkAS( $A.2, pk(x.1) ) ▶₃ #i
+6: !Serves( $A.2, $I ) ▶₄ #i
+7: ReqTLS( $I.1, <~cid3.1, 'h'>,        <'credential_request',          <<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,           sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,               x.3)         >,          $cfg.1,          <          <'dpop', pk(x.2), $I.1, 'credential',            h(<<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,               sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                   x.3)             >)          >,           sign(<'dpop', pk(x.2), $I.1, 'credential',                 h(<<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                    sign(<'access_token', $A.5, $I.1, $U, $cfg.1, h(pk(x.2)), jti.3>,                        x.3)                  >)               >,               x.2)         >,          <'openid4vci_proof', pk(~bsk.1), $I.1, ~cn.1>,          sign(<'openid4vci_proof', pk(~bsk.1), $I.1, ~cn.1>, ~bsk.1)>) ▶₀ #i.1
+8: !CNonce( $I.1, ~cn.1 ) ▶₁ #i.1
+9: !LtkI( $I.1, ~li.1 ) ▶₂ #i.1
+10: !PkAS( $A.5, pk(x.3) ) ▶₃ #i.1
+11: !Serves( $A.5, $I.1 ) ▶₄ #i.1
+12: !Wallet( $U, ~wik ) ▶₀ #s1
+13: !Meta( $I, $A.3 ) ▶₁ #s1
+14: !ASAcct( $U, $A.3, pwd ) ▶₂ #s1
+15: !Wallet( $U, ~wik.1 ) ▶₀ #s2
+16: !Meta( $I.1, $A.4 ) ▶₁ #s2
+17: !ASAcct( $U, $A.4, pwd.1 ) ▶₂ #s2
+18: CompromiseWallet( $U ) @ #r
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+2
+7
+0
+1
+3
+4
+5
+6
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call

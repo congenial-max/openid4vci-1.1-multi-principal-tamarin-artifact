@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -839,7 +839,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~wik ) @ #vk.87
+0: !KU( ~ka.1 ) @ #vk.87
 1: !KU( pk(~aik) ) @ #vk.63
 2: !KU( h(dpk) ) @ #vk.76
 
@@ -851,7 +851,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
 >>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !KU( ~ka.1 ) @ #vk.87
+0: !KU( ~wik ) @ #vk.87
 1: !KU( pk(~aik) ) @ #vk.63
 2: !KU( h(dpk) ) @ #vk.76
 

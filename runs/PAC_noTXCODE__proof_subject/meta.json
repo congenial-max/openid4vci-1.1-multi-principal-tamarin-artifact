@@ -5,8 +5,8 @@
   "quant": "all-traces",
   "outcome": "falsified - found trace (10 steps)",
   "steps": 10,
-  "wall_s": 16.95,
-  "rss_kb": 1150800,
+  "wall_s": 16.12,
+  "rss_kb": 1065272,
   "trace": "yes",
   "method": "auto_seqdfs",
   "flags": [

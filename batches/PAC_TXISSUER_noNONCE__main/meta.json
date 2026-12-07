@@ -2,8 +2,8 @@
   "status": "ok",
   "profile": "PAC_TXISSUER_noNONCE",
   "batch_tag": "main",
-  "wall_s": 51.51,
-  "rss_kb": 1679624,
+  "wall_s": 36.06,
+  "rss_kb": 1451340,
   "n_lemmas": 32,
   "results": {
     "helper_wp_key_secret": {
@@ -28,8 +28,8 @@
     },
     "helper_token_origin": {
       "quant": "all-traces",
-      "outcome": "verified (13 steps)",
-      "steps": 13
+      "outcome": "verified (9 steps)",
+      "steps": 9
     },
     "helper_proof_origin": {
       "quant": "all-traces",
@@ -38,8 +38,8 @@
     },
     "helper_conn_leak": {
       "quant": "all-traces",
-      "outcome": "verified (14 steps)",
-      "steps": 14
+      "outcome": "verified (11 steps)",
+      "steps": 11
     },
     "helper_pwd_leak": {
       "quant": "all-traces",
@@ -53,8 +53,8 @@
     },
     "helper_token_leak": {
       "quant": "all-traces",
-      "outcome": "verified (17 steps)",
-      "steps": 17
+      "outcome": "verified (18 steps)",
+      "steps": 18
     },
     "helper_bsk_unique": {
       "quant": "all-traces",
@@ -88,13 +88,13 @@
     },
     "holder_binding": {
       "quant": "all-traces",
-      "outcome": "verified (79 steps)",
-      "steps": 79
+      "outcome": "verified (39 steps)",
+      "steps": 39
     },
     "holder_binding_cross": {
       "quant": "all-traces",
-      "outcome": "verified (71 steps)",
-      "steps": 71
+      "outcome": "verified (33 steps)",
+      "steps": 33
     },
     "proof_subject": {
       "quant": "all-traces",
@@ -103,13 +103,13 @@
     },
     "auth_issuance": {
       "quant": "all-traces",
-      "outcome": "verified (44 steps)",
-      "steps": 44
+      "outcome": "verified (20 steps)",
+      "steps": 20
     },
     "token_for_issuer": {
       "quant": "all-traces",
-      "outcome": "verified (44 steps)",
-      "steps": 44
+      "outcome": "verified (28 steps)",
+      "steps": 28
     },
     "proof_for_issuer": {
       "quant": "all-traces",
@@ -118,8 +118,8 @@
     },
     "wallet_receives_own": {
       "quant": "all-traces",
-      "outcome": "verified (30 steps)",
-      "steps": 30
+      "outcome": "verified (32 steps)",
+      "steps": 32
     },
     "issuance_agreement": {
       "quant": "all-traces",

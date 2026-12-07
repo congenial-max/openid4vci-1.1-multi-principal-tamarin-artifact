@@ -19099,7 +19099,7 @@
                                 "jgnFactId": "action",
                                 "jgnFactMult": "",
                                 "jgnFactName": "K",
-                                "jgnFactShow": "K( <'offer_ac', $I.2, $cfg.2, $As, ist.1> )",
+                                "jgnFactShow": "K( <'offer_ac', $I.2, $cfg.2, $As, ist.2> )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -19127,19 +19127,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.1"
+                                                                        "jgnConst": "ist.2"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.1)"
+                                                                "jgnShow": "pair($As,ist.2)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.2,pair($As,ist.1))"
+                                                        "jgnShow": "pair($cfg.2,pair($As,ist.2))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.1)))"
+                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.2)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.1))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.2))))"
                                     }
                                 ]
                             }
@@ -19149,7 +19149,7 @@
                                 "jgnFactId": "#vf.20:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
-                                "jgnFactShow": "In( <'offer_ac', $I.2, $cfg.2, $As, ist.1> )",
+                                "jgnFactShow": "In( <'offer_ac', $I.2, $cfg.2, $As, ist.2> )",
                                 "jgnFactTag": "InFact",
                                 "jgnFactTerms": [
                                     {
@@ -19177,19 +19177,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.1"
+                                                                        "jgnConst": "ist.2"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.1)"
+                                                                "jgnShow": "pair($As,ist.2)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.2,pair($As,ist.1))"
+                                                        "jgnShow": "pair($cfg.2,pair($As,ist.2))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.1)))"
+                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.2)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.1))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.2))))"
                                     }
                                 ]
                             }
@@ -19199,7 +19199,7 @@
                                 "jgnFactId": "#vf.20:p0",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( <'offer_ac', $I.2, $cfg.2, $As, ist.1> )",
+                                "jgnFactShow": "!KU( <'offer_ac', $I.2, $cfg.2, $As, ist.2> )",
                                 "jgnFactTag": "KUFact",
                                 "jgnFactTerms": [
                                     {
@@ -19227,19 +19227,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.1"
+                                                                        "jgnConst": "ist.2"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.1)"
+                                                                "jgnShow": "pair($As,ist.2)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.2,pair($As,ist.1))"
+                                                        "jgnShow": "pair($cfg.2,pair($As,ist.2))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.1)))"
+                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.2)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.1))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.2))))"
                                     }
                                 ]
                             }
@@ -20021,7 +20021,7 @@
                                 "jgnFactId": "#vr.23:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $As, <~cidu.1, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st.1, $cfg.2, $I.2, ist.1>)",
+                                "jgnFactShow": "ReqTLS( $As, <~cidu.1, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st.1, $cfg.2, $I.2, ist.2>)",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -20106,37 +20106,37 @@
                                                                                                                         "jgnConst": "$I.2"
                                                                                                                     },
                                                                                                                     {
-                                                                                                                        "jgnConst": "ist.1"
+                                                                                                                        "jgnConst": "ist.2"
                                                                                                                     }
                                                                                                                 ],
-                                                                                                                "jgnShow": "pair($I.2,ist.1)"
+                                                                                                                "jgnShow": "pair($I.2,ist.2)"
                                                                                                             }
                                                                                                         ],
-                                                                                                        "jgnShow": "pair($cfg.2,pair($I.2,ist.1))"
+                                                                                                        "jgnShow": "pair($cfg.2,pair($I.2,ist.2))"
                                                                                                     }
                                                                                                 ],
-                                                                                                "jgnShow": "pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))"
+                                                                                                "jgnShow": "pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))"
                                                                                             }
                                                                                         ],
-                                                                                        "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))"
+                                                                                        "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))"
+                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))"
+                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))))"
+                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))))"
+                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))))))"
+                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))))))"
+                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))))))"
                                     }
                                 ]
                             },
@@ -20275,7 +20275,7 @@
                                 "jgnFactId": "#vr.23:p3",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
-                                "jgnFactShow": "In( <'offer_ac', $I.2, $cfg.2, $As, ist.1> )",
+                                "jgnFactShow": "In( <'offer_ac', $I.2, $cfg.2, $As, ist.2> )",
                                 "jgnFactTag": "InFact",
                                 "jgnFactTerms": [
                                     {
@@ -20303,19 +20303,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.1"
+                                                                        "jgnConst": "ist.2"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.1)"
+                                                                "jgnShow": "pair($As,ist.2)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.2,pair($As,ist.1))"
+                                                        "jgnShow": "pair($cfg.2,pair($As,ist.2))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.1)))"
+                                                "jgnShow": "pair($I.2,pair($cfg.2,pair($As,ist.2)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.1))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.2,pair($cfg.2,pair($As,ist.2))))"
                                     }
                                 ]
                             },
@@ -21270,7 +21270,7 @@
                                 "jgnFactId": "action",
                                 "jgnFactMult": "",
                                 "jgnFactName": "K",
-                                "jgnFactShow": "K( <'offer_ac', $I.1, $cfg.1, $As, ist.2> )",
+                                "jgnFactShow": "K( <'offer_ac', $I.1, $cfg.1, $As, ist.1> )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -21298,19 +21298,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.2"
+                                                                        "jgnConst": "ist.1"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.2)"
+                                                                "jgnShow": "pair($As,ist.1)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.1,pair($As,ist.2))"
+                                                        "jgnShow": "pair($cfg.1,pair($As,ist.1))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.2)))"
+                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.1)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.2))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.1))))"
                                     }
                                 ]
                             }
@@ -21320,7 +21320,7 @@
                                 "jgnFactId": "#vf.30:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
-                                "jgnFactShow": "In( <'offer_ac', $I.1, $cfg.1, $As, ist.2> )",
+                                "jgnFactShow": "In( <'offer_ac', $I.1, $cfg.1, $As, ist.1> )",
                                 "jgnFactTag": "InFact",
                                 "jgnFactTerms": [
                                     {
@@ -21348,19 +21348,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.2"
+                                                                        "jgnConst": "ist.1"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.2)"
+                                                                "jgnShow": "pair($As,ist.1)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.1,pair($As,ist.2))"
+                                                        "jgnShow": "pair($cfg.1,pair($As,ist.1))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.2)))"
+                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.1)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.2))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.1))))"
                                     }
                                 ]
                             }
@@ -21370,7 +21370,7 @@
                                 "jgnFactId": "#vf.30:p0",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( <'offer_ac', $I.1, $cfg.1, $As, ist.2> )",
+                                "jgnFactShow": "!KU( <'offer_ac', $I.1, $cfg.1, $As, ist.1> )",
                                 "jgnFactTag": "KUFact",
                                 "jgnFactTerms": [
                                     {
@@ -21398,19 +21398,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.2"
+                                                                        "jgnConst": "ist.1"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.2)"
+                                                                "jgnShow": "pair($As,ist.1)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.1,pair($As,ist.2))"
+                                                        "jgnShow": "pair($cfg.1,pair($As,ist.1))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.2)))"
+                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.1)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.2))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.1))))"
                                     }
                                 ]
                             }
@@ -22685,7 +22685,7 @@
                                 "jgnFactId": "#vr.45:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $As, <~cidu, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv.1), ~st, $cfg.1, $I.1, ist.2>)",
+                                "jgnFactShow": "ReqTLS( $As, <~cidu, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv.1), ~st, $cfg.1, $I.1, ist.1>)",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -22770,37 +22770,37 @@
                                                                                                                         "jgnConst": "$I.1"
                                                                                                                     },
                                                                                                                     {
-                                                                                                                        "jgnConst": "ist.2"
+                                                                                                                        "jgnConst": "ist.1"
                                                                                                                     }
                                                                                                                 ],
-                                                                                                                "jgnShow": "pair($I.1,ist.2)"
+                                                                                                                "jgnShow": "pair($I.1,ist.1)"
                                                                                                             }
                                                                                                         ],
-                                                                                                        "jgnShow": "pair($cfg.1,pair($I.1,ist.2))"
+                                                                                                        "jgnShow": "pair($cfg.1,pair($I.1,ist.1))"
                                                                                                     }
                                                                                                 ],
-                                                                                                "jgnShow": "pair(~st,pair($cfg.1,pair($I.1,ist.2)))"
+                                                                                                "jgnShow": "pair(~st,pair($cfg.1,pair($I.1,ist.1)))"
                                                                                             }
                                                                                         ],
-                                                                                        "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))"
+                                                                                        "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))"
+                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))"
+                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))))"
+                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))))"
+                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))))))"
+                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))))))"
+                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))))))"
                                     }
                                 ]
                             },
@@ -22939,7 +22939,7 @@
                                 "jgnFactId": "#vr.45:p3",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
-                                "jgnFactShow": "In( <'offer_ac', $I.1, $cfg.1, $As, ist.2> )",
+                                "jgnFactShow": "In( <'offer_ac', $I.1, $cfg.1, $As, ist.1> )",
                                 "jgnFactTag": "InFact",
                                 "jgnFactTerms": [
                                     {
@@ -22967,19 +22967,19 @@
                                                                         "jgnConst": "$As"
                                                                     },
                                                                     {
-                                                                        "jgnConst": "ist.2"
+                                                                        "jgnConst": "ist.1"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair($As,ist.2)"
+                                                                "jgnShow": "pair($As,ist.1)"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair($cfg.1,pair($As,ist.2))"
+                                                        "jgnShow": "pair($cfg.1,pair($As,ist.1))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.2)))"
+                                                "jgnShow": "pair($I.1,pair($cfg.1,pair($As,ist.1)))"
                                             }
                                         ],
-                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.2))))"
+                                        "jgnShow": "pair('offer_ac',pair($I.1,pair($cfg.1,pair($As,ist.1))))"
                                     }
                                 ]
                             },
@@ -23324,7 +23324,7 @@
                                 "jgnFactId": "#vr.48:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "Out",
-                                "jgnFactShow": "Out( <~cidu, $U, ~p, h(~cv.1), ~st, $cfg.1, $I.1> )",
+                                "jgnFactShow": "Out( <~cidu, $U, ~p, h(~cv.1), ~st, $cfg.1, $I.1, ist.1> )",
                                 "jgnFactTag": "OutFact",
                                 "jgnFactTerms": [
                                     {
@@ -23370,25 +23370,34 @@
                                                                                         "jgnConst": "$cfg.1"
                                                                                     },
                                                                                     {
-                                                                                        "jgnConst": "$I.1"
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "$I.1"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "ist.1"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair($I.1,ist.1)"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair($cfg.1,$I.1)"
+                                                                                "jgnShow": "pair($cfg.1,pair($I.1,ist.1))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair(~st,pair($cfg.1,$I.1))"
+                                                                        "jgnShow": "pair(~st,pair($cfg.1,pair($I.1,ist.1)))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,$I.1)))"
+                                                                "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,$I.1))))"
+                                                        "jgnShow": "pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,$I.1)))))"
+                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair(~cidu,pair($U,pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,$I.1))))))"
+                                        "jgnShow": "pair(~cidu,pair($U,pair(~p,pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))))"
                                     }
                                 ]
                             }
@@ -23398,7 +23407,7 @@
                                 "jgnFactId": "#vr.48:p0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $As, <~cidu, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv.1), ~st, $cfg.1, $I.1, ist.2>)",
+                                "jgnFactShow": "ReqTLS( $As, <~cidu, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv.1), ~st, $cfg.1, $I.1, ist.1>)",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -23483,37 +23492,37 @@
                                                                                                                         "jgnConst": "$I.1"
                                                                                                                     },
                                                                                                                     {
-                                                                                                                        "jgnConst": "ist.2"
+                                                                                                                        "jgnConst": "ist.1"
                                                                                                                     }
                                                                                                                 ],
-                                                                                                                "jgnShow": "pair($I.1,ist.2)"
+                                                                                                                "jgnShow": "pair($I.1,ist.1)"
                                                                                                             }
                                                                                                         ],
-                                                                                                        "jgnShow": "pair($cfg.1,pair($I.1,ist.2))"
+                                                                                                        "jgnShow": "pair($cfg.1,pair($I.1,ist.1))"
                                                                                                     }
                                                                                                 ],
-                                                                                                "jgnShow": "pair(~st,pair($cfg.1,pair($I.1,ist.2)))"
+                                                                                                "jgnShow": "pair(~st,pair($cfg.1,pair($I.1,ist.1)))"
                                                                                             }
                                                                                         ],
-                                                                                        "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))"
+                                                                                        "jgnShow": "pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))"
+                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))"
+                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))))"
+                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))))"
+                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2)))))))))"
+                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1)))))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.2))))))))))"
+                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv.1),pair(~st,pair($cfg.1,pair($I.1,ist.1))))))))))"
                                     }
                                 ]
                             },
@@ -23574,7 +23583,7 @@
                                 "jgnFactId": "#vr.50:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "Out",
-                                "jgnFactShow": "Out( <~cidu.1, $U, ~p, h(~cv), ~st.1, $cfg.2, $I.2> )",
+                                "jgnFactShow": "Out( <~cidu.1, $U, ~p, h(~cv), ~st.1, $cfg.2, $I.2, ist.2> )",
                                 "jgnFactTag": "OutFact",
                                 "jgnFactTerms": [
                                     {
@@ -23620,25 +23629,34 @@
                                                                                         "jgnConst": "$cfg.2"
                                                                                     },
                                                                                     {
-                                                                                        "jgnConst": "$I.2"
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "$I.2"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "ist.2"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair($I.2,ist.2)"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair($cfg.2,$I.2)"
+                                                                                "jgnShow": "pair($cfg.2,pair($I.2,ist.2))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair(~st.1,pair($cfg.2,$I.2))"
+                                                                        "jgnShow": "pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,$I.2)))"
+                                                                "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,$I.2))))"
+                                                        "jgnShow": "pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,$I.2)))))"
+                                                "jgnShow": "pair($U,pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair(~cidu.1,pair($U,pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,$I.2))))))"
+                                        "jgnShow": "pair(~cidu.1,pair($U,pair(~p,pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))))"
                                     }
                                 ]
                             }
@@ -23648,7 +23666,7 @@
                                 "jgnFactId": "#vr.50:p0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $As, <~cidu.1, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st.1, $cfg.2, $I.2, ist.1>)",
+                                "jgnFactShow": "ReqTLS( $As, <~cidu.1, 'h'>, <'authorize_istate', $U, ~p, 'authorize_istate', 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st.1, $cfg.2, $I.2, ist.2>)",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -23733,37 +23751,37 @@
                                                                                                                         "jgnConst": "$I.2"
                                                                                                                     },
                                                                                                                     {
-                                                                                                                        "jgnConst": "ist.1"
+                                                                                                                        "jgnConst": "ist.2"
                                                                                                                     }
                                                                                                                 ],
-                                                                                                                "jgnShow": "pair($I.2,ist.1)"
+                                                                                                                "jgnShow": "pair($I.2,ist.2)"
                                                                                                             }
                                                                                                         ],
-                                                                                                        "jgnShow": "pair($cfg.2,pair($I.2,ist.1))"
+                                                                                                        "jgnShow": "pair($cfg.2,pair($I.2,ist.2))"
                                                                                                     }
                                                                                                 ],
-                                                                                                "jgnShow": "pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))"
+                                                                                                "jgnShow": "pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))"
                                                                                             }
                                                                                         ],
-                                                                                        "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))"
+                                                                                        "jgnShow": "pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))"
                                                                                     }
                                                                                 ],
-                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))"
+                                                                                "jgnShow": "pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))"
                                                                             }
                                                                         ],
-                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))"
+                                                                        "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))"
                                                                     }
                                                                 ],
-                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))))"
+                                                                "jgnShow": "pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))))"
                                                             }
                                                         ],
-                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))))"
+                                                        "jgnShow": "pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1)))))))))"
+                                                "jgnShow": "pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2)))))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.1))))))))))"
+                                        "jgnShow": "pair('authorize_istate',pair($U,pair(~p,pair('authorize_istate',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(~cv),pair(~st.1,pair($cfg.2,pair($I.2,ist.2))))))))))"
                                     }
                                 ]
                             },
@@ -24129,18 +24147,18 @@
                 },
                 {
                     "jgnId": "#vk.97",
-                    "jgnLabel": "!KU( ist.1 )",
+                    "jgnLabel": "!KU( ist.2 )",
                     "jgnMetadata": {
                         "jgnActs": [
                             {
                                 "jgnFactId": "action",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( ist.1 )",
+                                "jgnFactShow": "!KU( ist.2 )",
                                 "jgnFactTag": "KUFact",
                                 "jgnFactTerms": [
                                     {
-                                        "jgnConst": "ist.1"
+                                        "jgnConst": "ist.2"
                                     }
                                 ]
                             }
@@ -24198,18 +24216,18 @@
                 },
                 {
                     "jgnId": "#vk.103",
-                    "jgnLabel": "!KU( ist.2 )",
+                    "jgnLabel": "!KU( ist.1 )",
                     "jgnMetadata": {
                         "jgnActs": [
                             {
                                 "jgnFactId": "action",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( ist.2 )",
+                                "jgnFactShow": "!KU( ist.1 )",
                                 "jgnFactTag": "KUFact",
                                 "jgnFactTerms": [
                                     {
-                                        "jgnConst": "ist.2"
+                                        "jgnConst": "ist.1"
                                     }
                                 ]
                             }

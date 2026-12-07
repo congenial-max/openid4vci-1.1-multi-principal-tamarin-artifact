@@ -3,7 +3,7 @@ nodesep="0.3";
 ranksep="0.3";
 node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
 edge[fontsize="8",fontname="Helvetica"];
-n3[shape="record",label="{{<n0> In( \<~cid, $A2, $aud, $nsU, $U2, $nsC, $cfg2, dpk, jti, k\> )}|{<n1> #r : AdvAS_Token_Reply[AdvTokenResponds( )]}|{<n2> RespTLS( \<~cid, 'h'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'token_response', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'access_token', $A2, $aud, \<$nsU, $U2\>, \<$nsC, $cfg2\>, h(dpk), jti\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign(\<'access_token', $A2, $aud, \<$nsU, $U2\>, \<$nsC, $cfg2\>, h(dpk), jti\>, k)\>\l)\l}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n3[shape="record",label="{{<n0> In( \<~cid, at\> )}|{<n1> #r : AdvAS_Token_Reply[AdvTokenResponds( )]}|{<n2> RespTLS( \<~cid, 'h'\>, \<'token_response', at\> )}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
 n4[label="#vf : isend",shape="ellipse"];
 n5[label="#vk : coerce[!KU( ~cid )]",shape="ellipse"];
 n6[label="#vl : irecv",shape="ellipse"];
@@ -24,9 +24,7 @@ n80[shape="record",label="{{<n78> #vr.10 : Portal_Setup[OnlyOnce( \<'portal', $U
 n86[shape="record",label="{{<n81> !LtkAS( $Asms, ~ka.1 )|<n82> !LtkI( $I, ~li )}|{<n83> #vr.11 : Serves_Setup[OnlyOnce( \<'serves', $Asms, $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $Asms, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I, $Asms )]\l}|{<n84> !Serves( $Asms, $I )|<n85> !Meta( $I, $Asms )}}",fillcolor="#a9dd9a",style="filled",fontcolor="black",role="Undefined"];
 n92[shape="record",label="{{<n87> Fr( ~ka.1 )}|{<n88> #vr.12 : AS_Setup[OnlyOnce( \<'as', $Asms\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASKeyGen( $Asms, ~ka.1 )]\l}|{<n89> !LtkAS( $Asms, ~ka.1 )|<n90> !PkAS( $Asms, pk(~ka.1) )|<n91> Out( pk(~ka.1) )}}",fillcolor="#a5dd9a",style="filled",fontcolor="black",role="Undefined"];
 n98[shape="record",label="{{<n93> Fr( ~pac )|<n94> !LtkWP( ~w )}|{<n95> #vr.13 : Adv_Instance[AdvInstance( pk(~pac) )]}|{<n96> Out( ~pac )|<n97> Out( \<\<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~pac)\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign(\<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~pac)\>, ~w)\>\l)\l}}",fillcolor="#a2dd9b",style="filled",fontcolor="black",role="Undefined"];
-n99[label="!KU( dpk ) @ #vk.16",shape="ellipse",color="gray"];
-n100[label="!KU( jti ) @ #vk.18",shape="ellipse",color="gray"];
-n101[label="!KU( k ) @ #vk.19",shape="ellipse",color="gray"];
+n99[label="!KU( at ) @ #vk.3",shape="ellipse",color="gray"];
 n4 -> n3:n0[color="gray30"];
 n6 -> n14[color="orangered2"];
 n11:n10 -> n6[color="gray30"];
@@ -53,13 +51,11 @@ n98:n96 -> n13[color="orangered2"];
 n5 -> n4[color="red",style="dashed"];
 n13 -> n12[color="red",style="dashed"];
 n99 -> n4[color="red",style="dashed"];
-n100 -> n4[color="red",style="dashed"];
-n101 -> n4[color="red",style="dashed"];
 {
 rank="sink";
-n102[shape="plain",label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="3" CELLPADDING="1"><TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)&gt;, ~w)</TD></TR></TABLE>>];
+n100[shape="plain",label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="3" CELLPADDING="1"><TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)&gt;, ~w)</TD></TR></TABLE>>];
 
 }
-n3:n1 -> n102[style="invis"];
+n3:n1 -> n100[style="invis"];
 
 }

@@ -2,10 +2,10 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/PAC_META_noDPOP__holder_binding/injected.spthy
+analyzed: injected.spthy
 
   output:          result.spthy
-  processing time: 62.59s
+  processing time: 57.41s
   
   helper_wp_key_secret (all-traces): analysis incomplete (1 steps)
   helper_iss_key_secret (all-traces): analysis incomplete (1 steps)
@@ -23,7 +23,7 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
   helper_issue_uses_wallet_conn (all-traces): analysis incomplete (1 steps)
   helper_cred_origin (all-traces): analysis incomplete (1 steps)
   helper_wallet_receives_origin (all-traces): analysis incomplete (1 steps)
-  holder_binding (all-traces): falsified - found trace (292 steps)
+  holder_binding (all-traces): falsified - found trace (276 steps)
   holder_binding_cross (all-traces): analysis incomplete (1 steps)
   proof_subject (all-traces): analysis incomplete (1 steps)
   auth_issuance (all-traces): analysis incomplete (1 steps)
@@ -52,21 +52,21 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/r
 
 ==============================================================================
 
-	Command being timed: "timeout 420 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/runs/PAC_META_noDPOP__holder_binding/injected.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=META_DISHONEST --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
-	User time (seconds): 83.78
-	System time (seconds): 2.64
+	Command being timed: "timeout 420 tamarin-prover injected.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=PAC_CLIENT_ATT -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=META_DISHONEST --open-chains=1000 --saturation=1000 --output=result.spthy --output-dot=trace.dot --output-json=trace.json +RTS -N2 -M32G -RTS"
+	User time (seconds): 77.33
+	System time (seconds): 2.39
 	Percent of CPU this job got: 137%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03.00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:57.80
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3468108
+	Maximum resident set size (kbytes): 3176008
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 872766
-	Voluntary context switches: 133526
-	Involuntary context switches: 5183
+	Minor (reclaiming a frame) page faults: 798276
+	Voluntary context switches: 123884
+	Involuntary context switches: 1384
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 2800

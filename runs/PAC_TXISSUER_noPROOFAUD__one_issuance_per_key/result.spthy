@@ -67,11 +67,13 @@ deprio: {id}
 tactic: multi_main
 presort: s
 prio: {id}
-  regex"∃|∥"
+  regex"∃|∥" & not regex"WalletCredConn|WalletRequests"
 prio: {id}
   regex"!PkAS|!LtkAS|!LtkI|!PkI|!LtkWP|!PkWP|!Serves|!Scope"
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
+prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
 prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
@@ -87,11 +89,13 @@ prio: {id}
 prio: {id}
   regex"!KU\(~txc(|\.)"
 deprio: {id}
+  regex"WalletCredConn|WalletRequests"
+deprio: {id}
   regex"!CNonce|NonceReady|W_cred|W_cred_def|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'credential_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
   regex"!KU\(sign\(<'openid4vci_proof'|!KU\(sign\(<'key_attestation'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_proof
 presort: s
 prio: {id}
@@ -107,6 +111,8 @@ prio: {id}
 prio: {id}
   regex"AS_Code|PreAuthz|ReqTLS|RTReqTLS|RefReqTLS|W_authz|W_tok|W_rt_wait|W_cred|W_cred_def|SMS\(|SMS_Tap|!AS_RT"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -117,7 +123,7 @@ prio: {id}
 deprio: {id}
   regex"!CNonce|NonceReady|FC_Slot|FC_Req|TLS_Authz|TLS_RT|TLS_Cred|'token_response'|'token_response_rt'|'nonce_response'|'deferred_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|~pac|~txid|~ist|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|~pac|~txid|~ist|sign\(<'wallet)"
 tactic: multi_witness
 presort: s
 prio: {id}
@@ -131,7 +137,7 @@ prio: {id}
 prio: {id}
   regex"!Serves|!Meta|!Scope|!ASAcct|!Portal|!Wallet|!DSK|!BSK|!Ltk|!Pk|!CNonce|!Compromised|!IState"
 prio: {id}
-  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|jti|txid|rt)(|\.)"
+  regex"!KU\(~(ka|li|w|wik|dsk|bsk|aik|absk|code|pac|txc|cn|cidu|cid|cid2|jti|txid|rt)(|\.)"
 prio: {id}
   regex"!KU\(sign\("
 deprio: {id}
@@ -165,6 +171,8 @@ prio: {id}
 prio: {id}
   regex"!KU\(~(ka|li|w|bsk|dsk|wik|aik|absk)(|\.)"
 prio: {id}
+  regex"!KU\(~(cid|cid2)(|\.)"
+prio: {id}
   regex"!KU\(sign\(<'access_token'"
 prio: {id}
   regex"!KU\(sign\(<'dpop'"
@@ -173,7 +181,7 @@ prio: {id}
 deprio: {id}
   regex"U_ua|!CNonce|NonceReady|W_cred|'token_response'|'nonce_response'|'credential_response'|'authz_response'|'authz_response_noiss'|'redirect'"
 deprio: {id}
-  regex"!KU\((h\(|pk\(|~cn|~cid|~st|sign\(<'wallet)"
+  regex"!KU\((h\(|pk\(|~cn|~cidn|~cidu|~cid3|~cid4|~st|sign\(<'wallet)"
 
 restriction Equality:
   "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
@@ -366,14 +374,19 @@ rule (modulo E) AdvAS_TokenPAC_Read:
   /* has exactly the trivial AC variant */
 
 rule (modulo E) AdvAS_Token_Reply:
-   [ In( <~cid, $A2, $aud, $U2, $cfg2, dpk, jti, k> ) ]
+   [ In( <~cid, at> ) ]
   --[ AdvTokenResponds( ) ]->
+   [ RespTLS( <~cid, 'h'>, <'token_response', at> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AdvISS_Cred_Read:
    [
-   RespTLS( <~cid, 'h'>,
-            <'token_response', <'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, 
-             sign(<'access_token', $A2, $aud, $U2, $cfg2, h(dpk), jti>, k)>
-   )
+   ReqTLS( $I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof> ),
+   !CompromisedIssuer( $I )
    ]
+  --[ AdvReadsCredReq( $I ) ]->
+   [ Out( <~cid, at, cfgreq, dp, proof> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -388,16 +401,6 @@ rule (modulo E) AdvISS_Nonce_Reply:
    [ In( <~cid, ~cn> ) ]
   --[ AdvServesNonce( ~cn ) ]->
    [ RespTLS( <~cid, 'h'>, <'nonce_response', ~cn> ) ]
-
-  /* has exactly the trivial AC variant */
-
-rule (modulo E) AdvISS_Cred_Read:
-   [
-   ReqTLS( $I, <~cid, 'h'>, <'credential_request', at, cfgreq, dp, proof> ),
-   !CompromisedIssuer( $I )
-   ]
-  --[ AdvReadsCredReq( $I ) ]->
-   [ Out( <~cid, at, cfgreq, dp, proof> ) ]
 
   /* has exactly the trivial AC variant */
 
@@ -1243,7 +1246,7 @@ guarded formula characterizing all counter-examples:
 */
 by sorry
 
-lemma helper_token_leak [reuse, heuristic={multi_origin}]:
+lemma helper_token_leak [reuse, use_induction, heuristic={multi_origin}]:
   all-traces
   "∀ A ka aud U cfg jkt jti #i #j.
     ((ASKeyGen( A, ka ) @ #i) ∧
@@ -1727,34 +1730,22 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                            >,
                                            ~ka)
                                  ) @ #vk.26 )
-                            case AdvISS_Cred_Read_case_01
+                            case AdvISS_Cred_Read_case_1
                             by sorry
                           next
-                            case AdvISS_Cred_Read_case_02
+                            case AdvISS_Cred_Read_case_2
                             by sorry
                           next
-                            case AdvISS_Cred_Read_case_03
+                            case AdvISS_Cred_Read_case_3
                             by sorry
                           next
-                            case AdvISS_Cred_Read_case_04
+                            case AdvISS_Cred_Read_case_4
                             by sorry
                           next
-                            case AdvISS_Cred_Read_case_05
+                            case AdvISS_Cred_Read_case_5
                             by sorry
                           next
-                            case AdvISS_Cred_Read_case_06
-                            by sorry
-                          next
-                            case AdvISS_Cred_Read_case_07
-                            by sorry
-                          next
-                            case AdvISS_Cred_Read_case_08
-                            by sorry
-                          next
-                            case AdvISS_Cred_Read_case_09
-                            by sorry
-                          next
-                            case AdvISS_Cred_Read_case_10
+                            case AdvISS_Cred_Read_case_6
                             by sorry
                           next
                             case Adv_TLS_Response_case_1
@@ -1772,34 +1763,22 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                   jti.1>,
                                                  ~ka.1)
                                        ) @ #vk.74 )
-                                  case AdvISS_Cred_Read_case_01
+                                  case AdvISS_Cred_Read_case_1
                                   by sorry
                                 next
-                                  case AdvISS_Cred_Read_case_02
+                                  case AdvISS_Cred_Read_case_2
                                   by sorry
                                 next
-                                  case AdvISS_Cred_Read_case_03
+                                  case AdvISS_Cred_Read_case_3
                                   by sorry
                                 next
-                                  case AdvISS_Cred_Read_case_04
+                                  case AdvISS_Cred_Read_case_4
                                   by sorry
                                 next
-                                  case AdvISS_Cred_Read_case_05
+                                  case AdvISS_Cred_Read_case_5
                                   by sorry
                                 next
-                                  case AdvISS_Cred_Read_case_06
-                                  by sorry
-                                next
-                                  case AdvISS_Cred_Read_case_07
-                                  by sorry
-                                next
-                                  case AdvISS_Cred_Read_case_08
-                                  by sorry
-                                next
-                                  case AdvISS_Cred_Read_case_09
-                                  by sorry
-                                next
-                                  case AdvISS_Cred_Read_case_10
+                                  case AdvISS_Cred_Read_case_6
                                   by sorry
                                 next
                                   case Adv_TLS_Response_case_1
@@ -1828,49 +1807,21 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                         by sorry
                                       next
                                         case AdvISS_Cred_Read_case_05
-                                        by sorry
-                                      next
-                                        case AdvISS_Cred_Read_case_06
-                                        by sorry
-                                      next
-                                        case AdvISS_Cred_Read_case_07
-                                        solve( !KU( ~pac.2 ) @ #vk.133 )
-                                          case ISS_Portal
-                                          solve( !KU( sign(<'dpop', pk(x), $I.1, 'credential', 
-                                                            h(<
-                                                               <'access_token', $A.1, $I.1, 'ADV', $cfg.2, 
-                                                                h(pk(x)), ~jti.1>, 
-                                                               sign(<'access_token', $A.1, $I.1, 'ADV', 
-                                                                     $cfg.2, h(pk(x)), ~jti.1>,
-                                                                    ~ka.1)
-                                                              >)
-                                                           >,
-                                                           x)
-                                                 ) @ #vk.76 )
-                                            case AdvISS_Cred_Read_case_1
-                                            by sorry
-                                          next
-                                            case AdvISS_Cred_Read_case_2
-                                            by sorry
-                                          next
-                                            case AdvISS_Cred_Read_case_3
-                                            by sorry
-                                          next
-                                            case AdvISS_Cred_Read_case_4
-                                            by sorry
-                                          next
-                                            case c_sign
-                                            solve( !KU( sign(<'dpop', pk(x.1), $I.1, 'credential', 
+                                        solve( !KU( ~pac.2 ) @ #vk.135 )
+                                          case Adv_Tenant_PreAuth
+                                          solve( !KU( ~txc.2 ) @ #vk.140 )
+                                            case Adv_Tenant_PreAuth
+                                            solve( !KU( sign(<'dpop', pk(x), $I.2, 'credential', 
                                                               h(<
-                                                                 <'access_token', $A.2, $I.1, 'ADV', $cfg.3, 
-                                                                  h(pk(x.1)), ~jti.2>, 
-                                                                 sign(<'access_token', $A.2, $I.1, 'ADV', 
-                                                                       $cfg.3, h(pk(x.1)), ~jti.2>,
-                                                                      ~ka.2)
+                                                                 <'access_token', $A.1, $I.2, 'ADV', $cfg.2, 
+                                                                  h(pk(x)), ~jti.1>, 
+                                                                 sign(<'access_token', $A.1, $I.2, 'ADV', 
+                                                                       $cfg.2, h(pk(x)), ~jti.1>,
+                                                                      ~ka.1)
                                                                 >)
                                                              >,
-                                                             x.1)
-                                                   ) @ #vk.104 )
+                                                             x)
+                                                   ) @ #vk.79 )
                                               case AdvISS_Cred_Read_case_1
                                               by sorry
                                             next
@@ -1884,18 +1835,32 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                               by sorry
                                             next
                                               case c_sign
-                                              solve( !KU( sign(<'dpop', pk(x), $A.1, 'token', 'no_ath'>, x)
-                                                     ) @ #vk.126 )
-                                                case AdvAS_TokenPAC_Read_case_1
+                                              solve( !KU( sign(<'dpop', pk(x.1), $I.2, 'credential', 
+                                                                h(<
+                                                                   <'access_token', $A.2, $I.2, 'ADV', 
+                                                                    $cfg.3, h(pk(x.1)), ~jti.2>, 
+                                                                   sign(<'access_token', $A.2, $I.2, 'ADV', 
+                                                                         $cfg.3, h(pk(x.1)), ~jti.2>,
+                                                                        ~ka.2)
+                                                                  >)
+                                                               >,
+                                                               x.1)
+                                                     ) @ #vk.108 )
+                                                case AdvISS_Cred_Read_case_1
                                                 by sorry
                                               next
-                                                case AdvAS_TokenPAC_Read_case_2
+                                                case AdvISS_Cred_Read_case_2
+                                                by sorry
+                                              next
+                                                case AdvISS_Cred_Read_case_3
+                                                by sorry
+                                              next
+                                                case AdvISS_Cred_Read_case_4
                                                 by sorry
                                               next
                                                 case c_sign
-                                                solve( !KU( sign(<'dpop', pk(x.1), $A.2, 'token', 'no_ath'>,
-                                                                 x.1)
-                                                       ) @ #vk.131 )
+                                                solve( !KU( sign(<'dpop', pk(x), $A.1, 'token', 'no_ath'>, x)
+                                                       ) @ #vk.130 )
                                                   case AdvAS_TokenPAC_Read_case_1
                                                   by sorry
                                                 next
@@ -1903,112 +1868,86 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                   by sorry
                                                 next
                                                   case c_sign
-                                                  solve( !KU( sign(<'wallet_attestation', 'WP', 'CLIENT_ID', 
-                                                                    pk(x.2)>,
-                                                                   ~w)
-                                                         ) @ #vk.124 )
+                                                  solve( !KU( sign(<'dpop', pk(x.1), $A.2, 'token', 'no_ath'>,
+                                                                   x.1)
+                                                         ) @ #vk.135 )
                                                     case AdvAS_TokenPAC_Read_case_1
                                                     by sorry
                                                   next
                                                     case AdvAS_TokenPAC_Read_case_2
                                                     by sorry
                                                   next
-                                                    case Adv_Instance
-                                                    solve( !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A.1>,
-                                                                     ~aik)
-                                                           ) @ #vk.126 )
-                                                      case c_sign
-                                                      solve( !KU( sign(<'wallet_attestation', 'WP', 
-                                                                        'CLIENT_ID', pk(x.2)>,
-                                                                       ~w)
+                                                    case c_sign
+                                                    solve( !KU( sign(<'wallet_attestation', 'WP', 
+                                                                      'CLIENT_ID', pk(x.2)>,
+                                                                     ~w)
+                                                           ) @ #vk.128 )
+                                                      case AdvAS_TokenPAC_Read_case_1
+                                                      by sorry
+                                                    next
+                                                      case AdvAS_TokenPAC_Read_case_2
+                                                      by sorry
+                                                    next
+                                                      case Adv_Instance
+                                                      solve( !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A.1>,
+                                                                       ~aik)
                                                              ) @ #vk.130 )
-                                                        case AdvAS_TokenPAC_Read_case_1
-                                                        by sorry
-                                                      next
-                                                        case AdvAS_TokenPAC_Read_case_2
-                                                        by sorry
-                                                      next
-                                                        case Adv_Instance
-                                                        solve( !KU( sign(<'wallet_att_pop', 'CLIENT_ID', $A.2
-                                                                         >,
-                                                                         ~aik.1)
-                                                               ) @ #vk.131 )
-                                                          case c_sign
-                                                          solve( !KU( ~aik ) @ #vk.139 )
-                                                            case Adv_Instance
-                                                            solve( !KU( ~aik.1 ) @ #vk.140 )
+                                                        case c_sign
+                                                        solve( !KU( sign(<'wallet_attestation', 'WP', 
+                                                                          'CLIENT_ID', pk(x.2)>,
+                                                                         ~w)
+                                                               ) @ #vk.134 )
+                                                          case AdvAS_TokenPAC_Read_case_1
+                                                          by sorry
+                                                        next
+                                                          case AdvAS_TokenPAC_Read_case_2
+                                                          by sorry
+                                                        next
+                                                          case Adv_Instance
+                                                          solve( !KU( sign(<'wallet_att_pop', 'CLIENT_ID', 
+                                                                            $A.2>,
+                                                                           ~aik.1)
+                                                                 ) @ #vk.135 )
+                                                            case c_sign
+                                                            solve( !KU( ~aik ) @ #vk.147 )
                                                               case Adv_Instance
-                                                              solve( !KU( ~cn ) @ #vk.102 )
-                                                                case AdvISS_Cred_Read_case_1
-                                                                by sorry
-                                                              next
-                                                                case AdvISS_Cred_Read_case_2
-                                                                by sorry
-                                                              next
-                                                                case AdvISS_Cred_Read_case_3
-                                                                by sorry
-                                                              next
-                                                                case AdvISS_Cred_Read_case_4
-                                                                by sorry
-                                                              next
-                                                                case AdvISS_Cred_Read_case_5
-                                                                by sorry
-                                                              next
-                                                                case Adv_TLS_Response
-                                                                solve( !KU( ~jti.1 ) @ #vk.90 )
+                                                              solve( !KU( ~aik.1 ) @ #vk.148 )
+                                                                case Adv_Instance
+                                                                solve( !KU( ~cn ) @ #vk.106 )
+                                                                  case AdvISS_Cred_Read_case_1
+                                                                  by sorry
+                                                                next
+                                                                  case AdvISS_Cred_Read_case_2
+                                                                  by sorry
+                                                                next
+                                                                  case AdvISS_Cred_Read_case_3
+                                                                  by sorry
+                                                                next
+                                                                  case AdvISS_Cred_Read_case_4
+                                                                  by sorry
+                                                                next
+                                                                  case AdvISS_Cred_Read_case_5
+                                                                  by sorry
+                                                                next
                                                                   case Adv_TLS_Response
-                                                                  solve( !KU( ~jti.2 ) @ #vk.114 )
+                                                                  solve( !KU( ~jti.1 ) @ #vk.93 )
                                                                     case Adv_TLS_Response
-                                                                    solve( !KU( ~cidn ) @ #vk.138 )
-                                                                      case AdvISS_Nonce_Read
-                                                                      solve( !KU( h(<
-                                                                                     <'access_token', $A.1, 
-                                                                                      $I.1, 'ADV', $cfg.2, 
-                                                                                      h(pk(x)), ~jti.1>, 
-                                                                                     sign(<'access_token', 
-                                                                                           $A.1, $I.1, 'ADV', 
-                                                                                           $cfg.2, h(pk(x)), 
-                                                                                           ~jti.1>,
-                                                                                          ~ka.1)
-                                                                                    >)
-                                                                             ) @ #vk.105 )
-                                                                        case AdvISS_Cred_Read_case_1
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_2
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_3
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_4
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_5
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_6
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_7
-                                                                        by sorry
-                                                                      next
-                                                                        case AdvISS_Cred_Read_case_8
-                                                                        by sorry
-                                                                      next
-                                                                        case c_h
+                                                                    solve( !KU( ~jti.2 ) @ #vk.118 )
+                                                                      case Adv_TLS_Response
+                                                                      solve( !KU( ~cidn ) @ #vk.142 )
+                                                                        case AdvISS_Nonce_Read
                                                                         solve( !KU( h(<
-                                                                                       <'access_token', $A.2, 
-                                                                                        $I.1, 'ADV', $cfg.3, 
-                                                                                        h(pk(x.1)), ~jti.2>, 
+                                                                                       <'access_token', $A.1, 
+                                                                                        $I.2, 'ADV', $cfg.2, 
+                                                                                        h(pk(x)), ~jti.1>, 
                                                                                        sign(<'access_token', 
-                                                                                             $A.2, $I.1, 
-                                                                                             'ADV', $cfg.3, 
-                                                                                             h(pk(x.1)), 
-                                                                                             ~jti.2>,
-                                                                                            ~ka.2)
+                                                                                             $A.1, $I.2, 
+                                                                                             'ADV', $cfg.2, 
+                                                                                             h(pk(x)), ~jti.1
+                                                                                            >,
+                                                                                            ~ka.1)
                                                                                       >)
-                                                                               ) @ #vk.117 )
+                                                                               ) @ #vk.108 )
                                                                           case AdvISS_Cred_Read_case_1
                                                                           by sorry
                                                                         next
@@ -2021,109 +1960,35 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                                           case AdvISS_Cred_Read_case_4
                                                                           by sorry
                                                                         next
-                                                                          case AdvISS_Cred_Read_case_5
-                                                                          by sorry
-                                                                        next
-                                                                          case AdvISS_Cred_Read_case_6
-                                                                          by sorry
-                                                                        next
-                                                                          case AdvISS_Cred_Read_case_7
-                                                                          by sorry
-                                                                        next
-                                                                          case AdvISS_Cred_Read_case_8
-                                                                          by sorry
-                                                                        next
                                                                           case c_h
-                                                                          solve( !KU( pk(x) ) @ #vk.104 )
-                                                                            case AS_Setup
+                                                                          solve( !KU( h(<
+                                                                                         <'access_token', 
+                                                                                          $A.2, $I.2, 'ADV', 
+                                                                                          $cfg.3, h(pk(x.1)), 
+                                                                                          ~jti.2>, 
+                                                                                         sign(<
+                                                                                               'access_token', 
+                                                                                               $A.2, $I.2, 
+                                                                                               'ADV', $cfg.3, 
+                                                                                               h(pk(x.1)), 
+                                                                                               ~jti.2>,
+                                                                                              ~ka.2)
+                                                                                        >)
+                                                                                 ) @ #vk.121 )
+                                                                            case AdvISS_Cred_Read_case_1
                                                                             by sorry
                                                                           next
-                                                                            case AdvAS_TokenPAC_Read_case_1
+                                                                            case AdvISS_Cred_Read_case_2
                                                                             by sorry
                                                                           next
-                                                                            case AdvAS_TokenPAC_Read_case_2
+                                                                            case AdvISS_Cred_Read_case_3
                                                                             by sorry
                                                                           next
-                                                                            case AdvAS_TokenPAC_Read_case_3
+                                                                            case AdvISS_Cred_Read_case_4
                                                                             by sorry
                                                                           next
-                                                                            case AdvAS_TokenPAC_Read_case_4
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_01
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_02
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_03
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_04
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_05
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_06
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_07
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_08
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_09
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_10
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_11
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_12
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_13
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_14
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_15
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_16
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_17
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_18
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_19
-                                                                            by sorry
-                                                                          next
-                                                                            case AdvISS_Cred_Read_case_20
-                                                                            by sorry
-                                                                          next
-                                                                            case Adv_Instance
-                                                                            by sorry
-                                                                          next
-                                                                            case Issuer_Setup
-                                                                            by sorry
-                                                                          next
-                                                                            case WP_Setup
-                                                                            by sorry
-                                                                          next
-                                                                            case Wallet_Setup
-                                                                            by sorry
-                                                                          next
-                                                                            case c_pk
-                                                                            solve( !KU( pk(x.1) ) @ #vk.117 )
+                                                                            case c_h
+                                                                            solve( !KU( pk(x) ) @ #vk.107 )
                                                                               case AS_Setup
                                                                               by sorry
                                                                             next
@@ -2212,8 +2077,23 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                                               by sorry
                                                                             next
                                                                               case c_pk
-                                                                              solve( !KU( h(pk(x))
-                                                                                     ) @ #vk.104 )
+                                                                              solve( !KU( pk(x.1)
+                                                                                     ) @ #vk.121 )
+                                                                                case AS_Setup
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvAS_TokenPAC_Read_case_1
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvAS_TokenPAC_Read_case_2
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvAS_TokenPAC_Read_case_3
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvAS_TokenPAC_Read_case_4
+                                                                                by sorry
+                                                                              next
                                                                                 case AdvISS_Cred_Read_case_01
                                                                                 by sorry
                                                                               next
@@ -2244,74 +2124,150 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                                                 case AdvISS_Cred_Read_case_10
                                                                                 by sorry
                                                                               next
-                                                                                case Adv_TLS_Response_case_1
+                                                                                case AdvISS_Cred_Read_case_11
                                                                                 by sorry
                                                                               next
-                                                                                case Adv_TLS_Response_case_2
+                                                                                case AdvISS_Cred_Read_case_12
                                                                                 by sorry
                                                                               next
-                                                                                case c_h
-                                                                                solve( !KU( pk(~bsk)
-                                                                                       ) @ #vk.110 )
-                                                                                  case AdvISS_Cred_Read
-                                                                                  solve( !KU( h(pk(x.1))
-                                                                                         ) @ #vk.117 )
-                                                                                    case AdvISS_Cred_Read_case_01
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_02
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_03
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_04
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_05
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_06
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_07
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_08
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_09
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case AdvISS_Cred_Read_case_10
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case Adv_TLS_Response_case_1
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case Adv_TLS_Response_case_2
-                                                                                    by sorry
-                                                                                  next
-                                                                                    case c_h
-                                                                                    solve( !KU( pk(~aik)
-                                                                                           ) @ #vk.131 )
-                                                                                      case Adv_Instance
+                                                                                case AdvISS_Cred_Read_case_13
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_14
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_15
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_16
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_17
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_18
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_19
+                                                                                by sorry
+                                                                              next
+                                                                                case AdvISS_Cred_Read_case_20
+                                                                                by sorry
+                                                                              next
+                                                                                case Adv_Instance
+                                                                                by sorry
+                                                                              next
+                                                                                case Issuer_Setup
+                                                                                by sorry
+                                                                              next
+                                                                                case WP_Setup
+                                                                                by sorry
+                                                                              next
+                                                                                case Wallet_Setup
+                                                                                by sorry
+                                                                              next
+                                                                                case c_pk
+                                                                                solve( !KU( h(pk(x))
+                                                                                       ) @ #vk.107 )
+                                                                                  case AdvISS_Cred_Read_case_01
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_02
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_03
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_04
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_05
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_06
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_07
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_08
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_09
+                                                                                  by sorry
+                                                                                next
+                                                                                  case AdvISS_Cred_Read_case_10
+                                                                                  by sorry
+                                                                                next
+                                                                                  case Adv_TLS_Response_case_1
+                                                                                  by sorry
+                                                                                next
+                                                                                  case Adv_TLS_Response_case_2
+                                                                                  by sorry
+                                                                                next
+                                                                                  case c_h
+                                                                                  solve( !KU( pk(~bsk)
+                                                                                         ) @ #vk.113 )
+                                                                                    case AdvISS_Cred_Read
+                                                                                    solve( !KU( h(pk(x.1))
+                                                                                           ) @ #vk.121 )
+                                                                                      case AdvISS_Cred_Read_case_01
                                                                                       by sorry
                                                                                     next
-                                                                                      case c_pk
-                                                                                      solve( !KU( pk(~aik.1)
+                                                                                      case AdvISS_Cred_Read_case_02
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_03
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_04
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_05
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_06
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_07
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_08
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_09
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case AdvISS_Cred_Read_case_10
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case Adv_TLS_Response_case_1
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case Adv_TLS_Response_case_2
+                                                                                      by sorry
+                                                                                    next
+                                                                                      case c_h
+                                                                                      solve( !KU( pk(~aik)
                                                                                              ) @ #vk.135 )
                                                                                         case Adv_Instance
-                                                                                        SOLVED // trace found
+                                                                                        by sorry
                                                                                       next
                                                                                         case c_pk
-                                                                                        by sorry
+                                                                                        solve( !KU( pk(~aik.1)
+                                                                                               ) @ #vk.139 )
+                                                                                          case Adv_Instance
+                                                                                          SOLVED // trace found
+                                                                                        next
+                                                                                          case c_pk
+                                                                                          by sorry
+                                                                                        qed
                                                                                       qed
                                                                                     qed
+                                                                                  next
+                                                                                    case c_pk
+                                                                                    by sorry
                                                                                   qed
-                                                                                next
-                                                                                  case c_pk
-                                                                                  by sorry
                                                                                 qed
                                                                               qed
                                                                             qed
@@ -2324,27 +2280,33 @@ solve( (#i < #j)  ∥ (#j < #i) )
                                                               qed
                                                             qed
                                                           qed
+                                                        next
+                                                          case Wallet_Setup
+                                                          by sorry
+                                                        next
+                                                          case c_sign
+                                                          by sorry
                                                         qed
-                                                      next
-                                                        case Wallet_Setup
-                                                        by sorry
-                                                      next
-                                                        case c_sign
-                                                        by sorry
                                                       qed
+                                                    next
+                                                      case Wallet_Setup
+                                                      by sorry
+                                                    next
+                                                      case c_sign
+                                                      by sorry
                                                     qed
-                                                  next
-                                                    case Wallet_Setup
-                                                    by sorry
-                                                  next
-                                                    case c_sign
-                                                    by sorry
                                                   qed
                                                 qed
                                               qed
                                             qed
                                           qed
                                         qed
+                                      next
+                                        case AdvISS_Cred_Read_case_06
+                                        by sorry
+                                      next
+                                        case AdvISS_Cred_Read_case_07
+                                        by sorry
                                       next
                                         case AdvISS_Cred_Read_case_08
                                         by sorry

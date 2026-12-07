@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """
-Interactive-guided counterexample search + independent batch Tamarin kernel proof checker.
+Interactive-guided counterexample / trace-witness search + independent batch Tamarin kernel proof checker.
 
-Used strictly as Stage 2b fallback for universal (all-traces) properties that do not
-auto-falsify under Stage 2a (--stop-on-trace=SEQDFS). Every counterexample proof found
-interactively is:
-  1. Pruned to its single solved linear trace branch.
-  2. Injected verbatim into a copy of oid4vci_multi.spthy (asserting zero changes outside
-     the target lemma's proof block).
+Used strictly as:
+  - Stage 2b fallback for universal (all-traces) properties that do not auto-falsify
+    under Stage 2a (--stop-on-trace=SEQDFS), producing `falsified - found trace`; and
+  - Stage 2c fallback for existential (exists-trace) reachability lemmas (such as
+    `reach_cap_defer_read`) that do not auto-solve under Stage 2c (`auto_single` /
+    `--stop-on-trace=SEQDFS`), producing `verified (N steps)` with a trace witness.
+
+Every trace proof found interactively is:
+  1. Pruned to its single solved linear trace branch (zero `sorry`, `contradiction`, or
+     `induction`).
+  2. Injected verbatim into the single active `#ifdef`-compiled target `lemma` block in
+     a copy of `oid4vci_multi.spthy` (asserting `injected_blocks == 1` and exact
+     single-removal byte-for-byte round-trip back to `oid4vci_multi.spthy`).
   3. Independently verified from scratch by official Tamarin 1.12.0 in batch kernel
-     proof-checking mode (without --prove), asserting rc == 0, `falsified - found trace`,
-     zero `/* unannotated */` steps, and non-empty trace.dot & trace.json exports.
+     proof-checking mode (without --prove), asserting rc == 0, `falsified - found trace`
+     (for all-traces) or `verified (` (for exists-trace), zero `/* unannotated */`
+     steps, and non-empty trace.dot & trace.json exports.
 """
 import glob
 import heapq
@@ -88,22 +96,143 @@ def resolve_maude(explicit=None):
     raise FileNotFoundError("maude not found. Install Maude 3.4 on PATH or set MAUDE_BIN.")
 
 
+def bare_tool_name(binary_path, default_name):
+    """Return bare executable name so no host directory path leaks into solver logs."""
+    if not binary_path:
+        return default_name
+    name = os.path.basename(binary_path.strip())
+    return name or default_name
+
+
+def _resolve_tool_dirs(binary):
+    """Return deduplicated directory paths for a binary spec (resolving bare names via PATH and symlinks)."""
+    if not binary:
+        return []
+    spec = os.path.expanduser(binary.strip())
+    has_sep = (os.path.sep in spec) or (os.path.altsep and os.path.altsep in spec)
+    resolved = spec if has_sep else shutil.which(spec)
+    if not resolved:
+        return []
+    dirs = []
+    for p in (os.path.abspath(resolved), os.path.realpath(resolved)):
+        d = os.path.dirname(p)
+        if d and d not in dirs:
+            dirs.append(d)
+    return dirs
+
+
+def _same_path(p1, p2):
+    if not p1 or not p2:
+        return False
+    if os.path.normpath(os.path.abspath(p1)) == os.path.normpath(os.path.abspath(p2)):
+        return True
+    try:
+        return os.path.samefile(p1, p2)
+    except OSError:
+        return False
+
+
+def _same_exec(p1, p2):
+    return _same_path(p1, p2)
+
+
+def _choose_unambiguous_path(tam_path, tam_name, maude_path, maude_name, base_entries):
+    tam_dir = os.path.dirname(tam_path)
+    maude_dir = os.path.dirname(maude_path)
+    candidates = [[tam_dir]] if _same_path(tam_dir, maude_dir) else [[tam_dir, maude_dir], [maude_dir, tam_dir]]
+    for require_exact in (True, False):
+        for prefix in candidates:
+            cand_path = os.pathsep.join(prefix + base_entries)
+            w_tam = shutil.which(tam_name, path=cand_path)
+            w_maude = shutil.which(maude_name, path=cand_path)
+            if require_exact:
+                ok = (
+                    w_tam is not None and os.path.normpath(os.path.abspath(w_tam)) == os.path.normpath(os.path.abspath(tam_path))
+                    and w_maude is not None and os.path.normpath(os.path.abspath(w_maude)) == os.path.normpath(os.path.abspath(maude_path))
+                )
+            else:
+                ok = _same_exec(w_tam, tam_path) and _same_exec(w_maude, maude_path)
+            if ok:
+                return cand_path
+    return None
+
+
 def make_env(tamarin_bin=None, maude_bin=None):
     env = os.environ.copy()
-    path_entries = [p for p in env.get("PATH", "").split(os.pathsep) if p]
-    for binary in (maude_bin, tamarin_bin):
-        if binary:
-            bdir = os.path.dirname(os.path.abspath(binary))
-            if bdir and bdir not in path_entries:
-                path_entries.insert(0, bdir)
-    env["PATH"] = os.pathsep.join(path_entries)
+    orig_path_str = env.get("PATH", "")
+    path_entries = [p for p in orig_path_str.split(os.pathsep) if p]
+
+    tam_path = None
+    if tamarin_bin:
+        tam_path = _resolve_binary_spec(tamarin_bin)
+        if not tam_path:
+            raise FileNotFoundError(f"tamarin_bin not found or not executable: {tamarin_bin}")
+    maude_path = None
+    if maude_bin:
+        maude_path = _resolve_binary_spec(maude_bin)
+        if not maude_path:
+            raise FileNotFoundError(f"maude_bin not found or not executable: {maude_bin}")
+
+    tam_name = bare_tool_name(tam_path, "tamarin-prover") if tam_path else None
+    maude_name = bare_tool_name(maude_path, "maude") if maude_path else None
+    tam_dir = os.path.dirname(tam_path) if tam_path else None
+    maude_dir = os.path.dirname(maude_path) if maude_path else None
+
+    exclude_dirs = [d for d in (tam_dir, maude_dir) if d]
+    base_entries = [p for p in path_entries if not any(_same_path(p, ed) for ed in exclude_dirs)]
+
+    if tam_dir and maude_dir:
+        chosen_path = _choose_unambiguous_path(tam_path, tam_name, maude_path, maude_name, base_entries)
+        if chosen_path is None:
+            raise RuntimeError(
+                f"Unresolvable PATH collision: tamarin_bin={tam_path!r} and maude_bin={maude_path!r} "
+                f"mutually shadow each other across {tam_dir!r} and {maude_dir!r}; place the intended "
+                f"binaries in non-conflicting directories."
+            )
+        env["PATH"] = chosen_path
+    elif tam_dir:
+        default_path = os.pathsep.join([tam_dir] + base_entries)
+        env_maude = env.get("MAUDE_BIN")
+        other_maude = _resolve_binary_spec(env_maude) if env_maude else shutil.which("maude", path=orig_path_str)
+        if other_maude:
+            om_name = bare_tool_name(other_maude, "maude")
+            om_dir = os.path.dirname(os.path.abspath(other_maude))
+            if not _same_exec(shutil.which(om_name, path=default_path), other_maude):
+                b2 = [p for p in base_entries if not _same_path(p, om_dir)]
+                alt = _choose_unambiguous_path(tam_path, tam_name, os.path.abspath(other_maude), om_name, b2)
+                if alt is not None:
+                    default_path = alt
+                elif env_maude:
+                    raise RuntimeError(
+                        f"Unresolvable PATH collision: tamarin_bin={tam_path!r} and MAUDE_BIN={other_maude!r} "
+                        f"mutually shadow each other across {tam_dir!r} and {om_dir!r}."
+                    )
+        env["PATH"] = default_path
+    elif maude_dir:
+        default_path = os.pathsep.join([maude_dir] + base_entries)
+        env_tam = env.get("TAMARIN_BIN")
+        other_tam = _resolve_binary_spec(env_tam) if env_tam else shutil.which("tamarin-prover", path=orig_path_str)
+        if other_tam:
+            ot_name = bare_tool_name(other_tam, "tamarin-prover")
+            ot_dir = os.path.dirname(os.path.abspath(other_tam))
+            if not _same_exec(shutil.which(ot_name, path=default_path), other_tam):
+                b2 = [p for p in base_entries if not _same_path(p, ot_dir)]
+                alt = _choose_unambiguous_path(os.path.abspath(other_tam), ot_name, maude_path, maude_name, b2)
+                if alt is not None:
+                    default_path = alt
+                elif env_tam:
+                    raise RuntimeError(
+                        f"Unresolvable PATH collision: TAMARIN_BIN={other_tam!r} and maude_bin={maude_path!r} "
+                        f"mutually shadow each other across {ot_dir!r} and {maude_dir!r}."
+                    )
+        env["PATH"] = default_path
 
     if maude_bin:
-        mdir = os.path.dirname(os.path.abspath(maude_bin))
-        if mdir and glob.glob(os.path.join(mdir, "*.so*")):
-            ld_entries = [p for p in env.get("LD_LIBRARY_PATH", "").split(os.pathsep) if p]
-            if mdir not in ld_entries:
-                ld_entries.insert(0, mdir)
+        ld_entries = [p for p in env.get("LD_LIBRARY_PATH", "").split(os.pathsep) if p]
+        for mdir in reversed(_resolve_tool_dirs(maude_bin)):
+            ld_entries = [p for p in ld_entries if p != mdir]
+            ld_entries.insert(0, mdir)
+        if ld_entries:
             env["LD_LIBRARY_PATH"] = os.pathsep.join(ld_entries)
     return env
 
@@ -149,7 +278,7 @@ def wrap_timed_command(core_cmd, timeout_s):
 
     cmd = list(core_cmd)
     if _TIMEOUT_BIN_OK:
-        cmd = [_TIMEOUT_BIN_OK, str(timeout_s)] + cmd
+        cmd = ["timeout", str(timeout_s)] + cmd
         py_timeout = timeout_s + 30
     else:
         py_timeout = timeout_s
@@ -199,6 +328,8 @@ def goal_rank(gtxt):
         return (1, 3)
     if re.search(r"!KU\(\s*~(ka|li|w|bsk|dsk|wik)\b", g):
         return (1, 5)
+    if re.search(r"!KU\(\s*~(cid|cid2)\b", g):
+        return (1, 6)
     if re.search(r"!KU\(\s*~(code|pac|txc|rt|cv|p)\b", g):
         return (1, 8)
     if re.search(r"!KU\(\s*sign\(<'credential'", g):
@@ -215,7 +346,7 @@ def goal_rank(gtxt):
         return (3, 0)
     if re.search(r"!KU\(\s*~(p|cn|jti|txid|aik|absk|ist)\b", g):
         return (3, 1)
-    if re.search(r"!KU\(\s*~(cid|cidn|cidu|st)\b", g):
+    if re.search(r"!KU\(\s*~(cidn|cidu|st)\b", g):
         return (4, 2)
     if re.search(r"!KU\(\s*~", g):
         return (3, 2)
@@ -243,7 +374,10 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
         and "DEFERRED" in flags and "TOKEN_AUD" not in flags
     )
     is_w8c = (
-        "FRONT_CHANNEL_REQ" in flags
+        (
+            "FRONT_CHANNEL_REQ" in flags
+            or ("FRONT_CHANNEL" in flags and "PKCE" not in flags)
+        )
         and lemma in ("proof_subject", "wallet_receives_own")
     )
     is_proof_replay = lemma in ("proof_subject", "proof_for_issuer", "issuance_agreement", "one_issuance_per_key") and not is_w8c
@@ -254,7 +388,10 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
     hb_tenant_mint = is_hb and ("PAC" in flags) and ("TOKEN_AUD" not in flags)
     hb_offer_sub = is_hb and ("PAC" in flags) and ("TOKEN_AUD" in flags) and ("TXCODE_ISSUER" not in flags) and ("TXCODE_ENDPOINT" not in flags)
     hb_pac_cotenant = is_hb and ("PAC" in flags) and ("TOKEN_AUD" in flags) and ("TXCODE_ENDPOINT" in flags)
-    hb_ac_cotenant = is_hb and ("AC" in flags) and ("PAC" not in flags) and ("ISS_CHECK" in flags)
+    hb_ac_cotenant = (
+        is_hb and ("AC" in flags) and ("PAC" not in flags) and ("ISS_CHECK" in flags)
+        and ("AS_NO_ISS" not in flags) and ("FRONT_CHANNEL" not in flags)
+    )
 
     always_bad_replies = {
         "AdvAS_Authz_Reply", "AdvAS_Authz_NoIss_Reply",
@@ -309,7 +446,7 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
                 penalty += 450 * cnt
             continue
 
-        # 2. P3/P4 (zero-honest-wallet cross-tenant / deferred token replay) and W7 (PAC tenant-mint holder_binding)
+        # 2. P3/P4 (zero-honest-wallet cross-tenant / deferred token replay) and W3 (PAC tenant-mint holder_binding)
         if is_no_wallet_p34 or hb_tenant_mint:
             if base in honest_wallet_rules or base.startswith("AdvAS_") or base.startswith("AdvISS_") or base.startswith("Adv_FrontChannel_") or base in (
                 "Compromise_AS", "Reveal_ASPwd", "SMS_Adv_Read", "SMS_Adv_Inject",
@@ -327,15 +464,20 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
                 penalty += 50 * cnt
             continue
 
-        # 3. W8c (AC_FC_FULL_REC proof_subject / wallet_receives_own)
+        # 3. W8c (AC_FC_FULL_REC / AC_FC_PAR_noPKCE proof_subject / wallet_receives_own)
         if is_w8c:
+            has_fc_req = "FRONT_CHANNEL_REQ" in flags
             if base in (
                 "Compromise_Issuer", "Compromise_AS", "Reveal_ASPwd", "U_Follow_Redirect",
                 "SMS_Adv_Read", "SMS_Adv_Inject", "Meta_Dishonest",
-                "AS_Authorize", "AS_Authorize_Scope", "AS_Authorize_IState", "AS_Authorize_NoIss",
-            ) or base.startswith("AdvAS_") or base.startswith("AdvISS_"):
+                "AS_Authorize_Scope", "AS_Authorize_IState", "AS_Authorize_NoIss",
+            ) or (has_fc_req and base in ("AS_Authorize", "Adv_FrontChannel_Steal")) or base.startswith("AdvAS_") or base.startswith("AdvISS_"):
                 penalty += 450 * cnt
-            elif base in ("W_Start_AC", "W_Callback", "W_CredReq", "W_CredResp", "Adv_FrontChannel_Inject", "Adv_FrontChannel_ReqRead"):
+            elif base in (
+                "W_Start_AC", "W_Callback", "W_CredReq", "W_CredResp",
+                "Adv_FrontChannel_Inject", "Adv_FrontChannel_ReqRead",
+                "Adv_FrontChannel_Steal", "AS_Authorize",
+            ):
                 penalty += 0 if cnt == 1 else 300 * cnt
             elif cnt >= 4 and base not in reusable_ok:
                 penalty += 50 * cnt
@@ -363,7 +505,7 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
                 penalty += 50 * cnt
             continue
 
-        # 5. holder_binding sub-mechanisms (W9 offer substitution, W1/W2/W3/W4 co-tenant replay)
+        # 5. holder_binding sub-mechanisms (W5 offer substitution, W7/W9p/W2/W9 co-tenant replay)
         if hb_offer_sub:
             if base in (
                 "W_Start_AC", "W_Start_AC_Scope", "W_Start_AC_IState",
@@ -395,7 +537,7 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
                 penalty += 50 * cnt
             continue
 
-        # 6. Generic fallback (covers noISS mixup W5 and any remaining cases)
+        # 6. Generic fallback (covers noISS mixup W1 and any remaining cases)
         if base == "U_Follow_Redirect":
             penalty += 0 if cnt == 1 else 400 * cnt
         elif base == "AdvISS_Cred_Read":
@@ -422,7 +564,7 @@ def path_priority(p, lemma="", flags=None, extra_pen=0, n_goals=10):
     lbase = re.sub(r"_case_\d+$", "", last)
     if lbase in ("fresh", "c_h", "c_pk", "c_sign", "c_pair", "c_fst", "c_snd"):
         last_rank = 0
-    elif is_w8c and lbase in ("Adv_FrontChannel_Inject", "Adv_FrontChannel_ReqRead", "AS_Authorize_Adv"):
+    elif is_w8c and lbase in ("Adv_FrontChannel_Inject", "Adv_FrontChannel_ReqRead", "Adv_FrontChannel_Steal", "AS_Authorize_Adv"):
         last_rank = 0
     elif is_s3 and lbase == "Meta_Dishonest":
         last_rank = 0
@@ -547,9 +689,9 @@ def falsify_one_lemma(
     os.makedirs(work_dir, exist_ok=True)
     shutil.copyfile(spthy_path, os.path.join(work_dir, "oid4vci_multi.spthy"))
     cmd = [
-        tamarin, "interactive", work_dir,
-        f"--with-maude={maude}",
-        f"--with-dot={false_bin}",
+        bare_tool_name(tamarin, "tamarin-prover"), "interactive", ".",
+        f"--with-maude={bare_tool_name(maude, 'maude')}",
+        f"--with-dot={bare_tool_name(false_bin, 'false')}",
         "--derivcheck-timeout=60",
         f"--port={port}",
         "--no-logging",
@@ -560,7 +702,7 @@ def falsify_one_lemma(
         "+RTS", "-N2", "-M32G", "-RTS",
     ]
     proc = subprocess.Popen(
-        cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cmd, cwd=work_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         env=make_env(tamarin, maude),
     )
     url = f"http://127.0.0.1:{port}"
@@ -606,7 +748,12 @@ def falsify_one_lemma(
             lemma == "holder_binding"
             and (
                 ("PAC" in flags_set and "TOKEN_AUD" in flags_set and "TXCODE_ENDPOINT" in flags_set)
-                or ("AC" in flags_set and "PAC" not in flags_set and "ISS_CHECK" in flags_set)
+                or (
+                    "AC" in flags_set and "PAC" not in flags_set
+                    and "ISS_CHECK" in flags_set
+                    and "AS_NO_ISS" not in flags_set
+                    and "FRONT_CHANNEL" not in flags_set
+                )
             )
         )
         live_steps = 0
@@ -672,7 +819,10 @@ def falsify_one_lemma(
                     add += 300
                 if "sign(<'wallet_attestation'" in best_txt and lbase == "Wallet_Setup":
                     add += 80
-                if wa_or_dpop and lbase in ("AdvAS_TokenAC_Read", "AdvAS_TokenPAC_Read"):
+                if wa_or_dpop and lbase in (
+                    "AdvAS_TokenAC_Read", "AdvAS_TokenPAC_Read",
+                    "AdvAS_TokenRT_Read", "AdvAS_Refresh_Read",
+                ):
                     add += 60
                 if want_meta_dishonest and "!Meta(" in best_txt and lbase == "Serves_Setup":
                     add += 350
@@ -722,26 +872,663 @@ def falsify_one_lemma(
         shutil.rmtree(work_dir, ignore_errors=True)
 
 
+def eval_ifdef_expr(expr, flags_set):
+    """Evaluate a Tamarin #ifdef boolean guard expression (not, &, |, parentheses, flag IDs)."""
+    tokens = re.findall(r"\(|\)|&|\||\bnot\b|[A-Za-z_][A-Za-z0-9_]*|\S", expr)
+    if not tokens:
+        raise ValueError(f"Empty #ifdef expression: {expr!r}")
+    pos = [0]
+
+    def parse_or():
+        val = parse_and()
+        while pos[0] < len(tokens) and tokens[pos[0]] == "|":
+            pos[0] += 1
+            rhs = parse_and()
+            val = val or rhs
+        return val
+
+    def parse_and():
+        val = parse_not()
+        while pos[0] < len(tokens) and tokens[pos[0]] == "&":
+            pos[0] += 1
+            rhs = parse_not()
+            val = val and rhs
+        return val
+
+    def parse_not():
+        if pos[0] < len(tokens) and tokens[pos[0]] == "not":
+            pos[0] += 1
+            return not parse_not()
+        return parse_atom()
+
+    def parse_atom():
+        if pos[0] >= len(tokens):
+            raise ValueError(f"Unexpected end of #ifdef expression: {expr!r}")
+        tok = tokens[pos[0]]
+        if tok == "(":
+            pos[0] += 1
+            val = parse_or()
+            if pos[0] >= len(tokens) or tokens[pos[0]] != ")":
+                raise ValueError(f"Missing ')' in #ifdef expression: {expr!r}")
+            pos[0] += 1
+            return val
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tok) and tok != "not":
+            pos[0] += 1
+            return tok in flags_set
+        raise ValueError(f"Unexpected token {tok!r} in #ifdef expression: {expr!r}")
+
+    res = parse_or()
+    if pos[0] != len(tokens):
+        raise ValueError(f"Trailing token {tokens[pos[0]]!r} in #ifdef expression: {expr!r}")
+    return res
+
+
+PREPROC_DIR_RE = re.compile(r"^\s*#\s*(ifdef|endif|else|elif|ifndef|define|undef|include)\b")
+
+
+def strip_comments(text, strip_strings=False):
+    """
+    Strip nested /* ... */ and // ... comments from Tamarin text while tracking double-quoted strings.
+
+    Replaces single-line block comments with a space (preventing token pasting) and preserves
+    newlines so line-anchored regexes see accurate line boundaries. When `strip_strings=True`,
+    double-quoted string interiors are replaced with spaces (preserving quotes and newlines).
+    """
+    out = []
+    i = 0
+    n = len(text)
+    bc_depth = 0
+    in_str = False
+    while i < n:
+        if bc_depth > 0:
+            if text.startswith("/*", i):
+                bc_depth += 1
+                i += 2
+            elif text.startswith("*/", i):
+                bc_depth -= 1
+                i += 2
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            ch = text[i]
+            if ch == '"':
+                in_str = False
+                out.append('"')
+            elif strip_strings:
+                out.append("\n" if ch == "\n" else " ")
+            else:
+                out.append(ch)
+            i += 1
+        elif text.startswith("/*", i):
+            bc_depth = 1
+            out.append(" ")
+            i += 2
+        elif text.startswith("//", i):
+            nl = text.find("\n", i + 2)
+            if nl == -1:
+                break
+            out.append("\n")
+            i = nl + 1
+        else:
+            ch = text[i]
+            if ch == '"':
+                in_str = True
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def has_uncommented_solved_trace(text):
+    """Return True iff `text` contains an uncommented, unquoted `SOLVED // trace found` step."""
+    if "SOLVED // trace found" not in text:
+        return False
+    if not re.search(r"^\s*SOLVED\s*$", strip_comments(text, strip_strings=True), re.M):
+        return False
+    bc_depth = 0
+    in_str = False
+    found_solved_line = False
+    for ln in text.splitlines():
+        out = []
+        i = 0
+        n = len(ln)
+        while i < n:
+            if bc_depth > 0:
+                if ln.startswith("/*", i):
+                    bc_depth += 1
+                    i += 2
+                elif ln.startswith("*/", i):
+                    bc_depth -= 1
+                    if bc_depth == 0:
+                        out.append(" ")
+                    i += 2
+                else:
+                    i += 1
+            elif in_str:
+                if ln[i] == '"':
+                    in_str = False
+                    out.append('"')
+                i += 1
+            else:
+                if ln.startswith("/*", i):
+                    bc_depth = 1
+                    out.append(" ")
+                    i += 2
+                elif ln.startswith("*/", i):
+                    return False
+                elif ln.startswith("//", i):
+                    out.append(ln[i:])
+                    break
+                elif ln[i] == '"':
+                    in_str = True
+                    out.append('"')
+                    i += 1
+                else:
+                    out.append(ln[i])
+                    i += 1
+        if not in_str and bc_depth == 0 and re.match(r"^\s*SOLVED // trace found\s*$", "".join(out)):
+            found_solved_line = True
+    if bc_depth != 0 or in_str:
+        return False
+    return found_solved_line
+
+
+def _strip_line_comments_strict(line, bc_depth, in_str=False):
+    """Return (code_only_line, new_bc_depth, new_in_str, stray_close) with nested /* ... */ tracking."""
+    bc = int(bc_depth)
+    out = []
+    i = 0
+    n = len(line)
+    stray_close = False
+    while i < n:
+        if bc > 0:
+            if line.startswith("/*", i):
+                bc += 1
+                i += 2
+            elif line.startswith("*/", i):
+                bc -= 1
+                if bc == 0:
+                    out.append(" ")
+                i += 2
+            else:
+                i += 1
+        elif in_str:
+            out.append(line[i])
+            if line[i] == '"':
+                in_str = False
+            i += 1
+        else:
+            if line.startswith("/*", i):
+                bc = 1
+                out.append(" ")
+                i += 2
+            elif line.startswith("*/", i):
+                stray_close = True
+                i += 2
+            elif line.startswith("//", i):
+                break
+            else:
+                if line[i] == '"':
+                    in_str = True
+                out.append(line[i])
+                i += 1
+    return "".join(out), bc, in_str, stray_close
+
+
+def _strip_line_comments(line, in_block_comment, in_str=False):
+    """Return (code_only_line, new_bc_depth, new_in_str) with nested /* ... */ tracking."""
+    code, bc, st, _ = _strip_line_comments_strict(line, in_block_comment, in_str)
+    return code, bc, st
+
+
+def _advance_solve_parens(line, paren, start_idx=0):
+    """
+    Advance parenthesis depth across a `solve(...)` or `by solve(...)` line (already comment-stripped).
+    Returns (new_paren, trailing_text). If paren drops below 0, returns (-1, "").
+    When paren reaches 0, `trailing_text` is any non-whitespace remainder after the closing ')'.
+    """
+    in_sq = False
+    in_dq = False
+    for idx in range(start_idx, len(line)):
+        ch = line[idx]
+        if in_sq:
+            if ch == "'":
+                in_sq = False
+        elif in_dq:
+            if ch == '"':
+                in_dq = False
+        elif ch == "'":
+            in_sq = True
+        elif ch == '"':
+            in_dq = True
+        elif ch == "(":
+            paren += 1
+        elif ch == ")":
+            paren -= 1
+            if paren < 0:
+                return -1, ""
+            if paren == 0:
+                return 0, line[idx + 1:].strip()
+    return paren, ""
+
+
+def _scan_lemma_formula_end(lines, start_idx, lemma):
+    """Return (end_idx, end_bc_depth) for the formula string '...' of the lemma starting at start_idx."""
+    seen_colon = False
+    bdepth = 0
+    in_str = False
+    bc = 0
+    idx = start_idx
+    while idx < len(lines):
+        ln = lines[idx]
+        j = 0
+        n = len(ln)
+        while j < n:
+            if bc > 0:
+                if ln.startswith("/*", j):
+                    bc += 1
+                    j += 2
+                elif ln.startswith("*/", j):
+                    bc -= 1
+                    j += 2
+                else:
+                    j += 1
+            elif in_str:
+                if ln[j] == '"':
+                    # Scan remainder of this line outside strings to keep block-comment state synchronized
+                    rem_bc = 0
+                    k = j + 1
+                    while k < n:
+                        if rem_bc > 0:
+                            if ln.startswith("/*", k):
+                                rem_bc += 1
+                                k += 2
+                            elif ln.startswith("*/", k):
+                                rem_bc -= 1
+                                k += 2
+                            else:
+                                k += 1
+                        elif ln.startswith("/*", k):
+                            rem_bc = 1
+                            k += 2
+                        elif ln.startswith("*/", k):
+                            raise ValueError(f"Stray '*/' after formula string for lemma {lemma!r}")
+                        elif ln.startswith("//", k):
+                            break
+                        else:
+                            k += 1
+                    return idx, rem_bc
+                j += 1
+            else:
+                if ln.startswith("/*", j):
+                    bc = 1
+                    j += 2
+                elif ln.startswith("*/", j):
+                    raise ValueError(f"Stray '*/' in header for lemma {lemma!r}")
+                elif ln.startswith("//", j):
+                    break
+                elif not seen_colon:
+                    if ln[j] == "[":
+                        bdepth += 1
+                    elif ln[j] == "]":
+                        bdepth = max(0, bdepth - 1)
+                    elif ln[j] == ":" and bdepth == 0:
+                        seen_colon = True
+                    j += 1
+                elif ln[j] == '"':
+                    in_str = True
+                    j += 1
+                else:
+                    j += 1
+        idx += 1
+    raise ValueError(f"Unterminated formula string for lemma {lemma!r}")
+
+
+def _consume_proof_block(lines, start_idx, lemma, initial_bc=0):
+    """If lines[start_idx] begins a Tamarin proof block, return (proof_lines, next_idx), else ([], start_idx)."""
+    if start_idx >= len(lines):
+        return [], start_idx
+    if int(initial_bc) != 0:
+        raise ValueError(f"Unclosed block comment before proof block for lemma {lemma!r}")
+    code0, _, _, stray0 = _strip_line_comments_strict(lines[start_idx], 0, False)
+    if stray0:
+        return [], start_idx
+    s0 = code0.strip()
+    if not (
+        s0 == "simplify"
+        or s0.startswith("solve(")
+        or s0 == "induction"
+        or s0.startswith("by ")
+        or s0 == "SOLVED"
+        or s0.startswith("SOLVED ")
+        or s0 in ("sorry", "contradiction")
+    ):
+        return [], start_idx
+    proof_lines = []
+    i = start_idx
+    depth = 0
+    paren = 0
+    paren_is_by_solve = False
+    bc = 0
+    in_str = False
+    while i < len(lines):
+        pln = lines[i]
+        code_ln, bc, in_str, stray = _strip_line_comments_strict(pln, bc, in_str)
+        ps = code_ln.strip()
+        if paren > 0:
+            if PREPROC_DIR_RE.match(pln):
+                raise ValueError(f"Preprocessor directive inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+            if stray:
+                raise ValueError(f"Stray '*/' inside proof block for lemma {lemma!r}")
+            proof_lines.append(pln)
+            i += 1
+            if ps:
+                paren, trail = _advance_solve_parens(ps, paren, 0)
+                if paren < 0 or trail:
+                    raise ValueError(f"Malformed solve(...) continuation for lemma {lemma!r}: {ps[:80]!r}")
+                if paren == 0 and paren_is_by_solve:
+                    paren_is_by_solve = False
+                    if depth == 0:
+                        break
+            continue
+
+        if depth == 0:
+            if ps == "simplify":
+                if PREPROC_DIR_RE.match(pln) or stray:
+                    raise ValueError(f"Invalid line inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+                proof_lines.append(pln)
+                i += 1
+                continue
+            if ps.startswith("solve("):
+                if PREPROC_DIR_RE.match(pln) or stray:
+                    raise ValueError(f"Invalid line inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+                paren, trail = _advance_solve_parens(ps, 0, ps.index("("))
+                if paren < 0 or trail:
+                    raise ValueError(f"Malformed solve(...) step for lemma {lemma!r}: {ps[:80]!r}")
+                proof_lines.append(pln)
+                depth += 1
+                i += 1
+                continue
+            if ps == "induction":
+                if PREPROC_DIR_RE.match(pln) or stray:
+                    raise ValueError(f"Invalid line inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+                proof_lines.append(pln)
+                depth += 1
+                i += 1
+                continue
+            if ps.startswith("by solve("):
+                if PREPROC_DIR_RE.match(pln) or stray:
+                    raise ValueError(f"Invalid line inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+                paren, trail = _advance_solve_parens(ps, 0, ps.index("("))
+                if paren < 0 or trail:
+                    raise ValueError(f"Malformed by solve(...) step for lemma {lemma!r}: {ps[:80]!r}")
+                proof_lines.append(pln)
+                i += 1
+                if paren == 0:
+                    break
+                paren_is_by_solve = True
+                continue
+            if ps in ("SOLVED", "sorry", "contradiction", "by contradiction", "by simplify", "by sorry"):
+                if PREPROC_DIR_RE.match(pln) or stray:
+                    raise ValueError(f"Invalid line inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+                proof_lines.append(pln)
+                i += 1
+                break
+            break
+        else:
+            if PREPROC_DIR_RE.match(pln):
+                raise ValueError(f"Preprocessor directive inside proof block for lemma {lemma!r}: {pln.strip()!r}")
+            if stray:
+                raise ValueError(f"Stray '*/' inside proof block for lemma {lemma!r}")
+            if ps == "":
+                proof_lines.append(pln)
+                i += 1
+                continue
+            if ps.startswith("solve("):
+                paren, trail = _advance_solve_parens(ps, 0, ps.index("("))
+                if paren < 0 or trail:
+                    raise ValueError(f"Malformed solve(...) step inside proof block for lemma {lemma!r}: {ps[:80]!r}")
+                proof_lines.append(pln)
+                depth += 1
+                i += 1
+                continue
+            if ps == "induction":
+                proof_lines.append(pln)
+                depth += 1
+                i += 1
+                continue
+            if ps == "qed":
+                proof_lines.append(pln)
+                depth -= 1
+                i += 1
+                if depth == 0:
+                    break
+                continue
+            if ps.startswith("by solve("):
+                paren, trail = _advance_solve_parens(ps, 0, ps.index("("))
+                if paren < 0 or trail:
+                    raise ValueError(f"Malformed by solve(...) step inside proof block for lemma {lemma!r}: {ps[:80]!r}")
+                proof_lines.append(pln)
+                i += 1
+                if paren > 0:
+                    paren_is_by_solve = True
+                continue
+            if (
+                ps in ("simplify", "next", "SOLVED", "sorry", "contradiction", "by contradiction", "by simplify", "by sorry")
+                or re.fullmatch(r"case\s+[A-Za-z0-9_]+", ps)
+            ):
+                proof_lines.append(pln)
+                i += 1
+                continue
+            raise ValueError(f"Unexpected non-proof line inside proof block for lemma {lemma!r}: {ps[:80]!r}")
+    if depth != 0 or bc != 0 or paren != 0 or in_str:
+        raise ValueError(
+            f"Unclosed proof block (depth={depth}, bc={bc}, paren={paren}, in_str={in_str}) for lemma {lemma!r}"
+        )
+    return proof_lines, i
+
+
+def strip_injected_proof(spthy_text, flags, lemma):
+    """
+    Depth-1 #ifdef-evaluating single-span proof extractor/remover.
+
+    Returns (restored_text, removed_active_blocks, extracted_active_proofs, inactive_proof_blocks).
+    Only removes proof blocks attached to `lemma` inside ACTIVE #ifdef branches; any proof
+    attached to `lemma` in an inactive branch is left in `restored_text` and counted in
+    `inactive_proof_blocks`.
+    """
+    flags_set = set(flags)
+    lines = spthy_text.splitlines(keepends=True)
+    out_lines = []
+    extracted = []
+    removed_blocks = 0
+    inactive_blocks = 0
+    depth = 0
+    active = True
+    bc = 0
+    in_str = False
+    lem_re = re.compile(rf"^\s*lemma\s+{re.escape(lemma)}(?:\s|\[|:|$)")
+
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        s = ln.strip()
+        if re.match(r"^#ifdef(?:\s|$)", s):
+            depth += 1
+            if depth > 1:
+                raise ValueError(f"Nested #ifdef (depth={depth}) at line {i + 1}")
+            active = eval_ifdef_expr(s[len("#ifdef"):].strip(), flags_set)
+            out_lines.append(ln)
+            i += 1
+            continue
+        if re.match(r"^#endif(?:\s|$)", s):
+            if s != "#endif":
+                raise ValueError(f"Unexpected tokens after #endif at line {i + 1}: {s!r}")
+            depth -= 1
+            if depth < 0:
+                raise ValueError(f"Unmatched #endif at line {i + 1}")
+            active = True
+            out_lines.append(ln)
+            i += 1
+            continue
+        if re.match(r"^#(else|elif|ifndef)\b", s):
+            raise ValueError(f"Unsupported preprocessor directive at line {i + 1}: {s!r}")
+
+        prev_bc, prev_str = bc, in_str
+        code_ln, bc, in_str, stray = _strip_line_comments_strict(ln, bc, in_str)
+        if stray:
+            raise ValueError(f"Stray '*/' at line {i + 1}")
+        if prev_bc == 0 and not prev_str and lem_re.match(code_ln):
+            end_idx, end_bc = _scan_lemma_formula_end(lines, i, lemma)
+            out_lines.extend(lines[i:end_idx + 1])
+            bc = end_bc
+            in_str = False
+            if end_bc == 0:
+                proof_lines, next_i = _consume_proof_block(lines, end_idx + 1, lemma, initial_bc=0)
+            else:
+                proof_lines, next_i = [], end_idx + 1
+            if proof_lines:
+                if active:
+                    removed_blocks += 1
+                    extracted.append("".join(proof_lines))
+                else:
+                    inactive_blocks += 1
+                    out_lines.extend(proof_lines)
+            i = next_i
+            continue
+
+        out_lines.append(ln)
+        i += 1
+
+    if depth != 0:
+        raise ValueError(f"Unbalanced #ifdef/#endif (remaining depth={depth})")
+    if bc != 0 or in_str:
+        raise ValueError(f"Unclosed comment or string at EOF (bc={bc}, in_str={in_str})")
+    return "".join(out_lines), removed_blocks, extracted, inactive_blocks
+
+
+def inject_pruned_proof(orig_text, flags, lemma, pruned_proof, require_trace_proof=True):
+    """
+    Depth-1 #ifdef-evaluating single-span proof injector.
+
+    Evaluates every #ifdef guard against `flags`, locates the EXACT single active compiled
+    `lemma <lemma>` declaration, and injects `pruned_proof` ONLY into that single active
+    block. Asserts:
+      1. `injected_blocks == 1` (raises ValueError on 0 or >1),
+      2. zero `sorry` inside `pruned_proof` (and zero `contradiction`/`induction` plus
+         presence of `SOLVED // trace found` when `require_trace_proof=True`),
+      3. exact single-removal round-trip (`removed_blocks == 1`, `inactive_blocks == 0`,
+         and byte-for-byte identity back to `orig_text`).
+    """
+    proof_body = pruned_proof.strip("\n")
+    if not proof_body.strip():
+        raise ValueError(f"Empty pruned_proof for lemma {lemma!r}")
+    for pln in proof_body.splitlines():
+        if PREPROC_DIR_RE.match(pln):
+            raise ValueError(f"Refusing to inject proof containing preprocessor directive for lemma {lemma!r}: {pln.strip()!r}")
+    if re.search(r"\bsorry\b", proof_body):
+        raise ValueError(f"Refusing to inject proof containing 'sorry' for lemma {lemma!r}")
+    if require_trace_proof:
+        if re.search(r"\bcontradiction\b", proof_body):
+            raise ValueError(f"Refusing to inject trace proof containing 'contradiction' for lemma {lemma!r}")
+        if re.search(r"\binduction\b", proof_body):
+            raise ValueError(f"Refusing to inject trace proof containing 'induction' for lemma {lemma!r}")
+        if not has_uncommented_solved_trace(proof_body):
+            raise ValueError(f"Refusing to inject trace proof missing uncommented 'SOLVED // trace found' for lemma {lemma!r}")
+
+    flags_set = set(flags)
+    lines = orig_text.splitlines(keepends=True)
+    out_lines = []
+    injected_blocks = 0
+    depth = 0
+    active = True
+    bc = 0
+    in_str = False
+    lem_re = re.compile(rf"^\s*lemma\s+{re.escape(lemma)}(?:\s|\[|:|$)")
+
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        s = ln.strip()
+        if re.match(r"^#ifdef(?:\s|$)", s):
+            depth += 1
+            if depth > 1:
+                raise ValueError(f"Nested #ifdef (depth={depth}) at line {i + 1}")
+            active = eval_ifdef_expr(s[len("#ifdef"):].strip(), flags_set)
+            out_lines.append(ln)
+            i += 1
+            continue
+        if re.match(r"^#endif(?:\s|$)", s):
+            if s != "#endif":
+                raise ValueError(f"Unexpected tokens after #endif at line {i + 1}: {s!r}")
+            depth -= 1
+            if depth < 0:
+                raise ValueError(f"Unmatched #endif at line {i + 1}")
+            active = True
+            out_lines.append(ln)
+            i += 1
+            continue
+        if re.match(r"^#(else|elif|ifndef)\b", s):
+            raise ValueError(f"Unsupported preprocessor directive at line {i + 1}: {s!r}")
+
+        prev_bc, prev_str = bc, in_str
+        code_ln, bc, in_str, stray = _strip_line_comments_strict(ln, bc, in_str)
+        if stray:
+            raise ValueError(f"Stray '*/' at line {i + 1}")
+        if active and prev_bc == 0 and not prev_str and lem_re.match(code_ln):
+            end_idx, end_bc = _scan_lemma_formula_end(lines, i, lemma)
+            existing_proof, _ = _consume_proof_block(lines, end_idx + 1, lemma, initial_bc=end_bc)
+            if existing_proof:
+                raise ValueError(f"Refusing to inject proof into lemma {lemma!r} that already has an attached proof block")
+            chunk = list(lines[i:end_idx + 1])
+            if chunk and not chunk[-1].endswith("\n"):
+                chunk[-1] = chunk[-1] + "\n"
+            out_lines.extend(chunk)
+            out_lines.append(proof_body + "\n")
+            injected_blocks += 1
+            bc = end_bc
+            in_str = False
+            i = end_idx + 1
+            continue
+
+        out_lines.append(ln)
+        i += 1
+
+    if depth != 0:
+        raise ValueError(f"Unbalanced #ifdef/#endif (remaining depth={depth})")
+    if bc != 0 or in_str:
+        raise ValueError(f"Unclosed comment or string at EOF (bc={bc}, in_str={in_str})")
+    if injected_blocks != 1:
+        raise ValueError(
+            f"Expected exactly 1 active compiled block for lemma {lemma!r} under flags "
+            f"{sorted(flags_set)}, found {injected_blocks}"
+        )
+
+    injected = "".join(out_lines)
+    restored, removed_blocks, extracted, inactive_blocks = strip_injected_proof(injected, flags, lemma)
+    if removed_blocks != 1 or inactive_blocks != 0 or restored != orig_text:
+        raise ValueError(
+            f"Model integrity round-trip failed for lemma {lemma!r} "
+            f"(removed_blocks={removed_blocks}, inactive_blocks={inactive_blocks}, exact={restored == orig_text})"
+        )
+    if len(extracted) != 1 or extracted[0] != proof_body + "\n":
+        raise ValueError(f"Extracted proof mismatch during round-trip check for lemma {lemma!r}")
+    return injected
+
+
 def batch_kernel_verify(
     spthy_path, flags, lemma, pruned_proof, out_dir,
     timeout_s=600, tamarin_bin=None, maude_bin=None,
 ):
-    """Inject pruned_proof verbatim into copy of spthy_path and run batch kernel check (NO --prove!)."""
+    """Inject pruned_proof verbatim into the single active #ifdef block and run batch kernel check (NO --prove!)."""
     tamarin = resolve_tamarin(tamarin_bin)
     maude = resolve_maude(maude_bin)
 
     os.makedirs(out_dir, exist_ok=True)
     with open(spthy_path, encoding="utf-8") as f:
         orig = f.read()
-    pat = re.compile(
-        rf'(^lemma {re.escape(lemma)}\b[^\n]*:\n(?:\s*(?:all-traces|exists-trace)\n)?\s*"[^"]*")',
-        re.M,
-    )
-    injected, n = pat.subn(lambda m: m.group(1) + "\n" + pruned_proof + "\n", orig)
-    assert n >= 1, f"Could not inject proof for {lemma}"
-    # Verify verbatim model integrity: removing injected proof restores orig byte-for-byte
-    restored = injected.replace("\n" + pruned_proof + "\n", "")
-    assert restored == orig, "Model integrity check failed after proof injection!"
+    injected = inject_pruned_proof(orig, flags, lemma, pruned_proof, require_trace_proof=True)
 
     inj_path = os.path.join(out_dir, "injected.spthy")
     with open(inj_path, "w", encoding="utf-8") as f:
@@ -753,8 +1540,8 @@ def batch_kernel_verify(
             os.remove(fp)
 
     core_cmd = [
-        tamarin, inj_path,
-        f"--with-maude={maude}",
+        bare_tool_name(tamarin, "tamarin-prover"), "injected.spthy",
+        f"--with-maude={bare_tool_name(maude, 'maude')}",
         "--derivcheck-timeout=60",
         "--quiet",
     ] + [f"-D={fl}" for fl in flags] + [
@@ -789,9 +1576,23 @@ def batch_kernel_verify(
         if time_block:
             f.write("\n" + time_block + "\n")
     with open(os.path.join(out_dir, "stderr.log"), "w", encoding="utf-8") as f:
-        f.write(tamarin_stderr)
+        f.write(tamarin_stderr + ("\n" if tamarin_stderr and not tamarin_stderr.endswith("\n") else ""))
 
-    m = re.search(rf"^\s+{re.escape(lemma)}\s+\((all-traces|exists-trace)\):\s+(.+?)\s*$", stdout, re.M)
+    # Parse target lemma outcome strictly inside `summary of summaries:`
+    quant_found, out_found = None, None
+    in_sum = False
+    sum_re = re.compile(rf"^\s+{re.escape(lemma)}\s+\((all-traces|exists-trace)\):\s+(.+?)\s*$")
+    for line in stdout.splitlines():
+        if "summary of summaries:" in line:
+            in_sum = True
+            continue
+        if in_sum:
+            if line.strip().startswith("====="):
+                break
+            sm_line = sum_re.match(line)
+            if sm_line:
+                quant_found, out_found = sm_line.group(1), sm_line.group(2).strip()
+                break
     res_path = os.path.join(out_dir, "result.spthy")
     if os.path.exists(res_path):
         with open(res_path, encoding="utf-8") as f:
@@ -811,24 +1612,28 @@ def batch_kernel_verify(
             json_ok = False
 
     expected_ok = False
-    if m:
-        quant_found, out_found = m.group(1), m.group(2)
+    if quant_found and out_found:
         if quant_found == "all-traces":
-            expected_ok = "falsified - found trace" in out_found
+            expected_ok = out_found.startswith("falsified - found trace (")
         elif quant_found == "exists-trace":
-            expected_ok = "verified (" in out_found
+            expected_ok = out_found.startswith("verified (")
 
-    if rc != 0 or not expected_ok or "unannotated" in res_spthy or not (dot_ok and json_ok):
+    stderr_warn = any(
+        bad in tamarin_stderr
+        for bad in ("WARNING:", "[Open Chains]", "Too many chain constraints")
+    )
+    if rc != 0 or not expected_ok or "unannotated" in res_spthy or not (dot_ok and json_ok) or stderr_warn:
         return False, {
             "rc": rc,
-            "outcome": m.group(2).strip() if m else f"FAIL(rc={rc})",
+            "outcome": out_found if out_found else f"FAIL(rc={rc})",
             "unannotated": ("unannotated" in res_spthy),
             "dot_ok": dot_ok,
             "json_ok": json_ok,
+            "stderr_warn": stderr_warn,
             "wall_s": elapsed,
         }
 
-    outcome = m.group(2).strip()
+    outcome = out_found
     sm = re.search(r"\((\d+)\s+steps?\)", outcome)
     steps = int(sm.group(1)) if sm else 0
     rm = re.search(r"Maximum resident set size \(kbytes\):\s*(\d+)", time_block)
@@ -837,7 +1642,7 @@ def batch_kernel_verify(
     wall_s = round((int(wm.group(1)) * 3600 if wm.group(1) else 0) + int(wm.group(2)) * 60 + float(wm.group(3)), 2) if wm else elapsed
 
     return True, {
-        "quant": m.group(1),
+        "quant": quant_found,
         "outcome": outcome,
         "steps": steps,
         "wall_s": wall_s,

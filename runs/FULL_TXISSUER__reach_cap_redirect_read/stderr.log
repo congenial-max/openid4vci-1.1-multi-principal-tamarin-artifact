@@ -1,4 +1,4 @@
-maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
+maude tool: 'maude'
  checking version: 3.4. OK.
  checking installation: OK.
 [Theory OID4VCI_MultiPrincipal] Theory loaded
@@ -81,6 +81,24 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3: !KU( ~st2 ) @ #vk.7
 4: !KU( ~cidu.1 ) @ #vk.12
 5: !KU( ~st2.1 ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st2 ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.12
+5: !KU( ~st2.1 ) @ #vk.18
 6: !KU( ~cidu.2 ) @ #vk.23
 7: !KU( ~st2.2 ) @ #vk.29
 8: U_ua( $U, ~cidu.2, $A.3, $As ) ▶₀ #vr.6
@@ -95,24 +113,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 3
 5
 7
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !CompromisedAS( $A ) ▶₁ #r
-1: !LtkAS( $As, ka ) ▶₀ #r.1
-2: !KU( ~cidu ) @ #vk.1
-3: !KU( ~st2 ) @ #vk.7
-4: !KU( ~cidu.1 ) @ #vk.12
-5: !KU( ~st2.1 ) @ #vk.18
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
-4
-3
-5
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -177,6 +177,32 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7: !KU( ~st2.2 ) @ #vk.29
 8: !KU( ~cidu.3 ) @ #vk.34
 9: !KU( ~st2.3 ) @ #vk.40
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+6
+8
+3
+5
+7
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !CompromisedAS( $A ) ▶₁ #r
+1: !LtkAS( $As, ka ) ▶₀ #r.1
+2: !KU( ~cidu ) @ #vk.1
+3: !KU( ~st2 ) @ #vk.7
+4: !KU( ~cidu.1 ) @ #vk.12
+5: !KU( ~st2.1 ) @ #vk.18
+6: !KU( ~cidu.2 ) @ #vk.23
+7: !KU( ~st2.2 ) @ #vk.29
+8: !KU( ~cidu.3 ) @ #vk.34
+9: !KU( ~st2.3 ) @ #vk.40
 10: !KU( ~cidu.4 ) @ #vk.45
 11: !KU( ~st2.4 ) @ #vk.51
 12: U_ua( $U, ~cidu.4, $A.5, $As ) ▶₀ #vr.12
@@ -195,32 +221,6 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 7
 9
 11
-
->>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
-
->>>>>>>>>>>>>>>>>>>>>>>> START INPUT
-0: !CompromisedAS( $A ) ▶₁ #r
-1: !LtkAS( $As, ka ) ▶₀ #r.1
-2: !KU( ~cidu ) @ #vk.1
-3: !KU( ~st2 ) @ #vk.7
-4: !KU( ~cidu.1 ) @ #vk.12
-5: !KU( ~st2.1 ) @ #vk.18
-6: !KU( ~cidu.2 ) @ #vk.23
-7: !KU( ~st2.2 ) @ #vk.29
-8: !KU( ~cidu.3 ) @ #vk.34
-9: !KU( ~st2.3 ) @ #vk.40
-
->>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
-0
-1
-2
-4
-6
-8
-3
-5
-7
-9
 
 >>>>>>>>>>>>>>>>>>>>>>>> END Tactic call
 
@@ -428,7 +428,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !LtkAS( $As.1, ka.3 ) ▶₀ #r.2
 1: !KU( ~cidu.1 ) @ #vk.12
 2: !KU( ~st2.1 ) @ #vk.18
-3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.17
+3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.16
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 3
@@ -442,7 +442,7 @@ maude tool: '/home/ubuntu-kr-6-antigravity/bin/maude'
 0: !LtkAS( $As.1, ka.3 ) ▶₀ #r.2
 1: !KU( ~cidu.1 ) @ #vk.12
 2: !KU( ~st2.1 ) @ #vk.18
-3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.16
+3: U_ua( $U.1, ~cidu.1, $A.2, $As.1 ) ▶₀ #vr.18
 
 >>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
 3

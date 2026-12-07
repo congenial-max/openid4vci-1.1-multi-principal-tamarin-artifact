@@ -262,7 +262,7 @@
                                 "jgnFactId": "#r:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "Out",
-                                "jgnFactShow": "Out( <~cid, ~code, ~cv> )",
+                                "jgnFactShow": "Out( <~cid, ~code, ~cv, <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)>, ~w)>, <<'wallet_att_pop', 'CLIENT_ID', $A>, sign(<'wallet_att_pop', 'CLIENT_ID', $A>, ~wik)>, <'dpop', pk(~dsk), $A, 'token', 'no_ath'>, sign(<'dpop', pk(~dsk), $A, 'token', 'no_ath'>, ~dsk)>)",
                                 "jgnFactTag": "OutFact",
                                 "jgnFactTerms": [
                                     {
@@ -278,13 +278,280 @@
                                                         "jgnConst": "~code"
                                                     },
                                                     {
-                                                        "jgnConst": "~cv"
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "~cv"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'wallet_attestation'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'WP'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pk",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "~wik"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pk(~wik)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "sign",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'wallet_attestation'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'WP'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~wik"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~wik)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('CLIENT_ID',pk(~wik))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('WP',pair('CLIENT_ID',pk(~wik)))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik))))"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnConst": "~w"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w))"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'wallet_att_pop'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnConst": "$A"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('CLIENT_ID',$A)"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('wallet_att_pop',pair('CLIENT_ID',$A))"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "sign",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'wallet_att_pop'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "'CLIENT_ID'"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnConst": "$A"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair('CLIENT_ID',$A)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('wallet_att_pop',pair('CLIENT_ID',$A))"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "~wik"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik))"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'dpop'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "pk",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "~dsk"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pk(~dsk)"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "$A"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'token'"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnConst": "'no_ath'"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair('token','no_ath')"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair($A,pair('token','no_ath'))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(pk(~dsk),pair($A,pair('token','no_ath')))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath'))))"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "sign",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "'dpop'"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~dsk"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~dsk)"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$A"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pair",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "'token'"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "jgnConst": "'no_ath'"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pair('token','no_ath')"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair($A,pair('token','no_ath'))"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair(pk(~dsk),pair($A,pair('token','no_ath')))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath'))))"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "~dsk"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair(~cv,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))))"
                                                     }
                                                 ],
-                                                "jgnShow": "pair(~code,~cv)"
+                                                "jgnShow": "pair(~code,pair(~cv,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk))))))"
                                             }
                                         ],
-                                        "jgnShow": "pair(~cid,pair(~code,~cv))"
+                                        "jgnShow": "pair(~cid,pair(~code,pair(~cv,pair(pair(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),sign(pair('wallet_attestation',pair('WP',pair('CLIENT_ID',pk(~wik)))),~w)),pair(pair(pair('wallet_att_pop',pair('CLIENT_ID',$A)),sign(pair('wallet_att_pop',pair('CLIENT_ID',$A)),~wik)),pair(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),sign(pair('dpop',pair(pk(~dsk),pair($A,pair('token','no_ath')))),~dsk)))))))"
                                     }
                                 ]
                             }

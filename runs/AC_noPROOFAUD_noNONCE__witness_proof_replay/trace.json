@@ -1593,7 +1593,7 @@
                 },
                 {
                     "jgeRelation": "ProtoFact",
-                    "jgeSource": "#vr.7:c2",
+                    "jgeSource": "#vr.7:c1",
                     "jgeTarget": "#g:p0"
                 },
                 {
@@ -1682,14 +1682,14 @@
                     "jgeTarget": "#i:p0"
                 },
                 {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.16:c0",
+                    "jgeTarget": "#vr.9:p0"
+                },
+                {
                     "jgeRelation": "PersistentFact",
                     "jgeSource": "#vr.16:c0",
                     "jgeTarget": "#i:p1"
-                },
-                {
-                    "jgeRelation": "default",
-                    "jgeSource": "#vf.17:c0",
-                    "jgeTarget": "#vr.9:p0"
                 },
                 {
                     "jgeRelation": "KFact",
@@ -1708,13 +1708,18 @@
                 },
                 {
                     "jgeRelation": "default",
-                    "jgeSource": "#vf.22:c0",
+                    "jgeSource": "#vf.21:c0",
                     "jgeTarget": "#vr.14:p0"
                 },
                 {
                     "jgeRelation": "default",
                     "jgeSource": "#vr.22:c0",
                     "jgeTarget": "#vl.3:p0"
+                },
+                {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.23:c0",
+                    "jgeTarget": "#vr.15:p0"
                 },
                 {
                     "jgeRelation": "KFact",
@@ -1727,24 +1732,19 @@
                     "jgeTarget": "#vr.25:p0"
                 },
                 {
-                    "jgeRelation": "default",
-                    "jgeSource": "#vf.24:c0",
-                    "jgeTarget": "#vr.15:p0"
-                },
-                {
                     "jgeRelation": "KFact",
                     "jgeSource": "#vr.24:c0",
                     "jgeTarget": "#vk.4:p0"
                 },
                 {
+                    "jgeRelation": "default",
+                    "jgeSource": "#vf.25:c0",
+                    "jgeTarget": "#vr.16:p0"
+                },
+                {
                     "jgeRelation": "KFact",
                     "jgeSource": "#vr.25:c0",
                     "jgeTarget": "#vr.26:p0"
-                },
-                {
-                    "jgeRelation": "default",
-                    "jgeSource": "#vf.26:c0",
-                    "jgeTarget": "#vr.16:p0"
                 },
                 {
                     "jgeRelation": "KFact",
@@ -1864,22 +1864,22 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.1",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vl.1",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.2",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1894,7 +1894,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.4",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1904,27 +1904,27 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.5",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.6",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.7",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.8",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.9",
-                    "jgeTarget": "#vf.17"
+                    "jgeTarget": "#vf.16"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1934,12 +1934,12 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.10",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.11",
-                    "jgeTarget": "#vf.17"
+                    "jgeTarget": "#vf.16"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1954,12 +1954,12 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.12",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.12",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1974,7 +1974,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.14",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -1984,17 +1984,17 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.15",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.16",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.17",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2004,7 +2004,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.23",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2014,7 +2014,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.25",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2024,7 +2024,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.26",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2034,7 +2034,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.27",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2044,7 +2044,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.28",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2054,7 +2054,7 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.29",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
@@ -2064,42 +2064,42 @@
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.30",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.35",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.51",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.52",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.53",
-                    "jgeTarget": "#vf.22"
+                    "jgeTarget": "#vf.21"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.56",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vr.57",
-                    "jgeTarget": "#vf.24"
+                    "jgeTarget": "#vf.23"
                 },
                 {
                     "jgeRelation": "LessAtoms",
                     "jgeSource": "#vk.70",
-                    "jgeTarget": "#vf.17"
+                    "jgeTarget": "#vf.16"
                 }
             ],
             "jgLabel": "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_witness_proof_replay-case_1-AS_Authorize_case_1-W_Callback_case_2-AS_Authorize_Adv-W_Callback-AS_Token_AC-W_CredReq-Adv_TLS_Request-Adv_TLS_Request-Compromise_Issuer-AS_Setup-WP_Setup-No_Nonce_Any-Issuer_Setup-AS_Setup-Serves_Setup-Adv_TLS_Response-Adv_Instance-c_sign-Adv_Instance-Adv_TLS_Response-Adv_TLS_Response-c_sign-c_sign-AdvISS_Cred_Read-Adv_OwnPwd-c_h-AdvISS_Cred_Read_case_1-Adv_Instance-Adv_Instance-Adv_Instance-Adv_TLS_Response-AdvISS_Cred_Read-AdvISS_Cred_Read",
@@ -3479,7 +3479,7 @@
                                 "jgnFactId": "#g:p0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -3489,7 +3489,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -12830,21 +12830,6 @@
                                         "jgnConst": "$A"
                                     }
                                 ]
-                            },
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Conn",
-                                "jgnFactShow": "Conn( ~cidn, $I )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
-                                    },
-                                    {
-                                        "jgnConst": "$I"
-                                    }
-                                ]
                             }
                         ],
                         "jgnConcs": [
@@ -13172,35 +13157,8 @@
                             {
                                 "jgnFactId": "#vr.7:c1",
                                 "jgnFactMult": "",
-                                "jgnFactName": "ReqTLS",
-                                "jgnFactShow": "ReqTLS( $I, <~cidn, 'h'>, 'nonce_request' )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "$I"
-                                    },
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "~cidn"
-                                            },
-                                            {
-                                                "jgnConst": "'h'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair(~cidn,'h')"
-                                    },
-                                    {
-                                        "jgnConst": "'nonce_request'"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.7:c2",
-                                "jgnFactMult": "",
                                 "jgnFactName": "W_tok",
-                                "jgnFactShow": "W_tok( $U, ~cid, ~cidn, $I, $A, $cfg, ~dsk )",
+                                "jgnFactShow": "W_tok( $U, ~cid, 'no_nonce', $I, $A, $cfg, ~dsk )",
                                 "jgnFactTag": "ProtoFact",
                                 "jgnFactTerms": [
                                     {
@@ -13210,7 +13168,7 @@
                                         "jgnConst": "~cid"
                                     },
                                     {
-                                        "jgnConst": "~cidn"
+                                        "jgnConst": "'no_nonce'"
                                     },
                                     {
                                         "jgnConst": "$I"
@@ -13453,18 +13411,6 @@
                                 "jgnFactTerms": [
                                     {
                                         "jgnConst": "~cid"
-                                    }
-                                ]
-                            },
-                            {
-                                "jgnFactId": "#vr.7:p6",
-                                "jgnFactMult": "",
-                                "jgnFactName": "Fr",
-                                "jgnFactShow": "Fr( ~cidn )",
-                                "jgnFactTag": "FreshFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnConst": "~cidn"
                                     }
                                 ]
                             }
@@ -17812,6 +17758,361 @@
                     "jgnType": "isProtocolRule"
                 },
                 {
+                    "jgnId": "#vf.16",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$A.1"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'authorize'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'ADV'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "~p.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'authorize'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'REDIRECT_URI'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "h",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~dsk"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~dsk)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "h(pk(~dsk))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "st.1"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$cfg.1"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$I.1"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf.16:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$A.1"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'authorize'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'ADV'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "~p.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'authorize'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'REDIRECT_URI'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "h",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~dsk"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~dsk)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "h(pk(~dsk))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "st.1"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$cfg.1"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$I.1"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf.16:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$A.1"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'authorize'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'ADV'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "~p.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'authorize'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'CLIENT_ID'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'REDIRECT_URI'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "h",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~dsk"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~dsk)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "h(pk(~dsk))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "st.1"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnFunct": "pair",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$cfg.1"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "jgnConst": "$I.1"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
                     "jgnId": "#vk.16",
                     "jgnLabel": "Coerce",
                     "jgnMetadata": {
@@ -17941,361 +18242,6 @@
                         ]
                     },
                     "jgnType": "isProtocolRule"
-                },
-                {
-                    "jgnId": "#vf.17",
-                    "jgnLabel": "Send",
-                    "jgnMetadata": {
-                        "jgnActs": [
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "K",
-                                "jgnFactShow": "K( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$A.1"
-                                            },
-                                            {
-                                                "jgnFunct": "pair",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnConst": "'authorize'"
-                                                    },
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "'ADV'"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "~p.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "'authorize'"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "'CLIENT_ID'"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "'REDIRECT_URI'"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "h",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "pk",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "~dsk"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pk(~dsk)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "h(pk(~dsk))"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnFunct": "pair",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnConst": "st.1"
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "jgnFunct": "pair",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$cfg.1"
-                                                                                                                    },
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$I.1"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
-                                                    }
-                                                ],
-                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnConcs": [
-                            {
-                                "jgnFactId": "#vf.17:c0",
-                                "jgnFactMult": "",
-                                "jgnFactName": "In",
-                                "jgnFactShow": "In( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
-                                "jgnFactTag": "InFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$A.1"
-                                            },
-                                            {
-                                                "jgnFunct": "pair",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnConst": "'authorize'"
-                                                    },
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "'ADV'"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "~p.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "'authorize'"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "'CLIENT_ID'"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "'REDIRECT_URI'"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "h",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "pk",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "~dsk"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pk(~dsk)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "h(pk(~dsk))"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnFunct": "pair",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnConst": "st.1"
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "jgnFunct": "pair",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$cfg.1"
-                                                                                                                    },
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$I.1"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
-                                                    }
-                                                ],
-                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnPrems": [
-                            {
-                                "jgnFactId": "#vf.17:p0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( <$A.1, 'authorize', 'ADV', ~p.1, 'authorize', 'CLIENT_ID', 'REDIRECT_URI', h(pk(~dsk)), st.1, $cfg.1, $I.1>)",
-                                "jgnFactTag": "KUFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$A.1"
-                                            },
-                                            {
-                                                "jgnFunct": "pair",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnConst": "'authorize'"
-                                                    },
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "'ADV'"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "~p.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "'authorize'"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "'CLIENT_ID'"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "'REDIRECT_URI'"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "h",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "pk",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "~dsk"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pk(~dsk)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "h(pk(~dsk))"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnFunct": "pair",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnConst": "st.1"
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "jgnFunct": "pair",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$cfg.1"
-                                                                                                                    },
-                                                                                                                    {
-                                                                                                                        "jgnConst": "$I.1"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pair($cfg.1,$I.1)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "pair(st.1,pair($cfg.1,$I.1))"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))"
-                                                    }
-                                                ],
-                                                "jgnShow": "pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1)))))))))"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($A.1,pair('authorize',pair('ADV',pair(~p.1,pair('authorize',pair('CLIENT_ID',pair('REDIRECT_URI',pair(h(pk(~dsk)),pair(st.1,pair($cfg.1,$I.1))))))))))"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "jgnType": "isIntruderRule"
                 },
                 {
                     "jgnId": "#vk.17",
@@ -18633,7 +18579,7 @@
                     "jgnType": "isProtocolRule"
                 },
                 {
-                    "jgnId": "#vf.22",
+                    "jgnId": "#vf.21",
                     "jgnLabel": "Send",
                     "jgnMetadata": {
                         "jgnActs": [
@@ -18961,7 +18907,7 @@
                         ],
                         "jgnConcs": [
                             {
-                                "jgnFactId": "#vf.22:c0",
+                                "jgnFactId": "#vf.21:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
                                 "jgnFactShow": "In( <$A.1, 'token', 'authorization_code', ~code, pk(~dsk), <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik.1)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik.1)>, ~w)>, <<'wallet_att_pop', 'CLIENT_ID', $A.1>, sign(<'wallet_att_pop', 'CLIENT_ID', $A.1>, ~aik.1)>, <'dpop', pk(~aik), $A.1, 'token', 'no_ath'>, sign(<'dpop', pk(~aik), $A.1, 'token', 'no_ath'>, ~aik)>)",
@@ -19284,7 +19230,7 @@
                         ],
                         "jgnPrems": [
                             {
-                                "jgnFactId": "#vf.22:p0",
+                                "jgnFactId": "#vf.21:p0",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
                                 "jgnFactShow": "!KU( <$A.1, 'token', 'authorization_code', ~code, pk(~dsk), <<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik.1)>, sign(<'wallet_attestation', 'WP', 'CLIENT_ID', pk(~aik.1)>, ~w)>, <<'wallet_att_pop', 'CLIENT_ID', $A.1>, sign(<'wallet_att_pop', 'CLIENT_ID', $A.1>, ~aik.1)>, <'dpop', pk(~aik), $A.1, 'token', 'no_ath'>, sign(<'dpop', pk(~aik), $A.1, 'token', 'no_ath'>, ~aik)>)",
@@ -19996,352 +19942,7 @@
                     "jgnType": "isProtocolRule"
                 },
                 {
-                    "jgnId": "#vr.23",
-                    "jgnLabel": "Destrd_0_snd",
-                    "jgnMetadata": {
-                        "jgnActs": [],
-                        "jgnConcs": [
-                            {
-                                "jgnFactId": "#vr.23:c0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KD",
-                                "jgnFactShow": "!KD( < <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >)",
-                                "jgnFactTag": "KDFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnFunct": "pair",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnConst": "'access_token'"
-                                                    },
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "$A.1"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "$I.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "'ADV'"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "$cfg.1"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnFunct": "h",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "pk",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnConst": "~aik"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "pk(~aik)"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "h(pk(~aik))"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnConst": "~jti.1"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair(h(pk(~aik)),~jti.1)"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
-                                                    }
-                                                ],
-                                                "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
-                                            },
-                                            {
-                                                "jgnFunct": "sign",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "'access_token'"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "$A.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "$I.1"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "'ADV'"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "$cfg.1"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "h",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "pk",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "~aik"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pk(~aik)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "h(pk(~aik))"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnConst": "~jti.1"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair(h(pk(~aik)),~jti.1)"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
-                                                    },
-                                                    {
-                                                        "jgnConst": "~ka.1"
-                                                    }
-                                                ],
-                                                "jgnShow": "sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)"
-                                            }
-                                        ],
-                                        "jgnShow": "pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1))"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnPrems": [
-                            {
-                                "jgnFactId": "#vr.23:p0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KD",
-                                "jgnFactShow": "!KD( <'token_response', <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >)",
-                                "jgnFactTag": "KDFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "'token_response'"
-                                            },
-                                            {
-                                                "jgnFunct": "pair",
-                                                "jgnParams": [
-                                                    {
-                                                        "jgnFunct": "pair",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnConst": "'access_token'"
-                                                            },
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "$A.1"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "$I.1"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "'ADV'"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "$cfg.1"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnFunct": "h",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "pk",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnConst": "~aik"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "pk(~aik)"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "h(pk(~aik))"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnConst": "~jti.1"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair(h(pk(~aik)),~jti.1)"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
-                                                    },
-                                                    {
-                                                        "jgnFunct": "sign",
-                                                        "jgnParams": [
-                                                            {
-                                                                "jgnFunct": "pair",
-                                                                "jgnParams": [
-                                                                    {
-                                                                        "jgnConst": "'access_token'"
-                                                                    },
-                                                                    {
-                                                                        "jgnFunct": "pair",
-                                                                        "jgnParams": [
-                                                                            {
-                                                                                "jgnConst": "$A.1"
-                                                                            },
-                                                                            {
-                                                                                "jgnFunct": "pair",
-                                                                                "jgnParams": [
-                                                                                    {
-                                                                                        "jgnConst": "$I.1"
-                                                                                    },
-                                                                                    {
-                                                                                        "jgnFunct": "pair",
-                                                                                        "jgnParams": [
-                                                                                            {
-                                                                                                "jgnConst": "'ADV'"
-                                                                                            },
-                                                                                            {
-                                                                                                "jgnFunct": "pair",
-                                                                                                "jgnParams": [
-                                                                                                    {
-                                                                                                        "jgnConst": "$cfg.1"
-                                                                                                    },
-                                                                                                    {
-                                                                                                        "jgnFunct": "pair",
-                                                                                                        "jgnParams": [
-                                                                                                            {
-                                                                                                                "jgnFunct": "h",
-                                                                                                                "jgnParams": [
-                                                                                                                    {
-                                                                                                                        "jgnFunct": "pk",
-                                                                                                                        "jgnParams": [
-                                                                                                                            {
-                                                                                                                                "jgnConst": "~aik"
-                                                                                                                            }
-                                                                                                                        ],
-                                                                                                                        "jgnShow": "pk(~aik)"
-                                                                                                                    }
-                                                                                                                ],
-                                                                                                                "jgnShow": "h(pk(~aik))"
-                                                                                                            },
-                                                                                                            {
-                                                                                                                "jgnConst": "~jti.1"
-                                                                                                            }
-                                                                                                        ],
-                                                                                                        "jgnShow": "pair(h(pk(~aik)),~jti.1)"
-                                                                                                    }
-                                                                                                ],
-                                                                                                "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
-                                                                                            }
-                                                                                        ],
-                                                                                        "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
-                                                                                    }
-                                                                                ],
-                                                                                "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
-                                                                            }
-                                                                        ],
-                                                                        "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
-                                                                    }
-                                                                ],
-                                                                "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
-                                                            },
-                                                            {
-                                                                "jgnConst": "~ka.1"
-                                                            }
-                                                        ],
-                                                        "jgnShow": "sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)"
-                                                    }
-                                                ],
-                                                "jgnShow": "pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1))"
-                                            }
-                                        ],
-                                        "jgnShow": "pair('token_response',pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)))"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "jgnType": "isIntruderRule"
-                },
-                {
-                    "jgnId": "#vf.24",
+                    "jgnId": "#vf.23",
                     "jgnLabel": "Send",
                     "jgnMetadata": {
                         "jgnActs": [
@@ -21053,7 +20654,7 @@
                         ],
                         "jgnConcs": [
                             {
-                                "jgnFactId": "#vf.24:c0",
+                                "jgnFactId": "#vf.23:c0",
                                 "jgnFactMult": "",
                                 "jgnFactName": "In",
                                 "jgnFactShow": "In( <$I.1, 'credential_request', <<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >, $cfg.1, < <'dpop', pk(~aik), $I.1, 'credential', h(< <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >) >, sign(<'dpop', pk(~aik), $I.1, 'credential', h(< <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >) >, ~aik) >, <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>)",
@@ -21760,7 +21361,7 @@
                         ],
                         "jgnPrems": [
                             {
-                                "jgnFactId": "#vf.24:p0",
+                                "jgnFactId": "#vf.23:p0",
                                 "jgnFactMult": "!",
                                 "jgnFactName": "!KU",
                                 "jgnFactShow": "!KU( <$I.1, 'credential_request', <<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >, $cfg.1, < <'dpop', pk(~aik), $I.1, 'credential', h(< <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >) >, sign(<'dpop', pk(~aik), $I.1, 'credential', h(< <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >) >, ~aik) >, <'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, sign(<'openid4vci_proof', pk(~bsk), $I, 'no_cnonce'>, ~bsk)>)",
@@ -22469,6 +22070,351 @@
                     "jgnType": "isIntruderRule"
                 },
                 {
+                    "jgnId": "#vr.23",
+                    "jgnLabel": "Destrd_0_snd",
+                    "jgnMetadata": {
+                        "jgnActs": [],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vr.23:c0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KD",
+                                "jgnFactShow": "!KD( < <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >)",
+                                "jgnFactTag": "KDFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnConst": "'access_token'"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "$A.1"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "$I.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "'ADV'"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "$cfg.1"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnFunct": "h",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "pk",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnConst": "~aik"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pk(~aik)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "h(pk(~aik))"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnConst": "~jti.1"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair(h(pk(~aik)),~jti.1)"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
+                                            },
+                                            {
+                                                "jgnFunct": "sign",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'access_token'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "$A.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "$I.1"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'ADV'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "$cfg.1"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "h",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~aik"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~aik)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "h(pk(~aik))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnConst": "~jti.1"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(h(pk(~aik)),~jti.1)"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
+                                                    },
+                                                    {
+                                                        "jgnConst": "~ka.1"
+                                                    }
+                                                ],
+                                                "jgnShow": "sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)"
+                                            }
+                                        ],
+                                        "jgnShow": "pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1))"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vr.23:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KD",
+                                "jgnFactShow": "!KD( <'token_response', <'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, sign(<'access_token', $A.1, $I.1, 'ADV', $cfg.1, h(pk(~aik)), ~jti.1>, ~ka.1) >)",
+                                "jgnFactTag": "KDFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "'token_response'"
+                                            },
+                                            {
+                                                "jgnFunct": "pair",
+                                                "jgnParams": [
+                                                    {
+                                                        "jgnFunct": "pair",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnConst": "'access_token'"
+                                                            },
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "$A.1"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "$I.1"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "'ADV'"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "$cfg.1"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnFunct": "h",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "pk",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnConst": "~aik"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "pk(~aik)"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "h(pk(~aik))"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnConst": "~jti.1"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair(h(pk(~aik)),~jti.1)"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
+                                                    },
+                                                    {
+                                                        "jgnFunct": "sign",
+                                                        "jgnParams": [
+                                                            {
+                                                                "jgnFunct": "pair",
+                                                                "jgnParams": [
+                                                                    {
+                                                                        "jgnConst": "'access_token'"
+                                                                    },
+                                                                    {
+                                                                        "jgnFunct": "pair",
+                                                                        "jgnParams": [
+                                                                            {
+                                                                                "jgnConst": "$A.1"
+                                                                            },
+                                                                            {
+                                                                                "jgnFunct": "pair",
+                                                                                "jgnParams": [
+                                                                                    {
+                                                                                        "jgnConst": "$I.1"
+                                                                                    },
+                                                                                    {
+                                                                                        "jgnFunct": "pair",
+                                                                                        "jgnParams": [
+                                                                                            {
+                                                                                                "jgnConst": "'ADV'"
+                                                                                            },
+                                                                                            {
+                                                                                                "jgnFunct": "pair",
+                                                                                                "jgnParams": [
+                                                                                                    {
+                                                                                                        "jgnConst": "$cfg.1"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "jgnFunct": "pair",
+                                                                                                        "jgnParams": [
+                                                                                                            {
+                                                                                                                "jgnFunct": "h",
+                                                                                                                "jgnParams": [
+                                                                                                                    {
+                                                                                                                        "jgnFunct": "pk",
+                                                                                                                        "jgnParams": [
+                                                                                                                            {
+                                                                                                                                "jgnConst": "~aik"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                                        "jgnShow": "pk(~aik)"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                                "jgnShow": "h(pk(~aik))"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "jgnConst": "~jti.1"
+                                                                                                            }
+                                                                                                        ],
+                                                                                                        "jgnShow": "pair(h(pk(~aik)),~jti.1)"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "jgnShow": "pair($cfg.1,pair(h(pk(~aik)),~jti.1))"
+                                                                                            }
+                                                                                        ],
+                                                                                        "jgnShow": "pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))"
+                                                                                    }
+                                                                                ],
+                                                                                "jgnShow": "pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))"
+                                                                            }
+                                                                        ],
+                                                                        "jgnShow": "pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))"
+                                                                    }
+                                                                ],
+                                                                "jgnShow": "pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1))))))"
+                                                            },
+                                                            {
+                                                                "jgnConst": "~ka.1"
+                                                            }
+                                                        ],
+                                                        "jgnShow": "sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)"
+                                                    }
+                                                ],
+                                                "jgnShow": "pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1))"
+                                            }
+                                        ],
+                                        "jgnShow": "pair('token_response',pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1)))"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
                     "jgnId": "#vr.24",
                     "jgnLabel": "Destrd_0_snd",
                     "jgnMetadata": {
@@ -22730,6 +22676,82 @@
                     "jgnType": "isIntruderRule"
                 },
                 {
+                    "jgnId": "#vf.25",
+                    "jgnLabel": "Send",
+                    "jgnMetadata": {
+                        "jgnActs": [
+                            {
+                                "jgnFactId": "action",
+                                "jgnFactMult": "",
+                                "jgnFactName": "K",
+                                "jgnFactShow": "K( <$I.1, 'no_cnonce'> )",
+                                "jgnFactTag": "ProtoFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I.1"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I.1,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnConcs": [
+                            {
+                                "jgnFactId": "#vf.25:c0",
+                                "jgnFactMult": "",
+                                "jgnFactName": "In",
+                                "jgnFactShow": "In( <$I.1, 'no_cnonce'> )",
+                                "jgnFactTag": "InFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I.1"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I.1,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ],
+                        "jgnPrems": [
+                            {
+                                "jgnFactId": "#vf.25:p0",
+                                "jgnFactMult": "!",
+                                "jgnFactName": "!KU",
+                                "jgnFactShow": "!KU( <$I.1, 'no_cnonce'> )",
+                                "jgnFactTag": "KUFact",
+                                "jgnFactTerms": [
+                                    {
+                                        "jgnFunct": "pair",
+                                        "jgnParams": [
+                                            {
+                                                "jgnConst": "$I.1"
+                                            },
+                                            {
+                                                "jgnConst": "'no_cnonce'"
+                                            }
+                                        ],
+                                        "jgnShow": "pair($I.1,'no_cnonce')"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "jgnType": "isIntruderRule"
+                },
+                {
                     "jgnId": "#vr.25",
                     "jgnLabel": "Destrd_0_fst",
                     "jgnMetadata": {
@@ -22974,82 +22996,6 @@
                                             }
                                         ],
                                         "jgnShow": "pair(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),sign(pair('access_token',pair($A.1,pair($I.1,pair('ADV',pair($cfg.1,pair(h(pk(~aik)),~jti.1)))))),~ka.1))"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "jgnType": "isIntruderRule"
-                },
-                {
-                    "jgnId": "#vf.26",
-                    "jgnLabel": "Send",
-                    "jgnMetadata": {
-                        "jgnActs": [
-                            {
-                                "jgnFactId": "action",
-                                "jgnFactMult": "",
-                                "jgnFactName": "K",
-                                "jgnFactShow": "K( <$I.1, 'no_cnonce'> )",
-                                "jgnFactTag": "ProtoFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I.1"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I.1,'no_cnonce')"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnConcs": [
-                            {
-                                "jgnFactId": "#vf.26:c0",
-                                "jgnFactMult": "",
-                                "jgnFactName": "In",
-                                "jgnFactShow": "In( <$I.1, 'no_cnonce'> )",
-                                "jgnFactTag": "InFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I.1"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I.1,'no_cnonce')"
-                                    }
-                                ]
-                            }
-                        ],
-                        "jgnPrems": [
-                            {
-                                "jgnFactId": "#vf.26:p0",
-                                "jgnFactMult": "!",
-                                "jgnFactName": "!KU",
-                                "jgnFactShow": "!KU( <$I.1, 'no_cnonce'> )",
-                                "jgnFactTag": "KUFact",
-                                "jgnFactTerms": [
-                                    {
-                                        "jgnFunct": "pair",
-                                        "jgnParams": [
-                                            {
-                                                "jgnConst": "$I.1"
-                                            },
-                                            {
-                                                "jgnConst": "'no_cnonce'"
-                                            }
-                                        ],
-                                        "jgnShow": "pair($I.1,'no_cnonce')"
                                     }
                                 ]
                             }

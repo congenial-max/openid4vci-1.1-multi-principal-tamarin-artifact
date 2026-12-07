@@ -2,34 +2,34 @@
 ==============================================================================
 summary of summaries:
 
-analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy
+analyzed: ../../oid4vci_multi.spthy
 
   output:          result.spthy
-  processing time: 278.44s
+  processing time: 146.40s
   
   helper_wp_key_secret (all-traces): verified (2 steps)
   helper_iss_key_secret (all-traces): verified (3 steps)
   helper_as_key_secret (all-traces): verified (3 steps)
   helper_wallet_keys_secret (all-traces): verified (38 steps)
-  helper_token_origin (all-traces): verified (34 steps)
+  helper_token_origin (all-traces): verified (18 steps)
   helper_proof_origin (all-traces): verified (66 steps)
   helper_conn_leak (all-traces): verified (33 steps)
   helper_pwd_leak (all-traces): verified (4 steps)
   helper_txc_leak (all-traces): verified (7 steps)
-  helper_token_leak (all-traces): verified (38 steps)
+  helper_token_leak (all-traces): verified (27 steps)
   helper_bsk_unique (all-traces): verified (2 steps)
   helper_proof_leak (all-traces): verified (43 steps)
   helper_dpop_cred_origin (all-traces): verified (27 steps)
   helper_issue_uses_wallet_conn (all-traces): verified (66 steps)
   helper_cred_origin (all-traces): verified (9 steps)
   helper_wallet_receives_origin (all-traces): verified (73 steps)
-  holder_binding (all-traces): verified (169 steps)
-  holder_binding_cross (all-traces): verified (145 steps)
+  holder_binding (all-traces): verified (75 steps)
+  holder_binding_cross (all-traces): verified (59 steps)
   proof_subject (all-traces): verified (32 steps)
-  auth_issuance (all-traces): verified (102 steps)
-  token_for_issuer (all-traces): verified (102 steps)
+  auth_issuance (all-traces): verified (46 steps)
+  token_for_issuer (all-traces): verified (110 steps)
   proof_for_issuer (all-traces): verified (9 steps)
-  wallet_receives_own (all-traces): verified (51 steps)
+  wallet_receives_own (all-traces): verified (55 steps)
   issuance_agreement (all-traces): verified (30 steps)
   one_issuance_per_key (all-traces): verified (80 steps)
   witness_tenant_mint (exists-trace): falsified - no trace found (2 steps)
@@ -52,24 +52,24 @@ analyzed: /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/o
 
 ==============================================================================
 
-	Command being timed: "timeout 600 /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/tools/tamarin-prover /home/ubuntu-kr-6-antigravity/Desktop/OPENID/CASE_FOR_MULTI_v2_clean/oid4vci_multi.spthy --with-maude=/home/ubuntu-kr-6-antigravity/bin/maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=TXCODE_ISSUER -D=PAC_CLIENT_ATT -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=META_DISHONEST --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_pwd_leak --prove=helper_txc_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=holder_binding --prove=holder_binding_cross --prove=proof_subject --prove=auth_issuance --prove=token_for_issuer --prove=proof_for_issuer --prove=wallet_receives_own --prove=issuance_agreement --prove=one_issuance_per_key --prove=witness_tenant_mint --prove=witness_cross_tenant_self_pac --prove=witness_offer_substitution --prove=witness_offer_cotenant --prove=witness_proof_replay --prove=witness_dishonest_meta_pac --prove=sanity_pac_single_use --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N2 -M12G -RTS"
-	User time (seconds): 468.53
-	System time (seconds): 5.55
-	Percent of CPU this job got: 169%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:39.01
+	Command being timed: "timeout 600 tamarin-prover ../../oid4vci_multi.spthy --with-maude=maude --derivcheck-timeout=60 --quiet -D=PAC -D=TXCODE -D=TXCODE_ISSUER -D=PAC_CLIENT_ATT -D=TOKEN_AUD -D=PROOF_AUD -D=NONCE_EP -D=META_DISHONEST --prove=helper_wp_key_secret --prove=helper_iss_key_secret --prove=helper_as_key_secret --prove=helper_wallet_keys_secret --prove=helper_token_origin --prove=helper_proof_origin --prove=helper_conn_leak --prove=helper_pwd_leak --prove=helper_txc_leak --prove=helper_token_leak --prove=helper_bsk_unique --prove=helper_proof_leak --prove=helper_dpop_cred_origin --prove=helper_issue_uses_wallet_conn --prove=helper_cred_origin --prove=helper_wallet_receives_origin --prove=holder_binding --prove=holder_binding_cross --prove=proof_subject --prove=auth_issuance --prove=token_for_issuer --prove=proof_for_issuer --prove=wallet_receives_own --prove=issuance_agreement --prove=one_issuance_per_key --prove=witness_tenant_mint --prove=witness_cross_tenant_self_pac --prove=witness_offer_substitution --prove=witness_offer_cotenant --prove=witness_proof_replay --prove=witness_dishonest_meta_pac --prove=sanity_pac_single_use --open-chains=1000 --saturation=1000 --output=result.spthy +RTS -N2 -M12G -RTS"
+	User time (seconds): 243.38
+	System time (seconds): 4.03
+	Percent of CPU this job got: 168%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:26.95
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 5071020
+	Maximum resident set size (kbytes): 4625204
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1273708
-	Voluntary context switches: 397718
-	Involuntary context switches: 6880
+	Minor (reclaiming a frame) page faults: 1163695
+	Voluntary context switches: 213858
+	Involuntary context switches: 11096
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 432
+	File system outputs: 376
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
