@@ -1,0 +1,21 @@
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_reach_cap_sms_read-ISS_Portal" {
+nodesep="0.3";
+ranksep="0.3";
+node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
+edge[fontsize="8",fontname="Helvetica"];
+n3[shape="record",label="{{<n0> SMS_Tap( $U, ~txc, $I )}|{<n1> #r : SMS_Adv_Read[SMSRead( $U, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AdvCap( )]\l}|{<n2> Out( ~txc )}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n4[label="#vf : isend",shape="ellipse"];
+n16[shape="record",label="{{<n5> !Portal( $U, $I )|<n6> !Serves( $A, $I )|<n7> !LtkI( $I, ~li )|<n8> In( $cfg )|<n9> Fr( ~pac )|<n10> Fr( ~txc )}|{<n11> #vr : ISS_Portal[IssuerPreAuthorizes( $I, $U, $cfg, $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PacCreated( ~pac, $I, $U ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TxCodeSent( $U, ~txc, $I )]\l}|{<n12> PreAuthz( $A, ~pac,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$U, $cfg, $I, ~txc\l)\l|<n13> SMS( $U, ~txc,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'portal', $I, $A\l)\l|<n14> SMS_Tap( $U, ~txc,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$I\l)\l|<n15> Out( \<'offer', $I, $cfg, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'pre-authorized_code', ~pac, $A\>\l)\l}}",fillcolor="#ccd998",style="filled",fontcolor="black",role="Undefined"];
+n19[shape="record",label="{{<n17> #vr.1 : Portal_Setup[OnlyOnce( \<'portal', $U, $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PortalAccount( $U, $I )]\l}|{<n18> !Portal( $U, $I )}}",fillcolor="#c3da98",style="filled",fontcolor="black",role="Undefined"];
+n25[shape="record",label="{{<n20> !LtkAS( $A, ~ka )|<n21> !LtkI( $I, ~li )}|{<n22> #vr.2 : Serves_Setup[OnlyOnce( \<'serves', $A, $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $A, $I ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I, $A )]\l}|{<n23> !Serves( $A, $I )|<n24> !Meta( $I, $A )}}",fillcolor="#badb99",style="filled",fontcolor="black",role="Undefined"];
+n31[shape="record",label="{{<n26> Fr( ~li )}|{<n27> #vr.3 : Issuer_Setup[OnlyOnce( \<'issuer', $I\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IssuerKeyGen( $I, ~li )]\l}|{<n28> !LtkI( $I, ~li )|<n29> !PkI( $I, pk(~li) )|<n30> Out( pk(~li) )}}",fillcolor="#b1dc9a",style="filled",fontcolor="black",role="Undefined"];
+n37[shape="record",label="{{<n32> Fr( ~ka )}|{<n33> #vr.4 : AS_Setup[OnlyOnce( \<'as', $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASKeyGen( $A, ~ka )]\l}|{<n34> !LtkAS( $A, ~ka )|<n35> !PkAS( $A, pk(~ka) )|<n36> Out( pk(~ka) )}}",fillcolor="#a7dd9a",style="filled",fontcolor="black",role="Undefined"];
+n4 -> n16:n8[color="gray30"];
+n16:n14 -> n3:n0[style="bold",weight="10.0"];
+n19:n18 -> n16:n5[style="bold",weight="10.0",color="gray50"];
+n25:n23 -> n16:n6[style="bold",weight="10.0",color="gray50"];
+n31:n28 -> n16:n7[style="bold",weight="10.0",color="gray50"];
+n31:n28 -> n25:n21[style="bold",weight="10.0",color="gray50"];
+n37:n34 -> n25:n20[style="bold",weight="10.0",color="gray50"];
+
+}

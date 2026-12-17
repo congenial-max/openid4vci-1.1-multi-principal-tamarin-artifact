@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "profile": "FULL_noPROOFAUD",
+  "lemma": "issuance_agreement",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (296 steps)",
+  "steps": 296,
+  "wall_s": 117.93,
+  "rss_kb": 5968296,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_57_steps",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "TOKEN_AUD",
+    "NONCE_EP"
+  ]
+}

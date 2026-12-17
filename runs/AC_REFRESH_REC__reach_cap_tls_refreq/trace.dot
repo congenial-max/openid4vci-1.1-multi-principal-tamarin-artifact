@@ -1,0 +1,12 @@
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_reach_cap_tls_refreq" {
+nodesep="0.3";
+ranksep="0.3";
+node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
+edge[fontsize="8",fontname="Helvetica"];
+n5[shape="record",label="{{<n0> In( \<$S, req\> )|<n1> Fr( ~cid )}|{<n2> #r : Adv_TLS_RefReq[AdvTLSReq( $S ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AdvTLSRefReq( $S )]\l}|{<n3> RefReqTLS( $S, \<~cid, 'a'\>, req )|<n4> AdvConn( ~cid )}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n6[label="#vf : isend",shape="ellipse"];
+n7[label="!KU( req ) @ #vk.2",shape="ellipse",color="gray"];
+n6 -> n5:n0[color="gray30"];
+n7 -> n6[color="red",style="dashed"];
+
+}

@@ -1,0 +1,39 @@
+digraph "trace_OID4VCI_MultiPrincipal_SL2-AS0-CL0-A1-C1-NB_reach_cap_key_att-WP_Setup-AdvAS_Authz_Read_case_1" {
+nodesep="0.3";
+ranksep="0.3";
+node[fontsize="8",fontname="Helvetica",width="0.3",height="0.2"];
+edge[fontsize="8",fontname="Helvetica"];
+n6[shape="record",label="{{<n0> Fr( ~absk )|<n1> !LtkWP( ~w )|<n2> In( \<~cn, $I\> )}|{<n3> #r : Adv_KeyAtt[AdvKeyAtt( pk(~absk) )]}|{<n4> Out( ~absk )|<n5> Out( \<\<'key_attestation', 'WP', pk(~absk), ~cn, $I\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign(\<'key_attestation', 'WP', pk(~absk), ~cn, $I\>, ~w)\>\l)\l}}",fillcolor="#d5d897",style="filled",fontcolor="black",role="Undefined"];
+n7[label="#vk : coerce[!KU( ~cn )]",shape="ellipse"];
+n13[shape="record",label="{{<n8> Fr( ~w )}|{<n9> #vr : WP_Setup[OnlyOnce( 'wallet_provider' ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WPKeyGen( ~w )]\l}|{<n10> !LtkWP( ~w )|<n11> !PkWP( pk(~w) )|<n12> Out( pk(~w) )}}",fillcolor="#cbd998",style="filled",fontcolor="black",role="Undefined"];
+n14[label="#vf.1 : isend",shape="ellipse"];
+n19[shape="record",label="{{<n15> ReqTLS( $A, \<~cn, 'h'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<AU1, $U, ~p, AU1, 'CLIENT_ID', 'REDIRECT_URI', h(~cv), ~st, $cfg, $I.1\>\l)\l|<n16> !CompromisedAS( $A )}|{<n17> #vr.1 : AdvAS_Authz_Read[AdvReadsAuthz( $A, $U )]}|{<n18> Out( \<~cn, $U, ~p, h(~cv), ~st, $cfg, $I.1\> )}}",fillcolor="#c6d998",style="filled",fontcolor="black",role="Undefined"];
+n33[shape="record",label="{{<n20> !Wallet( $U, ~wik )|<n21> !Meta( $I.1, $A )|<n22> !ASAcct( $U, $A, ~p\l)\l|<n23> Fr( ~cv )|<n24> Fr( ~st )|<n25> Fr( ~dsk )|<n26> Fr( ~cn )}|{<n27> #vr.3 : W_Start_AC[WalletStart( $U, $I.1, $A, $cfg ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DpopKeyGen( $U, ~dsk ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UserLogin( $U, $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conn( ~cn, $A )]\l}|{<n28> ReqTLS( $A, \<~cn, 'h'\>,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<AU1, $U, ~p, AU1, 'CLIENT_ID', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'REDIRECT_URI', h(~cv), ~st, $cfg, $I.1\>\l)\l|<n29> U_ua( $U, ~cn, $A,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$A\l)\l|<n30> TLS_Authz( $A, ~cn )|<n31> !DSK( $U, ~dsk )|<n32> W_authz( $U, $I.1,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$A, $cfg, ~cv, ~st,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~dsk\l)\l}}",fillcolor="#c1da98",style="filled",fontcolor="black",role="Undefined"];
+n38[shape="record",label="{{<n34> !LtkAS( $A, ~ka )}|{<n35> #vr.4 : Compromise_AS[CompromiseAS( $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AdvCap( ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OnlyOnce( \<'compromise_as', $A\> )]\l}|{<n36> Out( ~ka )|<n37> !CompromisedAS( $A )}}",fillcolor="#bcda99",style="filled",fontcolor="black",role="Undefined"];
+n45[shape="record",label="{{<n39> Fr( ~wik )|<n40> !LtkWP( ~w )}|{<n41> #vr.5 : Wallet_Setup[OnlyOnce( \<'wallet', $U\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HonestUser( $U ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WalletCreated( $U ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InstanceKeyGen( $U, ~wik )]\l}|{<n42> !Wallet( $U, ~wik )|<n43> !WalletAtt( $U,\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'wallet_attestation', 'WP', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'CLIENT_ID', pk(~wik)\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SI1\>\l)\l|<n44> Out( \<\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<'wallet_attestation', 'WP', \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'CLIENT_ID', pk(~wik)\>, \l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SI1\>\l)\l}}",fillcolor="#b7db99",style="filled",fontcolor="black",role="Undefined"];
+n51[shape="record",label="{{<n46> !LtkAS( $A, ~ka )|<n47> !LtkI( $I.1, ~li )}|{<n48> #vr.6 : Serves_Setup[OnlyOnce( \<'serves', $A, $I.1\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Protects( $A, $I.1 ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MetaPublished( $I.1, $A )]\l}|{<n49> !Serves( $A, $I.1 )|<n50> !Meta( $I.1, $A )}}",fillcolor="#b2db99",style="filled",fontcolor="black",role="Undefined"];
+n55[shape="record",label="{{<n52> Fr( ~p )}|{<n53> #vr.7 : ASAccount_Setup[OnlyOnce( \<'acct', $U, $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASAccount( $U, $A ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PwdIs( $U, $A, ~p )]\l}|{<n54> !ASAcct( $U, $A, ~p )}}",fillcolor="#addc9a",style="filled",fontcolor="black",role="Undefined"];
+n61[shape="record",label="{{<n56> Fr( ~ka )}|{<n57> #vr.8 : AS_Setup[OnlyOnce( \<'as', $A\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ASKeyGen( $A, ~ka )]\l}|{<n58> !LtkAS( $A, ~ka )|<n59> !PkAS( $A, pk(~ka) )|<n60> Out( pk(~ka) )}}",fillcolor="#a8dd9a",style="filled",fontcolor="black",role="Undefined"];
+n67[shape="record",label="{{<n62> Fr( ~li )}|{<n63> #vr.9 : Issuer_Setup[OnlyOnce( \<'issuer', $I.1\> ),\l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IssuerKeyGen( $I.1, ~li )]\l}|{<n64> !LtkI( $I.1, ~li )|<n65> !PkI( $I.1, pk(~li) )|<n66> Out( pk(~li) )}}",fillcolor="#a3dd9b",style="filled",fontcolor="black",role="Undefined"];
+n13:n10 -> n6:n1[style="bold",weight="10.0",color="gray50"];
+n13:n10 -> n45:n40[style="bold",weight="10.0",color="gray50"];
+n14 -> n6:n2[color="gray30"];
+n19:n18 -> n7[color="orangered2"];
+n33:n28 -> n19:n15[style="bold",weight="10.0"];
+n38:n37 -> n19:n16[style="bold",weight="10.0",color="gray50"];
+n45:n42 -> n33:n20[style="bold",weight="10.0",color="gray50"];
+n51:n50 -> n33:n21[style="bold",weight="10.0",color="gray50"];
+n55:n54 -> n33:n22[style="bold",weight="10.0",color="gray50"];
+n61:n58 -> n38:n34[style="bold",weight="10.0",color="gray50"];
+n61:n58 -> n51:n46[style="bold",weight="10.0",color="gray50"];
+n67:n64 -> n51:n47[style="bold",weight="10.0",color="gray50"];
+n7 -> n14[color="red",style="dashed"];
+{
+rank="sink";
+n68[shape="plain",label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="3" CELLPADDING="1"><TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">AU1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">'authorize'</TD></TR>
+                                                                 <TR><TD ALIGN="LEFT" VALIGN="TOP"><FONT COLOR="#000000">SI1</FONT></TD> <TD ALIGN="LEFT" VALIGN="TOP">=</TD> <TD ALIGN="LEFT" VALIGN="TOP">sign(&lt;'wallet_attestation', 'WP', 'CLIENT_ID', pk(~wik)&gt;, ~w)</TD></TR></TABLE>>];
+
+}
+n6:n3 -> n68[style="invis"];
+
+}

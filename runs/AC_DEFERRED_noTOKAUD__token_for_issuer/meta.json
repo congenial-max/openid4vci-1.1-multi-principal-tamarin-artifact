@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "profile": "AC_DEFERRED_noTOKAUD",
+  "lemma": "token_for_issuer",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (438 steps)",
+  "steps": 438,
+  "wall_s": 398.75,
+  "rss_kb": 21370456,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_26_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "DEFERRED"
+  ]
+}

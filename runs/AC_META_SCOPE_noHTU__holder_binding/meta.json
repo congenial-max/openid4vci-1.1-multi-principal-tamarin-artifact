@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "profile": "AC_META_SCOPE_noHTU",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (534 steps)",
+  "steps": 534,
+  "wall_s": 165.2,
+  "rss_kb": 12099332,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_17_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "TOKEN_AUD",
+    "PROOF_AUD",
+    "NONCE_EP",
+    "META_DISHONEST",
+    "SCOPE_ONLY"
+  ]
+}

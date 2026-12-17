@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "profile": "AC_noTOKAUD_noHTU",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (212 steps)",
+  "steps": 212,
+  "wall_s": 66.35,
+  "rss_kb": 4560704,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_17_steps",
+  "flags": [
+    "AC",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}

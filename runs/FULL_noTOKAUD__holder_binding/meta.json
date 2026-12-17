@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "profile": "FULL_noTOKAUD",
+  "lemma": "holder_binding",
+  "quant": "all-traces",
+  "outcome": "falsified - found trace (308 steps)",
+  "steps": 308,
+  "wall_s": 107.72,
+  "rss_kb": 5827976,
+  "trace": "yes",
+  "method": "guided_kernel_checked",
+  "search_note": "solved_in_27_steps",
+  "flags": [
+    "AC",
+    "PAC",
+    "TXCODE",
+    "TXCODE_ISSUER",
+    "PAC_CLIENT_ATT",
+    "PKCE",
+    "CLIENT_ATT",
+    "ISS_CHECK",
+    "DPOP",
+    "DPOP_HTU",
+    "PROOF_AUD",
+    "NONCE_EP"
+  ]
+}
